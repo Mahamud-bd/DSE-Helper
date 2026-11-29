@@ -708,6 +708,10 @@ body.upd-checking .app{visibility:hidden}
 .upd-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c22a4a;background:#ffe9ee;border-radius:20px;padding:4px 12px;margin-bottom:10px}
 .upd-ver{font-size:12.5px!important;color:#8a85a3!important}
 .upd-btn{display:block;margin:14px 0 6px;padding:13px 20px;border-radius:24px;color:#fff;text-decoration:none;font-weight:700;background:linear-gradient(135deg,#0b3d91,#1d7be0 55%,#7b2ff7);box-shadow:0 10px 22px rgba(29,123,224,.4)}
+.upd-dl{display:flex;gap:10px;margin:12px 0 6px}
+.upd-dl-btn{flex:1;display:block;padding:11px 8px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13.5px;text-align:center}
+.upd-gh{background:#24292f;color:#fff}
+.upd-drv{background:#e8f0fe;color:#1a73e8;border:1px solid #c2dbff}
 .upd-link{font-size:12px!important;color:#8a85a3!important;word-break:break-all}
 .upd-link span{color:#3b1a8f}
 .upd-ck{color:#8a85a3}
@@ -778,8 +782,9 @@ body.upd-checking .app{visibility:hidden}
     document.body.classList.add("upd-block");
     document.body.classList.remove("upd-checking");
     window.DSE_UPDATE_BLOCKED = true;
+    window.DSE_DL_URL = dl;
     ov.innerHTML = '<div class="upd-card"><div class="upd-logo">DE</div><span class="upd-badge">Update required</span><h1>A new version is available</h1><p>DSE Helper <b>v' + esc(latest) + '</b> is out. You must update to continue using the app.</p><p class="upd-ver">Your version: v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; Latest: v' + esc(latest) + '</p>' +
-      (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">Update now</a><p class="upd-link">If the button does not open the download, copy this link:<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">Please ask the admin for the new version.</p>') + '</div>';
+      (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">Update now</a><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">If the button does not open the download, copy this link:<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">Please ask the admin for the new version.</p>') + '</div>';
     ov.classList.add("show");
     if (timer) clearTimeout(timer);
     settled = true;
@@ -795,6 +800,8 @@ body.upd-checking .app{visibility:hidden}
   }
   fetchJson(URL1, 8000).catch(function () { return fetchJson(URL2, 8000); }).then(function (info) {
     if (!info) return done();
+    window.DSE_DL_URL = info.downloadUrl || "";
+    var dr = document.getElementById("sbmDrv"); if (dr && info.downloadUrl) dr.href = info.downloadUrl;
     var need = info.minVersion || info.version;
     if (need && cmp(CURRENT, need) < 0) block(info); else done();
   }).catch(function () { done(); });
@@ -815,6 +822,8 @@ body.upd-checking .app{visibility:hidden}
   <div class="sbm-cats" id="sbmCats"></div>
   <div style="flex:1;min-height:20px"></div>
   <button type="button" class="sbm-row" id="sbmShare"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span><span class="sbm-t">Share DSE Helper</span></button>
+  <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
+  <a class="sbm-row" id="sbmDrv" href="https://drive.google.com/drive/folders/1YNjG257gnszkNaLipigi2N3hLYyDkxOZ" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
