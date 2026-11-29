@@ -716,6 +716,13 @@ body.upd-checking .app{visibility:hidden}
 .upd-link{font-size:12px!important;color:#8a85a3!important;word-break:break-all}
 .upd-link span{color:#3b1a8f}
 .upd-ck{color:#8a85a3}
+@keyframes updPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes updSpin{to{transform:rotate(360deg)}}
+@keyframes updPulse{0%,100%{box-shadow:0 0 0 0 rgba(11,61,145,.35)}50%{box-shadow:0 0 0 9px rgba(11,61,145,0)}}
+.upd-card{animation:updPop .45s cubic-bezier(.22,1,.36,1) both}
+.upd-logo svg{width:34px;height:34px;filter:drop-shadow(0 0 6px rgba(120,180,255,.9))}
+.upd-spin{width:26px;height:26px;margin:14px auto 0;border:3px solid rgba(27,21,53,.15);border-top-color:#0b3d91;border-radius:50%;animation:updSpin .8s linear infinite}
+.upd-btn{animation:updPulse 1.8s ease-in-out infinite}
 
 
 /* ===== Live — AB Bank Retail Banking (v2.0.0) ===== */
@@ -808,11 +815,11 @@ sb_tag: "Credit card helper",
 ap_title: "My account", ap_name: "Name", ap_pin: "PIN (4 digits, optional)",
 ap_pin_ph: "Leave empty for no PIN", ap_admin: "Admin panel", ap_photo: "Change photo",
 ap_save: "Save changes", ap_out: "Log out", ap_del: "Delete account",
-upd_badge: "Update required", upd_h: "A new version is available",
-upd_p2: "is out. You must update to continue using the app.",
+upd_badge: "New update", upd_h: "New Update Available",
+upd_p2: "is out. Please update the app to continue using it.",
 upd_ver_your: "Your version:", upd_ver_latest: "Latest:",
 upd_now: "Update now", upd_link: "If the button does not open the download, copy this link:",
-upd_ask: "Please ask the admin for the new version.",
+upd_ask: "Please ask the admin for the new version.", upd_checking: "Checking for update…",
 fb_blocked_h: "Account blocked",
 fb_blocked_p: "This account has been blocked by the admin. Please contact the admin to restore access.",
 fb_retry: "Try again", fb_blocked_err: "This account is blocked. Contact the admin.",
@@ -865,11 +872,11 @@ sb_tag: "ক্রেডিট কার্ড হেলপার",
 ap_title: "আমার অ্যাকাউন্ট", ap_name: "নাম", ap_pin: "পিন (৪ সংখ্যা, ঐচ্ছিক)",
 ap_pin_ph: "পিন না চাইলে খালি রাখুন", ap_admin: "অ্যাডমিন প্যানেল", ap_photo: "ছবি পরিবর্তন করুন",
 ap_save: "সংরক্ষণ করুন", ap_out: "লগ আউট", ap_del: "অ্যাকাউন্ট মুছুন",
-upd_badge: "আপডেট প্রয়োজন", upd_h: "নতুন সংস্করণ এসেছে",
-upd_p2: "এসেছে। অ্যাপ ব্যবহার চালিয়ে যেতে আপডেট করতেই হবে।",
+upd_badge: "নতুন আপডেট", upd_h: "নতুন আপডেট এসেছে",
+upd_p2: "এসেছে। অ্যাপ ব্যবহার চালিয়ে যেতে আপডেট করুন।",
 upd_ver_your: "আপনার সংস্করণ:", upd_ver_latest: "সর্বশেষ:",
 upd_now: "এখনই আপডেট করুন", upd_link: "বাটনে ডাউনলোড না খুললে এই লিংকটি কপি করুন:",
-upd_ask: "নতুন সংস্করণের জন্য অ্যাডমিনকে জিজ্ঞেস করুন।",
+upd_ask: "নতুন সংস্করণের জন্য অ্যাডমিনকে জিজ্ঞেস করুন।", upd_checking: "আপডেট যাচাই করা হচ্ছে…",
 fb_blocked_h: "অ্যাকাউন্ট ব্লক করা হয়েছে",
 fb_blocked_p: "অ্যাডমিন এই অ্যাকাউন্টটি ব্লক করেছেন। অ্যাক্সেস ফিরে পেতে অ্যাডমিনের সাথে যোগাযোগ করুন।",
 fb_retry: "আবার চেষ্টা করুন", fb_blocked_err: "এই অ্যাকাউন্টটি ব্লক করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন।",
@@ -989,7 +996,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.2";
+  var CURRENT = "2.1.3";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -1002,9 +1009,10 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     return 0;
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 7-8"/><path d="M15 8h4v4"/></svg>';
   var ov = document.createElement("div");
   ov.id = "upd";
-  ov.innerHTML = '<div class="upd-card"><div class="upd-logo">DE</div><h1>DSE Helper</h1><p class="upd-ck">Checking for update&hellip;</p></div>';
+  ov.innerHTML = '<div class="upd-card"><div class="upd-logo">' + LOGO + '</div><h1>DSE Helper</h1><p class="upd-ck">' + t("upd_checking") + '</p><div class="upd-spin"></div></div>';
   document.body.appendChild(ov);
   document.body.classList.add("upd-checking");
   ov.classList.add("show");
@@ -1014,7 +1022,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     document.body.classList.remove("upd-checking");
     if (!document.body.classList.contains("upd-block")) ov.classList.remove("show");
   }
-  timer = setTimeout(done, 10000);
+  timer = setTimeout(done, 15000);
   function block(info) {
     var latest = info.version || info.minVersion || "?";
     var dl = info.downloadUrl || "";
@@ -1022,7 +1030,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     document.body.classList.remove("upd-checking");
     window.DSE_UPDATE_BLOCKED = true;
     window.DSE_DL_URL = dl;
-    ov.innerHTML = '<div class="upd-card"><div class="upd-logo">DE</div><span class="upd-badge">' + t("upd_badge") + '</span><h1>' + t("upd_h") + '</h1><p>DSE Helper <b>v' + esc(latest) + '</b> ' + t("upd_p2") + '</p><p class="upd-ver">' + t("upd_ver_your") + ' v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; ' + t("upd_ver_latest") + ' v' + esc(latest) + '</p>' +
+    ov.innerHTML = '<div class="upd-card"><div class="upd-logo">' + LOGO + '</div><span class="upd-badge">' + t("upd_badge") + '</span><h1>' + t("upd_h") + '</h1><p>DSE Helper <b>v' + esc(latest) + '</b> ' + t("upd_p2") + '</p><p class="upd-ver">' + t("upd_ver_your") + ' v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; ' + t("upd_ver_latest") + ' v' + esc(latest) + '</p>' +
       (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">' + t("upd_now") + '</a><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">' + t("upd_link") + '<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">' + t("upd_ask") + '</p>') + '</div>';
     ov.classList.add("show");
     if (timer) clearTimeout(timer);
@@ -1037,7 +1045,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         .then(res, rej);
     });
   }
-  fetchJson(URL1, 8000).catch(function () { return fetchJson(URL2, 8000); }).then(function (info) {
+  fetchJson(URL1, 6000).catch(function () { return fetchJson(URL2, 6000); }).then(function (info) {
     if (!info) return done();
     window.DSE_DL_URL = info.downloadUrl || "";
     var dr = document.getElementById("sbmDrv"); if (dr && info.downloadUrl) dr.href = info.downloadUrl;
@@ -1191,7 +1199,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.2 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.3 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1426,7 +1434,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.2") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.3") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
