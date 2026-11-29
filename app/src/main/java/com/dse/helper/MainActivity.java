@@ -95,7 +95,12 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        webView.loadUrl("https://appassets.androidx.webkit.internal/assets/index.html");
+        // The address MUST come from WebViewAssetLoader.DEFAULT_DOMAIN
+        // ("appassets.androidplatform.net" in webkit 1.12.0) - hardcoding the
+        // old documented address "appassets.androidx.webkit.internal" broke
+        // v2.1.7: the loader did not recognise the URL, the WebView tried a
+        // real DNS lookup for it and failed (ERR_NAME_NOT_RESOLVED).
+        webView.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/index.html");
     }
 
     @Override
