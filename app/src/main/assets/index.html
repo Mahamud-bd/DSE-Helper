@@ -997,7 +997,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.4";
+  var CURRENT = "2.1.6";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -1217,7 +1217,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.4 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.6 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1456,7 +1456,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.4") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.6") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
