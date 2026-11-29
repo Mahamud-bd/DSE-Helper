@@ -580,31 +580,30 @@ html:root #abTop{border:1px solid var(--nn);color:var(--nn);box-shadow:inset 2px
 @media(max-width:860px){
 html:root aside{display:none!important}
 body.app-mode .acct-menu{display:grid}
-.sbm{display:block;position:fixed;z-index:60;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:68px;border-radius:34px;background:linear-gradient(160deg,rgba(90,140,230,.5),rgba(30,70,150,.3)),rgba(8,18,52,.72);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;color:#eef4ff;font-family:inherit;transform:translateX(-130%);visibility:hidden;transition:width .5s cubic-bezier(.65,0,.25,1),transform .4s ease,visibility 0s .4s}
-body.open .sbm{transform:none;visibility:visible;transition:width .5s cubic-bezier(.65,0,.25,1),transform .4s ease}
+.sbm{display:block;position:fixed;z-index:60;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(318px,calc(100vw - 20px));border-radius:34px;background:linear-gradient(160deg,rgba(90,140,230,.5),rgba(30,70,150,.3)),rgba(8,18,52,.92);border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);overflow:hidden;color:#eef4ff;font-family:inherit;transform:translateX(-130%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s}
+body.open .sbm{transform:none;visibility:visible;transition:transform .22s ease-out}
 }
-.sbm.open{width:min(318px,calc(100vw - 20px))}
+/* v2.1.1: sidebar is always full width; no expand step */
 .sbm-in{box-sizing:border-box;height:100%;overflow-x:hidden;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
 .sbm-in::-webkit-scrollbar{display:none}
-.sbm.open .sbm-in{padding-right:56px}
-.sbm-strip{position:absolute;top:10px;bottom:10px;right:10px;width:0;border-radius:24px;background:#fff;opacity:0;transition:width .5s cubic-bezier(.65,0,.25,1),opacity .4s;display:flex;flex-direction:column;align-items:center;padding:8px 0;justify-content:space-between;z-index:2;overflow:hidden}
-.sbm.open .sbm-strip{width:36px;opacity:1}
+
+.sbm-strip{display:none}
 .sbm-strip i{width:28px;height:28px;border-radius:9px;background:#2b8cff;display:grid;place-items:center;font-style:normal;flex:none}
 .sbm-strip span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:.2em;color:#9aa6bd;font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;max-height:70%}
 .sbm-menu{position:relative;display:flex;flex-direction:column;gap:6px;flex:none}
-.sbm-sl{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:22px;background:#fff;box-shadow:0 6px 20px rgba(255,255,255,.25);transition:top .45s cubic-bezier(.65,0,.25,1),width .5s cubic-bezier(.65,0,.25,1)}
-.sbm.open .sbm-sl{width:calc(100% + 30px);border-radius:22px 6px 6px 22px}
-.sbm-row{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;flex:none;width:44px;height:44px;border-radius:22px;background:rgba(60,110,200,.38);border:1px solid rgba(255,255,255,.18);color:#eef4ff;font-family:inherit;font-weight:600;font-size:13px;line-height:1.25;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left;transition:width .5s cubic-bezier(.65,0,.25,1),background .3s,box-shadow .3s}
-.sbm.open .sbm-row{width:100%}
+.sbm-sl{position:absolute;left:0;top:0;width:100%;height:44px;border-radius:22px;background:#fff;box-shadow:0 6px 20px rgba(255,255,255,.25);transition:transform .2s ease-out}
+
+.sbm-row{all:unset;box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;flex:none;width:100%;height:44px;border-radius:22px;background:rgba(60,110,200,.38);border:1px solid rgba(255,255,255,.18);color:#eef4ff;font-family:inherit;font-weight:600;font-size:13px;line-height:1.25;cursor:pointer;overflow:hidden;white-space:nowrap;text-align:left;transition:background .15s,box-shadow .15s}
+
 .sbm-row:active{box-shadow:0 0 18px rgba(120,180,255,.45)}
 .sbm-row:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .sbm-row.on{background:transparent;border-color:transparent;color:#0b1b3d}
 .sbm-ib{flex:none;width:42px;height:42px;display:grid;place-items:center;position:relative}
 .sbm-ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sbm-t{flex:1;min-width:0;opacity:0;transition:opacity .25s;padding-right:12px;overflow:hidden;text-overflow:ellipsis}
-.sbm.open .sbm-t{opacity:1;transition-delay:.25s}
-.sbm-n{flex:none;margin-right:10px;min-width:20px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);font-size:11px;display:grid;place-items:center;padding:0 6px;opacity:0;transition:opacity .25s}
-.sbm.open .sbm-n{opacity:1;transition-delay:.25s}
+.sbm-t{flex:1;min-width:0;padding-right:12px;overflow:hidden;text-overflow:ellipsis}
+
+.sbm-n{flex:none;margin-right:10px;min-width:20px;height:20px;border-radius:10px;background:rgba(255,255,255,.14);font-size:11px;display:grid;place-items:center;padding:0 6px}
+
 .sbm-lbl{flex:none;font-size:10px;letter-spacing:.14em;color:#9db4de;font-weight:700;display:flex;align-items:center;height:22px;padding-left:6px;white-space:nowrap;overflow:hidden}
 .sbm-hr{flex:none;height:1px;background:rgba(255,255,255,.18);margin:4px 8px}
 .sbm-cats{display:flex;flex-direction:column;gap:6px;flex:none}
@@ -730,18 +729,11 @@ body.upd-checking .app{visibility:hidden}
 .lv-ver{margin-top:16px;font-size:12px;color:var(--muted,#6c6685);text-align:center}
 
 
-/* ===== Sidebar smoothness polish (v2.0.0) ===== */
+/* ===== Sidebar simplified (v2.1.1): transform-only slide, no width animation, no blur ===== */
 @keyframes scmIn{from{opacity:0}to{opacity:1}}
 @media(max-width:860px){
- .sbm{transition:width .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s;will-change:transform,width}
- body.open .sbm{transition:width .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
  .sbm-in{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
- .sbm-row{transition:width .55s cubic-bezier(.22,1,.36,1),background .3s,box-shadow .3s}
- .sbm-t{transform:translateX(6px);transition:opacity .3s ease .2s,transform .3s ease .2s}
- .sbm.open .sbm-t{transform:none}
- .sbm-sl{transition:top .5s cubic-bezier(.22,1,.36,1),width .55s cubic-bezier(.22,1,.36,1)}
- .sbm-strip{transition:width .55s cubic-bezier(.22,1,.36,1),opacity .4s}
- body.open .scrim{animation:scmIn .35s ease both}
+ body.open .scrim{animation:scmIn .2s ease both}
 }
 
 
@@ -776,7 +768,7 @@ body.upd-checking .app{visibility:hidden}
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.0";
+  var CURRENT = "2.1.1";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -840,7 +832,7 @@ body.upd-checking .app{visibility:hidden}
 <div class="sbm" id="sbm" role="navigation" aria-label="Main menu">
  <div class="sbm-strip"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span id="sbmVl">Home</span></div>
  <div class="sbm-in">
-  <button type="button" class="sbm-row sbm-logo" id="sbmTg" aria-label="Expand or collapse menu"><span class="sbm-ib" id="sbmLogo"></span><span class="sbm-t"><span id="sbmName">App</span><span class="sbm-sub">Credit card helper</span></span><span class="sbm-n"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></button>
+  <button type="button" class="sbm-row sbm-logo" id="sbmTg" aria-label="Close menu"><span class="sbm-ib" id="sbmLogo"></span><span class="sbm-t"><span id="sbmName">App</span><span class="sbm-sub">Credit card helper</span></span><span class="sbm-n"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></button>
   <button type="button" class="sbm-row" id="sbmSearch"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><span class="sbm-t" style="color:#9db4de">Search…</span></button>
   <div class="sbm-lbl"><span>OFFERS</span></div>
   <div class="sbm-menu" id="sbmMenu"><div class="sbm-sl" id="sbmSl"></div><div id="sbmApps" style="display:contents"></div></div>
@@ -977,7 +969,7 @@ body.upd-checking .app{visibility:hidden}
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.0.0 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.1 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1212,7 +1204,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.0") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.1") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2447,7 +2439,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   function close() { document.body.classList.remove("open"); }
   function place() {
     var a = $("sbmMenu").querySelector(".sbm-row.on"), sl = $("sbmSl");
-    if (a) { sl.style.display = "block"; sl.style.top = a.offsetTop + "px"; } else sl.style.display = "none";
+    if (a) { sl.style.display = "block"; sl.style.transform = "translateY(" + a.offsetTop + "px)"; } else sl.style.display = "none";
   }
   function build() {
     var D = window.AB_DATA || { d: [], e: [] }, body = document.body, off = body.classList.contains("offers-mode"), td = $("of-td"), dOn = off && td && td.classList.contains("on"), eOn = off && !dOn;
@@ -2475,7 +2467,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     av.textContent = a.photo ? "" : (a.name ? a.name.split(/\s+/).slice(0, 2).map(function(w) { return w.charAt(0); }).join("").toUpperCase() : "?");
     place();
   }
-  $("sbmTg").onclick = function() { sbm.classList.toggle("open"); setTimeout(place, 520); };
+  $("sbmTg").onclick = function() { close(); };
   $("sbmApps").onclick = function(e) {
     var b = e.target.closest(".sbm-row"); if (!b) return;
     var o = document.querySelector('.switcher .sw-b[data-app="offers"]');
