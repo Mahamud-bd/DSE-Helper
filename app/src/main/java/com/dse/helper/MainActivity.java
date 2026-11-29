@@ -10,9 +10,11 @@ import android.view.KeyEvent;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.webkit.WebViewAssetLoader;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -30,17 +32,25 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
-        // The app is a local file (file:///android_asset/index.html) that must
-        // fetch the version file and Firebase over https. Android's WebView
-        // forbids a file:// page from reaching ANY network origin by default,
-        // so without these two lines every fetch/XHR silently fails and the
-        // update check (and Firebase sign-in) never gets an answer.
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setSupportMultipleWindows(true);
+        // Durable loading (v2.1.7): the app is served from a real https address
+        // inside the phone (WebViewAssetLoader) instead of a local file
+        // (file:///android_asset/...). A file:// page is forbidden by Android
+        // from reaching the internet, which is why the update check (and
+        // Firebase sign-in) silently failed. From an https origin the page
+        // behaves like a normal website: fetch/XHR work, so the
+        // setAllow*FromFileURLs override from v2.1.5 is no longer needed.
+        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
@@ -85,7 +95,7 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        webView.loadUrl("file:///android_asset/index.html");
+        webView.loadUrl("https://appassets.androidx.webkit.internal/assets/index.html");
     }
 
     @Override
