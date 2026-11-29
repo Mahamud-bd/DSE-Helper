@@ -4,16 +4,27 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M20,4 h68 a16,16 0 0 1 16,16 v68 a16,16 0 0 1 -16,16 H20 a16,16 0 0 1 -16,-16 V20 a16,16 0 0 1 16,-16 z"
+        android:pathData="M22,4 h64 a18,18 0 0 1 18,18 v64 a18,18 0 0 1 -18,18 H22 a18,18 0 0 1 -18,-18 V22 a18,18 0 0 1 18,-18 z">
+        <gradient
+            android:type="linear"
+            android:startX="4"
+            android:startY="4"
+            android:endX="104"
+            android:endY="104"
+            android:startColor="#22D3EE"
+            android:endColor="#8B5CF6" />
+    </path>
+    <path
+        android:pathData="M28,10 h52 a18,18 0 0 1 18,18 v52 a18,18 0 0 1 -18,18 H28 a18,18 0 0 1 -18,-18 V28 a18,18 0 0 1 18,-18 z"
         android:fillColor="#0B1B3D" />
     <path
         android:pathData="M28,74 L48,56 L62,68 L82,38"
-        android:strokeColor="#2FA8FF"
+        android:strokeColor="#35B6FF"
         android:strokeWidth="7"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:fillColor="#00000000" />
     <path
         android:pathData="M82,38 L79,53 L69,46 z"
-        android:fillColor="#7B5CFF" />
+        android:fillColor="#8B5CF6" />
 </vector>
