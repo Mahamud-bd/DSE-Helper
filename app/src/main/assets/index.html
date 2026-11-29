@@ -744,13 +744,39 @@ body.upd-checking .app{visibility:hidden}
  body.open .scrim{animation:scmIn .35s ease both}
 }
 
+
+/* ===== Firebase: live users, block, notices (v2.1.0) ===== */
+#fbBlk,#fbNtc,#fbMail{position:fixed;inset:0;z-index:9996;display:none;align-items:center;justify-content:center;background:rgba(5,15,14,.72);padding:18px}
+#fbBlk.show,#fbNtc.show,#fbMail.show{display:flex}
+.fb-card{background:var(--surface,#fff);color:var(--ink,#12201f);border-radius:18px;max-width:420px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.fb-card h1{font-size:21px;margin:6px 0 8px}
+.fb-card p{font-size:14px;line-height:1.55;color:var(--muted,#5d6e6c);margin:0 0 14px}
+.fb-card .tf{width:100%;text-align:left;margin:4px 0 8px}
+.fb-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#0e5c52,#7b5cf0);padding:4px 10px;border-radius:20px}
+.fb-btn{display:inline-block;background:var(--pri,#0e5c52);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.fb-btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.fb-sec{margin-top:18px;border-top:1px solid var(--line,#dbe4e2);padding-top:14px;text-align:left}
+.fb-sec h2{font-size:16px;margin:0 0 10px}
+.fb-sec label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
+.fb-sec .tf{width:100%}
+.fb-count{font-size:13px;color:var(--muted,#5d6e6c);margin:0 0 8px}
+.fb-hint{font-size:13px;color:var(--muted,#5d6e6c);line-height:1.5}
+.fb-usr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line,#dbe4e2)}
+.fb-usr-i{flex:1;min-width:0}
+.fb-usr-i b{display:block;font-size:14px}
+.fb-usr-i span{display:block;font-size:12px;color:var(--muted,#5d6e6c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-dot{width:10px;height:10px;border-radius:50%;background:#9aa7a5;flex:none}
+.fb-dot.on{background:#22a06b;box-shadow:0 0 0 3px rgba(34,160,107,.2)}
+.fb-blk-t{color:#b3261e}
+.fb-you{font-size:12px;color:var(--muted,#5d6e6c)}
+#abAdm .gcard{max-height:88vh;overflow-y:auto}
 </style>
 </head>
 <body>
 <script>
-/* ===== DSE Helper — force update (v2.0.0) ===== */
+/* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.0.0";
+  var CURRENT = "2.1.0";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -998,6 +1024,9 @@ body.upd-checking .app{visibility:hidden}
 <footer>Reference only. Final card approval and credit limit remain subject to the bank’s policy, verification and approval process. Data is reproduced as supplied; amounts shown exactly as printed in the source.</footer>
 </main>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 /* ===== APP NAME (change these two lines to rename the whole app) ===== */
 var AB_APP_NAME = "DSE Helper";
@@ -1050,6 +1079,226 @@ function abCopy(t) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function() { abToast("Copied"); }, fb); else fb();
 }
 function abShare(t) { if (navigator.share) navigator.share({ text: t }).catch(function() {}); else abCopy(t); }
+
+/* ===== Firebase — live users, block/unblock, notices (v2.1.0) ===== */
+var FB_CFG = {
+  apiKey: "AIzaSyAKkzxsJsx2SORYrlp5F7xXyz1cM28amng",
+  authDomain: "dse-helper.firebaseapp.com",
+  databaseURL: "https://dse-helper-default-rtdb.firebaseio.com",
+  projectId: "dse-helper",
+  storageBucket: "dse-helper.firebasestorage.app",
+  messagingSenderId: "142635744951",
+  appId: "1:142635744951:web:b10408dafe4801fba4d732"
+};
+var FB_APP = null, FB_AUTH_P = null;
+function fbEsc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function fbAgo(ts) {
+  try {
+    var d = Date.now() - (+ts || 0);
+    if (d < 0) d = 0;
+    if (d < 60000) return "just now";
+    if (d < 3600000) { var m = Math.floor(d / 60000); return m + (m === 1 ? " min ago" : " mins ago"); }
+    if (d < 86400000) { var h = Math.floor(d / 3600000); return h + (h === 1 ? " hour ago" : " hours ago"); }
+    var dd = Math.floor(d / 86400000); return dd + (dd === 1 ? " day ago" : " days ago");
+  } catch (e) { return ""; }
+}
+function fbInit() {
+  try {
+    if (typeof firebase === "undefined" || !firebase || !firebase.apps) return false;
+    if (!FB_APP) {
+      FB_APP = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB_CFG);
+      try { FB_AUTH_P = firebase.auth().signInAnonymously(); } catch (e) { FB_AUTH_P = null; }
+      if (FB_AUTH_P && FB_AUTH_P.catch) FB_AUTH_P.catch(function () {});
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function fbRef(p) { return firebase.database().ref(p); }
+function fbDev() { try { return abNorm(abDev()); } catch (e) { return ""; } }
+function fbGate(acct, errEl, okFn) {
+  function allow() { try { okFn(); } catch (e) {} }
+  try {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return allow();
+    if (!fbInit()) return allow();
+    var done = false;
+    var to = setTimeout(function () { if (!done) { done = true; allow(); } }, 6000);
+    var go = function () {
+      if (done) return;
+      try {
+        fbRef("users/" + fbDev() + "/blocked").once("value").then(function (s) {
+          if (done) return; done = true; clearTimeout(to);
+          if (s && s.val() === true) { if (errEl) errEl.textContent = "This account is blocked. Contact the admin."; }
+          else allow();
+        }).catch(function () { if (!done) { done = true; clearTimeout(to); allow(); } });
+      } catch (e) { if (!done) { done = true; clearTimeout(to); allow(); } }
+    };
+    if (FB_AUTH_P && FB_AUTH_P.then) FB_AUTH_P.then(go, go); else go();
+  } catch (e) { allow(); }
+}
+function fbShowBlocked() {
+  try {
+    var o = document.getElementById("fbBlk");
+    if (!o) {
+      o = document.createElement("div"); o.id = "fbBlk";
+      o.innerHTML = '<div class="fb-card"><h1>Account blocked</h1><p>This account has been blocked by the admin. Please contact the admin to restore access.</p><button type="button" class="fb-btn" id="fbBlkRe">Try again</button></div>';
+      document.body.appendChild(o);
+      o.querySelector("#fbBlkRe").onclick = function () {
+        try {
+          if (!fbInit()) { o.className = ""; return; }
+          fbRef("users/" + fbDev() + "/blocked").once("value").then(function (s) {
+            if (s && s.val() === true) { /* still blocked */ }
+            else o.className = "";
+          }).catch(function () { o.className = ""; });
+        } catch (e) { o.className = ""; }
+      };
+    }
+    o.className = "show";
+  } catch (e) {}
+}
+function fbHideBlocked() { try { var o = document.getElementById("fbBlk"); if (o) o.className = ""; } catch (e) {} }
+function fbOnNotice(n) {
+  try {
+    var m = document.getElementById("fbNtc");
+    if (!n || (!n.title && !n.body)) { if (m) m.className = ""; return; }
+    var at = +n.at || 0, seen = 0;
+    try { seen = parseInt(localStorage.getItem("ntc_seen") || "0", 10) || 0; } catch (e) {}
+    if (at && at <= seen) return;
+    if (!at && window._fbNtcShown) return;
+    window._fbNtcShown = true;
+    if (!m) {
+      m = document.createElement("div"); m.id = "fbNtc";
+      m.innerHTML = '<div class="fb-card"><span class="fb-badge">Notice</span><h1 id="fbNtcT"></h1><p id="fbNtcB"></p><button type="button" class="fb-btn" id="fbNtcX">Close</button></div>';
+      document.body.appendChild(m);
+      m.querySelector("#fbNtcX").onclick = function () {
+        try { localStorage.setItem("ntc_seen", String(at || Date.now())); } catch (e) {}
+        m.className = "";
+      };
+    }
+    m.querySelector("#fbNtcT").textContent = n.title || "Notice";
+    m.querySelector("#fbNtcB").textContent = n.body || "";
+    m.className = "show";
+  } catch (e) {}
+}
+function fbAskEmail(a) {
+  try {
+    if (a.email) return;
+    try { var sk = parseInt(localStorage.getItem("fb_mail_skip") || "0", 10) || 0; if (sk && Date.now() - sk < 7 * 86400000) return; } catch (e) {}
+    var o = document.getElementById("fbMail");
+    if (o) { o.className = "show"; return; }
+    o = document.createElement("div"); o.id = "fbMail";
+    o.innerHTML = '<div class="fb-card"><span class="fb-badge">One-time setup</span><h1>Add your Gmail</h1><p>Enter your Gmail once so the admin can see your account.</p><input class="tf" id="fbMailIn" type="email" placeholder="you@gmail.com" autocomplete="off"><div class="gerr" id="fbMailEr"></div><button type="button" class="fb-btn" id="fbMailGo">Save Gmail</button> <button type="button" class="fb-btn" id="fbMailLater">Later</button></div>';
+    document.body.appendChild(o);
+    o.querySelector("#fbMailGo").onclick = function () {
+      var em = o.querySelector("#fbMailIn").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { o.querySelector("#fbMailEr").textContent = "Please enter a valid email address."; return; }
+      a.email = em;
+      try { localStorage.setItem("acct", JSON.stringify(a)); } catch (e) {}
+      try { if (FB_APP) fbRef("users/" + fbDev()).update({ email: em }); } catch (e) {}
+      o.className = "";
+    };
+    o.querySelector("#fbMailLater").onclick = function () {
+      try { localStorage.setItem("fb_mail_skip", String(Date.now())); } catch (e) {}
+      o.className = "";
+    };
+    o.className = "show";
+  } catch (e) {}
+}
+function fbStartSession(a) {
+  try {
+    fbAskEmail(a);
+    if (!fbInit()) return;
+    var dev = fbDev();
+    if (!dev) return;
+    var ref = fbRef("users/" + dev);
+    var setup = function () {
+      try {
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.0") });
+        ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
+        try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
+        if (window._fbHb) clearInterval(window._fbHb);
+        window._fbHb = setInterval(function () { try { ref.update({ lastSeen: Date.now(), online: true }); } catch (e) {} }, 60000);
+        fbRef("notices/current").on("value", function (s) { try { fbOnNotice(s ? s.val() : null); } catch (e) {} });
+      } catch (e) {}
+    };
+    var done = false;
+    var to = setTimeout(function () { if (!done) { done = true; setup(); } }, 8000);
+    if (FB_AUTH_P && FB_AUTH_P.then) FB_AUTH_P.then(function () { if (!done) { done = true; clearTimeout(to); setup(); } }, function () { if (!done) { done = true; clearTimeout(to); setup(); } });
+    else setup();
+  } catch (e) {}
+}
+function fbStopSession() {
+  try {
+    if (window._fbHb) { clearInterval(window._fbHb); window._fbHb = null; }
+    if (!FB_APP) return;
+    var ref = fbRef("users/" + fbDev());
+    try { ref.child("blocked").off(); } catch (e) {}
+    try { fbRef("notices/current").off(); } catch (e) {}
+    try { ref.update({ online: false, lastSeen: Date.now() }); } catch (e) {}
+  } catch (e) {}
+}
+function fbDeleteUser() {
+  try { if (FB_APP) fbRef("users/" + fbDev()).remove(); } catch (e) {}
+}
+function fbRenderUsers(o, users) {
+  try {
+    var w = o.querySelector("#fbUsers");
+    if (!w) return;
+    var list = [], total = 0, online = 0;
+    if (users) Object.keys(users).forEach(function (k) {
+      var u = users[k] || {}; u._dev = k; list.push(u); total++;
+      var last = +u.lastSeen || 0;
+      if (u.online === true && last && (Date.now() - last) < 300000) online++;
+    });
+    list.sort(function (x, y) { return (+y.lastSeen || 0) - (+x.lastSeen || 0); });
+    var me = fbDev();
+    var html = '<p class="fb-count">Total: <b>' + total + '</b> &nbsp;•&nbsp; Online now: <b>' + online + '</b></p>';
+    if (!list.length) html += '<p class="fb-hint">No users yet. Users appear here after they log in with v2.1.</p>';
+    list.forEach(function (u) {
+      var last = +u.lastSeen || 0;
+      var isOn = u.online === true && last && (Date.now() - last) < 300000;
+      var blocked = u.blocked === true;
+      var isMe = u._dev === me;
+      html += '<div class="fb-usr"><span class="fb-dot' + (isOn ? ' on' : '') + '"></span><div class="fb-usr-i"><b>' + fbEsc(u.name || "Unknown") + '</b><span>' + fbEsc(u.email || "") + '</span><span>' + fbEsc(u.device || u._dev) + ' • ' + (isOn ? "Online" : "Last seen " + fbAgo(last)) + (blocked ? ' • <b class="fb-blk-t">Blocked</b>' : "") + '</span></div>' +
+        (isMe ? '<span class="fb-you">You</span>' : '<button type="button" class="fb-btn sm" data-dev="' + fbEsc(u._dev) + '" data-blk="' + (blocked ? "0" : "1") + '">' + (blocked ? "Unblock" : "Block") + '</button>') + '</div>';
+    });
+    w.innerHTML = html;
+    var btns = w.querySelectorAll(".fb-btn[data-dev]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        var d = this.getAttribute("data-dev"), b = this.getAttribute("data-blk") === "1";
+        try { fbRef("users/" + d + "/blocked").set(b); } catch (e) {}
+      };
+    }
+  } catch (e) {}
+}
+function fbAdminInit(o) {
+  try {
+    if (!fbInit()) {
+      var w = o.querySelector("#fbUsers");
+      if (w) w.innerHTML = '<p class="fb-hint">Live users need internet — Firebase is not connected.</p>';
+    } else if (!window._fbUsersOn) {
+      window._fbUsersOn = true;
+      fbRef("users").on("value", function (s) { try { fbRenderUsers(o, s ? s.val() : null); } catch (e) {} });
+    }
+    var pub = o.querySelector("#fbNtPub");
+    if (pub) pub.onclick = function () {
+      var t = o.querySelector("#fbNtTitle").value.trim(), b = o.querySelector("#fbNtBody").value.trim();
+      var e = o.querySelector("#fbNtEr");
+      if (!t && !b) { if (e) e.textContent = "Write a notice first."; return; }
+      if (e) e.textContent = "";
+      try {
+        var n = { title: t || "Notice", body: b, at: firebase.database.ServerValue.TIMESTAMP, by: "Admin" };
+        fbRef("notices/current").set(n);
+        fbRef("notices/history").push(n);
+        o.querySelector("#fbNtTitle").value = ""; o.querySelector("#fbNtBody").value = "";
+        if (e) e.textContent = "Notice sent to all users.";
+      } catch (err) { if (e) e.textContent = "Could not send. Check internet and try again."; }
+    };
+    var clr = o.querySelector("#fbNtClr");
+    if (clr) clr.onclick = function () { try { fbRef("notices/current").remove(); var e = o.querySelector("#fbNtEr"); if (e) e.textContent = "Notice cleared."; } catch (err) {} };
+  } catch (e) {}
+}
+
 (function() {
   try {
     localStorage.setItem("__t", "1");
@@ -1973,8 +2222,7 @@ try {
         if (n.length < 2) { e.textContent = "Please enter your name."; return; }
         if (n.toLowerCase() !== s.name.toLowerCase() && !(s.email && n.toLowerCase() === String(s.email).toLowerCase())) { e.textContent = "Name or email does not match. Check and try again."; return; }
         if (s.pin && h($("siPin").value.trim()) !== s.pin) { e.textContent = "Wrong PIN. Try again."; return; }
-        enter(s);
-        if (!$("rmMe").checked) on(false);
+        fbGate(s, e, function() { enter(s); if (!$("rmMe").checked) on(false); });
       };
       var gp = "";
       $("dsAv").onclick = function() { pick(function(d) { gp = d; av($("dsAv"), { photo: d }); }); };
@@ -1987,7 +2235,8 @@ try {
         if (!$("suTerms").checked) { e.textContent = "Please accept the terms to continue."; return; }
         var rl = abRole($("suRef").value);
         if (!rl) { e.textContent = "Invalid code for this device. Send your Device ID to the admin to get your code."; return; }
-        enter({ name: n, pin: p2 ? h(p2) : "", photo: gp || "", role: rl, email: em });
+        var na = { name: n, pin: p2 ? h(p2) : "", photo: gp || "", role: rl, email: em };
+        fbGate(na, e, function() { enter(na); });
       };
     }
     function enter(a) {
@@ -1999,6 +2248,7 @@ try {
       av($("acAv"), a);
       $("apAdm").style.display = a.role === "admin" ? "block" : "none";
       gate.innerHTML = "";
+      try { fbStartSession(a); } catch (e) {}
     }
     $("acBtn").onclick = function(e) {
       e.stopPropagation();
@@ -2033,6 +2283,7 @@ try {
     $("apOut").onclick = function() {
       pn.classList.remove("show");
       on(false);
+      try { fbStopSession(); } catch (e) {}
       A = null;
       show();
     };
@@ -2055,6 +2306,7 @@ try {
       } catch (e) {
       }
       pn.classList.remove("show");
+      try { fbStopSession(); fbDeleteUser(); } catch (e) {}
       A = null;
       show();
     };
@@ -2073,7 +2325,7 @@ window.abAdmin = function() {
   var o = document.getElementById("abAdm");
   if (!o) {
     o = document.createElement("div"); o.id = "abAdm";
-    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>Admin Panel</h1><p>Generate a device-bound activation code for a user.</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>Ask for Device ID</span></div><div class="ab-step"><b>2</b><span>Generate code</span></div><div class="ab-step"><b>3</b><span>Share &amp; copy</span></div></div><label for="abDev">User\u2019s Device ID</label><input class="tf" id="abDev" maxlength="12" placeholder="e.g. ABCD-EFGH" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">Each code works only on the one device it was made for. The Device ID is shown on the user\u2019s Sign Up screen.</p><button class="gbtn p" id="abGen" type="button">Generate activation code</button><div id="abOut"></div></div></div>';
+    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>Admin Panel</h1><p>Generate a device-bound activation code for a user.</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>Ask for Device ID</span></div><div class="ab-step"><b>2</b><span>Generate code</span></div><div class="ab-step"><b>3</b><span>Share &amp; copy</span></div></div><label for="abDev">User\u2019s Device ID</label><input class="tf" id="abDev" maxlength="12" placeholder="e.g. ABCD-EFGH" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">Each code works only on the one device it was made for. The Device ID is shown on the user\u2019s Sign Up screen.</p><button class="gbtn p" id="abGen" type="button">Generate activation code</button><div class="fb-sec"><h2>Live users</h2><div id="fbUsers"><p class="fb-hint">Loading users&hellip;</p></div></div><div class="fb-sec"><h2>Send notice</h2><label for="fbNtTitle">Title</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="Notice title" autocomplete="off"><label for="fbNtBody">Message</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="Write the notice for all users"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">Send notice to all users</button> <button class="gbtn" id="fbNtClr" type="button">Clear current notice</button></div><div id="abOut"></div></div></div>';
     document.body.appendChild(o);
     o.querySelector("#abX").onclick = function() { o.className = ""; };
     o.querySelector("#abGen").onclick = function() {
@@ -2085,6 +2337,7 @@ window.abAdmin = function() {
       o.querySelector("#abC1").onclick = function() { abCopy(c); };
     };
   }
+  try { fbAdminInit(o); } catch (e) {}
   o.className = "show";
 };
 /* ===== PARTNER DATA: d = discount [name, segment, offer, card, zone, address]; e = 0% EMI [name, segment, tenor, address, min] ===== */
@@ -2445,7 +2698,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
 })();
 </script>
 <script>
-/* ===== Share DSE Helper (v2.0.0) ===== */
+/* ===== Share DSE Helper (v2.1.0) ===== */
 (function () {
   var LINK = "https://drive.google.com/drive/folders/1YNjG257gnszkNaLipigi2N3hLYyDkxOZ";
   var TEXT = "DSE Helper অ্যাপটি ডাউনলোড করুন";
