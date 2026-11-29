@@ -530,10 +530,12 @@ html:root #abTop{border:1px solid var(--nn);color:var(--nn);box-shadow:inset 2px
 .ds-soc-btn{all:unset;box-sizing:border-box;width:40px;height:40px;border-radius:50%;border:1.5px solid #e4e0f1;display:grid;place-items:center;cursor:pointer;color:#6c6685;transition:transform .15s,color .2s,border-color .2s}
 .ds-soc-btn svg{width:18px;height:18px;fill:currentColor}
 .ds-soc-btn:hover{transform:translateY(-2px)}
-.ds-soc-btn[data-soc="Facebook"]:hover{color:#1877f2;border-color:#1877f2}
-.ds-soc-btn[data-soc="Twitter"]:hover{color:#1da1f2;border-color:#1da1f2}
 .ds-soc-btn[data-soc="GitHub"]:hover{color:#171515;border-color:#171515}
-.ds-soc-btn[data-soc="LinkedIn"]:hover{color:#0a66c2;border-color:#0a66c2}
+.ds-lang{position:fixed;top:14px;right:14px;z-index:6;display:flex;gap:6px}
+.ds-lang button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid #e4e0f1;font-size:12px;font-weight:700;color:#6c6685}
+.ds-lang button.on{background:#5b5bd6;color:#fff;border-color:#5b5bd6}
+#sbmLang button{all:unset;box-sizing:border-box;cursor:pointer;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.14);font-size:12px;font-weight:700;color:#eef4ff}
+#sbmLang button.on{background:#fff;color:#123}
 .ds-i{display:block;width:100%;margin:6px 0;padding:12px 14px;border:1.5px solid #e4e0f1;border-radius:12px;background:#f5f3fb;color:#1b1535;font:inherit;font-size:15px;outline:0;max-width:none;box-shadow:none}
 .ds-i::placeholder{color:#8a85a3}.ds-i:focus{border-color:#ff4d6d;background:#fff;box-shadow:0 0 0 3px rgba(255,77,109,.16)}
 .ds-e{min-height:18px;margin:4px 0;color:#c42b2b;font-size:12.5px;text-align:center}
@@ -766,9 +768,228 @@ body.upd-checking .app{visibility:hidden}
 </head>
 <body>
 <script>
+/* ===== DSE Helper — language: Bangla / English (v2.1.2) =====
+   Choice is saved in localStorage "dse_lang" ("en" or "bn", default "en").
+   t(k) reads the saved language live, so templates built with t() are
+   correct at build time; dseApplyLang() re-translates live DOM (static
+   chrome + any open panel) when the user switches. Calculator internals
+   and merchant/category names stay English (financial terms / proper nouns). */
+window.DSE_I18N = {
+en: {
+login_title: "Log In", login_sub: "Welcome back! Enter your details.",
+login_email_ph: "Email or name", login_pin_ph: "Password (4-digit PIN)",
+remember: "Remember me", forgot: "Forgot password?", login_btn: "LOG IN",
+signup_title: "Sign Up", signup_sub: "Create your account to get started.",
+photo_title: "Add photo (optional)", su_name_ph: "Your name", su_email_ph: "Email",
+su_ref_ph: "Activation code (from admin)", device_id: "Your Device ID:",
+copy: "Copy", terms: "I accept the terms and conditions", register_btn: "REGISTER",
+ov_hello: "Hello, friend!", ov_hello_p: "Enter your personal details and start your journey with us.",
+ov_welcome: "Welcome Back!", ov_welcome_p: "To keep connected with us, please log in with your personal info.",
+soc_nc: "{soc} sign-in is not connected in this app yet.",
+pin_reset: "Your PIN lives only on this device. To reset it, delete the account from Account settings and sign up again with a new activation code.",
+err_noacct: "No account on this device yet. Please sign up.",
+err_name: "Please enter your name.",
+err_nomatch: "Name or email does not match. Check and try again.",
+err_pin: "Wrong PIN. Try again.",
+err_pin4: "PIN must be exactly 4 digits.",
+err_email: "Please enter a valid email address.",
+err_terms: "Please accept the terms to continue.",
+err_code: "Invalid code for this device. Send your Device ID to the admin to get your code.",
+tap_confirm: "Tap again to confirm", copied: "Copied", photo_err: "Could not read that photo. Try another image.",
+sw_limit: "Limit Finder", sw_dbr: "DBR", sw_comm: "Commission", sw_age: "Age", sw_emi: "EMI",
+sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live",
+nav_calc: "Salary calculator", nav_all: "All categories",
+cat_1: "Government / Semi-Govt", cat_2: "Armed Forces", cat_3: "Police", cat_4: "Banker & NBFI",
+cat_5: "Doctor (BMDC registration)", cat_6: "Doctor (Medical college)", cat_7: "Teacher",
+cat_8: "ICMAB / ICAB / FCA", cat_9: "Bangladesh Bank", cat_10: "Engineer",
+sb_search: "Search…", sb_offers: "OFFERS", sb_cats: "CATEGORIES", sb_share: "Share DSE Helper",
+sb_gh: "GitHub থেকে ডাউনলোড", sb_drv: "Drive থেকে ডাউনলোড", sb_account: "Account",
+sb_tag: "Credit card helper",
+ap_title: "My account", ap_name: "Name", ap_pin: "PIN (4 digits, optional)",
+ap_pin_ph: "Leave empty for no PIN", ap_admin: "Admin panel", ap_photo: "Change photo",
+ap_save: "Save changes", ap_out: "Log out", ap_del: "Delete account",
+upd_badge: "Update required", upd_h: "A new version is available",
+upd_p2: "is out. You must update to continue using the app.",
+upd_ver_your: "Your version:", upd_ver_latest: "Latest:",
+upd_now: "Update now", upd_link: "If the button does not open the download, copy this link:",
+upd_ask: "Please ask the admin for the new version.",
+fb_blocked_h: "Account blocked",
+fb_blocked_p: "This account has been blocked by the admin. Please contact the admin to restore access.",
+fb_retry: "Try again", fb_blocked_err: "This account is blocked. Contact the admin.",
+fb_ntc_badge: "Notice", fb_ntc_close: "Close",
+fb_mail_badge: "One-time setup", fb_mail_h: "Add your Gmail",
+fb_mail_p: "Enter your Gmail once so the admin can see your account.",
+fb_mail_save: "Save Gmail", fb_mail_later: "Later",
+fb_block: "Block", fb_unblock: "Unblock", fb_you: "You",
+fb_users_h: "Live users", fb_users_loading: "Loading users…", fb_ntc_h: "Send notice",
+fb_nt_title: "Title", fb_nt_title_ph: "Notice title", fb_nt_body: "Message",
+fb_nt_body_ph: "Write the notice for all users",
+fb_nt_pub: "Send notice to all users", fb_nt_clr: "Clear current notice",
+fb_nt_err: "Write a notice first.", fb_nt_cleared: "Notice cleared.",
+ab_h: "Admin Panel", ab_p: "Generate a device-bound activation code for a user.",
+ab_s1: "Ask for Device ID", ab_s2: "Generate code", ab_s3: "Share & copy",
+ab_dev_l: "User’s Device ID", ab_dev_ph: "e.g. ABCD-EFGH",
+ab_hint: "Each code works only on the one device it was made for. The Device ID is shown on the user’s Sign Up screen.",
+ab_gen: "Generate activation code"
+},
+bn: {
+login_title: "লগ ইন", login_sub: "আবার স্বাগতম! আপনার তথ্য দিন।",
+login_email_ph: "ইমেইল বা নাম", login_pin_ph: "পাসওয়ার্ড (৪ সংখ্যার পিন)",
+remember: "মনে রাখবেন", forgot: "পাসওয়ার্ড ভুলে গেছেন?", login_btn: "লগ ইন",
+signup_title: "সাইন আপ", signup_sub: "শুরু করতে আপনার অ্যাকাউন্ট তৈরি করুন।",
+photo_title: "ছবি যোগ করুন (ঐচ্ছিক)", su_name_ph: "আপনার নাম", su_email_ph: "ইমেইল",
+su_ref_ph: "অ্যাক্টিভেশন কোড (অ্যাডমিনের কাছ থেকে)", device_id: "আপনার ডিভাইস আইডি:",
+copy: "কপি", terms: "আমি শর্তাবলি মেনে নিচ্ছি", register_btn: "রেজিস্টার",
+ov_hello: "হ্যালো, বন্ধু!", ov_hello_p: "আপনার তথ্য দিন এবং আমাদের সাথে যাত্রা শুরু করুন।",
+ov_welcome: "আবার স্বাগতম!", ov_welcome_p: "সংযুক্ত থাকতে আপনার তথ্য দিয়ে লগ ইন করুন।",
+soc_nc: "এই অ্যাপে {soc} সাইন-ইন এখনো যুক্ত হয়নি।",
+pin_reset: "আপনার পিন শুধু এই ডিভাইসেই থাকে। রিসেট করতে অ্যাকাউন্ট সেটিংস থেকে অ্যাকাউন্ট মুছে নতুন অ্যাক্টিভেশন কোড দিয়ে আবার সাইন আপ করুন।",
+err_noacct: "এই ডিভাইসে এখনো কোনো অ্যাকাউন্ট নেই। সাইন আপ করুন।",
+err_name: "আপনার নাম দিন।",
+err_nomatch: "নাম বা ইমেইল মিলছে না। যাচাই করে আবার চেষ্টা করুন।",
+err_pin: "ভুল পিন। আবার চেষ্টা করুন।",
+err_pin4: "পিন ঠিক ৪ সংখ্যার হতে হবে।",
+err_email: "সঠিক একটি ইমেইল ঠিকানা দিন।",
+err_terms: "চালিয়ে যেতে শর্তাবলি মেনে নিন।",
+err_code: "এই ডিভাইসের জন্য কোডটি সঠিক নয়। আপনার ডিভাইস আইডি অ্যাডমিনকে পাঠিয়ে কোড নিন।",
+tap_confirm: "নিশ্চিত করতে আবার চাপ দিন", copied: "কপি হয়েছে", photo_err: "ছবিটি পড়া যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
+sw_limit: "লিমিট ফাইন্ডার", sw_dbr: "ডিবিআর", sw_comm: "কমিশন", sw_age: "বয়স", sw_emi: "ইএমআই",
+sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ",
+nav_calc: "বেতন ক্যালকুলেটর", nav_all: "সব ক্যাটাগরি",
+cat_1: "সরকারি / আধা-সরকারি", cat_2: "সশস্ত্র বাহিনী", cat_3: "পুলিশ", cat_4: "ব্যাংকার ও এনবিএফআই",
+cat_5: "ডাক্তার (বিএমডিসি রেজিস্ট্রেশন)", cat_6: "ডাক্তার (মেডিকেল কলেজ)", cat_7: "শিক্ষক",
+cat_8: "আইসিএমএবি / আইসিএবি / এফসিএ", cat_9: "বাংলাদেশ ব্যাংক", cat_10: "প্রকৌশলী",
+sb_search: "খুঁজুন…", sb_offers: "অফার", sb_cats: "ক্যাটাগরি", sb_share: "DSE Helper শেয়ার করুন",
+sb_gh: "GitHub থেকে ডাউনলোড", sb_drv: "Drive থেকে ডাউনলোড", sb_account: "অ্যাকাউন্ট",
+sb_tag: "ক্রেডিট কার্ড হেলপার",
+ap_title: "আমার অ্যাকাউন্ট", ap_name: "নাম", ap_pin: "পিন (৪ সংখ্যা, ঐচ্ছিক)",
+ap_pin_ph: "পিন না চাইলে খালি রাখুন", ap_admin: "অ্যাডমিন প্যানেল", ap_photo: "ছবি পরিবর্তন করুন",
+ap_save: "সংরক্ষণ করুন", ap_out: "লগ আউট", ap_del: "অ্যাকাউন্ট মুছুন",
+upd_badge: "আপডেট প্রয়োজন", upd_h: "নতুন সংস্করণ এসেছে",
+upd_p2: "এসেছে। অ্যাপ ব্যবহার চালিয়ে যেতে আপডেট করতেই হবে।",
+upd_ver_your: "আপনার সংস্করণ:", upd_ver_latest: "সর্বশেষ:",
+upd_now: "এখনই আপডেট করুন", upd_link: "বাটনে ডাউনলোড না খুললে এই লিংকটি কপি করুন:",
+upd_ask: "নতুন সংস্করণের জন্য অ্যাডমিনকে জিজ্ঞেস করুন।",
+fb_blocked_h: "অ্যাকাউন্ট ব্লক করা হয়েছে",
+fb_blocked_p: "অ্যাডমিন এই অ্যাকাউন্টটি ব্লক করেছেন। অ্যাক্সেস ফিরে পেতে অ্যাডমিনের সাথে যোগাযোগ করুন।",
+fb_retry: "আবার চেষ্টা করুন", fb_blocked_err: "এই অ্যাকাউন্টটি ব্লক করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন।",
+fb_ntc_badge: "নোটিশ", fb_ntc_close: "বন্ধ করুন",
+fb_mail_badge: "একবারের সেটআপ", fb_mail_h: "আপনার Gmail যোগ করুন",
+fb_mail_p: "একবার আপনার Gmail দিন, যাতে অ্যাডমিন আপনার অ্যাকাউন্ট দেখতে পারেন।",
+fb_mail_save: "Gmail সংরক্ষণ করুন", fb_mail_later: "পরে",
+fb_block: "ব্লক করুন", fb_unblock: "আনব্লক করুন", fb_you: "আপনি",
+fb_users_h: "লাইভ ব্যবহারকারী", fb_users_loading: "ব্যবহারকারী লোড হচ্ছে…", fb_ntc_h: "নোটিশ পাঠান",
+fb_nt_title: "শিরোনাম", fb_nt_title_ph: "নোটিশের শিরোনাম", fb_nt_body: "বার্তা",
+fb_nt_body_ph: "সব ব্যবহারকারীর জন্য নোটিশ লিখুন",
+fb_nt_pub: "সব ব্যবহারকারীকে নোটিশ পাঠান", fb_nt_clr: "বর্তমান নোটিশ মুছুন",
+fb_nt_err: "আগে একটি নোটিশ লিখুন।", fb_nt_cleared: "নোটিশ মোছা হয়েছে।",
+ab_h: "অ্যাডমিন প্যানেল", ab_p: "একজন ব্যবহারকারীর জন্য ডিভাইস-নির্দিষ্ট অ্যাক্টিভেশন কোড তৈরি করুন।",
+ab_s1: "ডিভাইস আইডি চান", ab_s2: "কোড তৈরি করুন", ab_s3: "শেয়ার ও কপি করুন",
+ab_dev_l: "ব্যবহারকারীর ডিভাইস আইডি", ab_dev_ph: "যেমন ABCD-EFGH",
+ab_hint: "প্রতিটি কোড শুধু সেই ডিভাইসেই কাজ করে যার জন্য তৈরি। ডিভাইস আইডি ব্যবহারকারীর সাইন আপ স্ক্রিনে দেখা যায়।",
+ab_gen: "অ্যাক্টিভেশন কোড তৈরি করুন"
+}
+};
+function dseLang() { try { return localStorage.getItem("dse_lang") || "en"; } catch (e) { return "en"; } }
+function t(k) { var L = window.DSE_I18N[dseLang()] || window.DSE_I18N.en; var v = L[k]; if (v == null) v = window.DSE_I18N.en[k]; return v == null ? k : v; }
+function dseSetLang(l) { try { localStorage.setItem("dse_lang", l); } catch (e) {} dseApplyLang(); }
+function dseApplyLang() {
+  try { document.documentElement.lang = dseLang() === "bn" ? "bn" : "en"; } catch (e) {}
+  function tx(sel, key) { var el = document.querySelector(sel); if (el) el.textContent = t(key); }
+  function ph(sel, key) { var el = document.querySelector(sel); if (el) el.setAttribute("placeholder", t(key)); }
+  function lastText(sel, key) { var el = document.querySelector(sel); if (el && el.childNodes.length) { var n = el.childNodes[el.childNodes.length - 1]; if (n.nodeType === 3) n.textContent = " " + t(key); } }
+  var SW = { limit: "sw_limit", dbr: "sw_dbr", comm: "sw_comm", age: "sw_age", emi: "sw_emi", dps: "sw_dps", pct: "sw_pct", basic: "sw_basic", offers: "sw_offers", live: "sw_live" };
+  Object.keys(SW).forEach(function (a) { tx('.sw-b[data-app="' + a + '"] span', SW[a]); });
+  tx('#nav button[data-id="calc"] span', "nav_calc");
+  tx('#nav button[data-id="all"] span', "nav_all");
+  for (var i = 1; i <= 10; i++) tx('#nav button[data-id="' + i + '"] span', "cat_" + i);
+  tx("#cur", "nav_all");
+  tx("#sbmSearch .sbm-t", "sb_search");
+  var lbs = document.querySelectorAll(".sbm-lbl span");
+  if (lbs[0]) lbs[0].textContent = t("sb_offers");
+  if (lbs[1]) lbs[1].textContent = t("sb_cats");
+  tx("#sbmShare .sbm-t", "sb_share");
+  tx("#sbmGh .sbm-t", "sb_gh");
+  tx("#sbmDrv .sbm-t", "sb_drv");
+  tx("#sbmUr", "sb_account");
+  tx("#sbmTg .sbm-sub", "sb_tag");
+  tx("#apanel h3", "ap_title");
+  tx('label[for="apName"]', "ap_name");
+  tx('label[for="apPin"]', "ap_pin");
+  ph("#apPin", "ap_pin_ph");
+  tx("#apAdm", "ap_admin");
+  tx("#apPh", "ap_photo");
+  tx("#apSave", "ap_save");
+  tx("#apOut", "ap_out");
+  tx("#apDel", "ap_del");
+  tx(".ab-head h1", "ab_h");
+  tx(".ab-head p", "ab_p");
+  var st = document.querySelectorAll(".ab-step span");
+  if (st[0]) st[0].textContent = t("ab_s1");
+  if (st[1]) st[1].textContent = t("ab_s2");
+  if (st[2]) st[2].textContent = t("ab_s3");
+  tx('label[for="abDev"]', "ab_dev_l");
+  ph("#abDev", "ab_dev_ph");
+  tx(".ab-hint", "ab_hint");
+  tx("#abGen", "ab_gen");
+  var fh = document.querySelectorAll(".fb-sec h2");
+  if (fh[0]) fh[0].textContent = t("fb_users_h");
+  if (fh[1]) fh[1].textContent = t("fb_ntc_h");
+  tx('label[for="fbNtTitle"]', "fb_nt_title");
+  ph("#fbNtTitle", "fb_nt_title_ph");
+  tx('label[for="fbNtBody"]', "fb_nt_body");
+  ph("#fbNtBody", "fb_nt_body_ph");
+  tx("#fbNtPub", "fb_nt_pub");
+  tx("#fbNtClr", "fb_nt_clr");
+  document.querySelectorAll(".fb-btn.sm[data-dev]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
+  document.querySelectorAll(".fb-you").forEach(function (y) { y.textContent = t("fb_you"); });
+  tx("#fbBlk h1", "fb_blocked_h");
+  tx("#fbBlk p", "fb_blocked_p");
+  tx("#fbBlkRe", "fb_retry");
+  tx("#fbNtc .fb-badge", "fb_ntc_badge");
+  tx("#fbNtcX", "fb_ntc_close");
+  tx("#fbMail .fb-badge", "fb_mail_badge");
+  tx("#fbMail h1", "fb_mail_h");
+  tx("#fbMail p", "fb_mail_p");
+  tx("#fbMailGo", "fb_mail_save");
+  tx("#fbMailLater", "fb_mail_later");
+  tx("#upd .upd-badge", "upd_badge");
+  tx("#upd h1", "upd_h");
+  tx("#upd .upd-btn", "upd_now");
+  tx("#dsIn h1", "login_title");
+  tx("#dsIn .ds-s", "login_sub");
+  ph("#siName", "login_email_ph");
+  ph("#siPin", "login_pin_ph");
+  lastText("#dsIn .ds-check", "remember");
+  tx("#fgPw", "forgot");
+  tx("#siGo", "login_btn");
+  tx("#dsUp h1", "signup_title");
+  tx("#dsUp .ds-s", "signup_sub");
+  var av = document.getElementById("dsAv"); if (av) av.setAttribute("title", t("photo_title"));
+  ph("#suName", "su_name_ph");
+  ph("#suEmail", "su_email_ph");
+  ph("#suPin", "login_pin_ph");
+  ph("#suRef", "su_ref_ph");
+  var dv = document.querySelector(".ds-dev"); if (dv && dv.childNodes.length && dv.childNodes[0].nodeType === 3) dv.childNodes[0].textContent = t("device_id") + " ";
+  tx("#dsCp", "copy");
+  lastText("#dsUp .ds-terms", "terms");
+  tx("#suGo", "register_btn");
+  tx(".bf-front h2", "ov_hello");
+  tx(".bf-front p", "ov_hello_p");
+  tx("#dsToUp", "register_btn");
+  tx(".bf-back h2", "ov_welcome");
+  tx(".bf-back p", "ov_welcome_p");
+  tx("#dsToIn", "login_btn");
+  var cur = dseLang();
+  document.querySelectorAll("#dsLang button[data-lang], #sbmLang button[data-lang]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === cur); });
+}
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", dseApplyLang); } else { dseApplyLang(); }
+</script>
+
+<script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.1";
+  var CURRENT = "2.1.2";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -801,8 +1022,8 @@ body.upd-checking .app{visibility:hidden}
     document.body.classList.remove("upd-checking");
     window.DSE_UPDATE_BLOCKED = true;
     window.DSE_DL_URL = dl;
-    ov.innerHTML = '<div class="upd-card"><div class="upd-logo">DE</div><span class="upd-badge">Update required</span><h1>A new version is available</h1><p>DSE Helper <b>v' + esc(latest) + '</b> is out. You must update to continue using the app.</p><p class="upd-ver">Your version: v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; Latest: v' + esc(latest) + '</p>' +
-      (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">Update now</a><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">If the button does not open the download, copy this link:<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">Please ask the admin for the new version.</p>') + '</div>';
+    ov.innerHTML = '<div class="upd-card"><div class="upd-logo">DE</div><span class="upd-badge">' + t("upd_badge") + '</span><h1>' + t("upd_h") + '</h1><p>DSE Helper <b>v' + esc(latest) + '</b> ' + t("upd_p2") + '</p><p class="upd-ver">' + t("upd_ver_your") + ' v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; ' + t("upd_ver_latest") + ' v' + esc(latest) + '</p>' +
+      (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">' + t("upd_now") + '</a><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">' + t("upd_link") + '<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">' + t("upd_ask") + '</p>') + '</div>';
     ov.classList.add("show");
     if (timer) clearTimeout(timer);
     settled = true;
@@ -840,8 +1061,9 @@ body.upd-checking .app{visibility:hidden}
   <div class="sbm-cats" id="sbmCats"></div>
   <div style="flex:1;min-height:20px"></div>
   <button type="button" class="sbm-row" id="sbmShare"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span><span class="sbm-t">Share DSE Helper</span></button>
+  <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
-  <a class="sbm-row" id="sbmDrv" href="https://drive.google.com/drive/folders/1YNjG257gnszkNaLipigi2N3hLYyDkxOZ" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
+  <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -969,7 +1191,7 @@ body.upd-checking .app{visibility:hidden}
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.1 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.2 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1067,8 +1289,8 @@ function abToast(m) {
   t.textContent = m; t.className = "show"; clearTimeout(t._h); t._h = setTimeout(function() { t.className = ""; }, 1800);
 }
 function abCopy(t) {
-  function fb() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); abToast("Copied"); } catch (e) {} document.body.removeChild(a); }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function() { abToast("Copied"); }, fb); else fb();
+  function fb() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); abToast(t("copied")); } catch (e) {} document.body.removeChild(a); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function() { abToast(t("copied")); }, fb); else fb();
 }
 function abShare(t) { if (navigator.share) navigator.share({ text: t }).catch(function() {}); else abCopy(t); }
 
@@ -1119,7 +1341,7 @@ function fbGate(acct, errEl, okFn) {
       try {
         fbRef("users/" + fbDev() + "/blocked").once("value").then(function (s) {
           if (done) return; done = true; clearTimeout(to);
-          if (s && s.val() === true) { if (errEl) errEl.textContent = "This account is blocked. Contact the admin."; }
+          if (s && s.val() === true) { if (errEl) errEl.textContent = t("fb_blocked_err"); }
           else allow();
         }).catch(function () { if (!done) { done = true; clearTimeout(to); allow(); } });
       } catch (e) { if (!done) { done = true; clearTimeout(to); allow(); } }
@@ -1132,7 +1354,7 @@ function fbShowBlocked() {
     var o = document.getElementById("fbBlk");
     if (!o) {
       o = document.createElement("div"); o.id = "fbBlk";
-      o.innerHTML = '<div class="fb-card"><h1>Account blocked</h1><p>This account has been blocked by the admin. Please contact the admin to restore access.</p><button type="button" class="fb-btn" id="fbBlkRe">Try again</button></div>';
+      o.innerHTML = '<div class="fb-card"><h1>' + t("fb_blocked_h") + '</h1><p>' + t("fb_blocked_p") + '</p><button type="button" class="fb-btn" id="fbBlkRe">' + t("fb_retry") + '</button></div>';
       document.body.appendChild(o);
       o.querySelector("#fbBlkRe").onclick = function () {
         try {
@@ -1159,14 +1381,14 @@ function fbOnNotice(n) {
     window._fbNtcShown = true;
     if (!m) {
       m = document.createElement("div"); m.id = "fbNtc";
-      m.innerHTML = '<div class="fb-card"><span class="fb-badge">Notice</span><h1 id="fbNtcT"></h1><p id="fbNtcB"></p><button type="button" class="fb-btn" id="fbNtcX">Close</button></div>';
+      m.innerHTML = '<div class="fb-card"><span class="fb-badge">' + t("fb_ntc_badge") + '</span><h1 id="fbNtcT"></h1><p id="fbNtcB"></p><button type="button" class="fb-btn" id="fbNtcX">' + t("fb_ntc_close") + '</button></div>';
       document.body.appendChild(m);
       m.querySelector("#fbNtcX").onclick = function () {
         try { localStorage.setItem("ntc_seen", String(at || Date.now())); } catch (e) {}
         m.className = "";
       };
     }
-    m.querySelector("#fbNtcT").textContent = n.title || "Notice";
+    m.querySelector("#fbNtcT").textContent = n.title || t("fb_ntc_badge");
     m.querySelector("#fbNtcB").textContent = n.body || "";
     m.className = "show";
   } catch (e) {}
@@ -1178,11 +1400,11 @@ function fbAskEmail(a) {
     var o = document.getElementById("fbMail");
     if (o) { o.className = "show"; return; }
     o = document.createElement("div"); o.id = "fbMail";
-    o.innerHTML = '<div class="fb-card"><span class="fb-badge">One-time setup</span><h1>Add your Gmail</h1><p>Enter your Gmail once so the admin can see your account.</p><input class="tf" id="fbMailIn" type="email" placeholder="you@gmail.com" autocomplete="off"><div class="gerr" id="fbMailEr"></div><button type="button" class="fb-btn" id="fbMailGo">Save Gmail</button> <button type="button" class="fb-btn" id="fbMailLater">Later</button></div>';
+    o.innerHTML = '<div class="fb-card"><span class="fb-badge">' + t("fb_mail_badge") + '</span><h1>' + t("fb_mail_h") + '</h1><p>' + t("fb_mail_p") + '</p><input class="tf" id="fbMailIn" type="email" placeholder="you@gmail.com" autocomplete="off"><div class="gerr" id="fbMailEr"></div><button type="button" class="fb-btn" id="fbMailGo">' + t("fb_mail_save") + '</button> <button type="button" class="fb-btn" id="fbMailLater">' + t("fb_mail_later") + '</button></div>';
     document.body.appendChild(o);
     o.querySelector("#fbMailGo").onclick = function () {
       var em = o.querySelector("#fbMailIn").value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { o.querySelector("#fbMailEr").textContent = "Please enter a valid email address."; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { o.querySelector("#fbMailEr").textContent = t("err_email"); return; }
       a.email = em;
       try { localStorage.setItem("acct", JSON.stringify(a)); } catch (e) {}
       try { if (FB_APP) fbRef("users/" + fbDev()).update({ email: em }); } catch (e) {}
@@ -1204,7 +1426,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.1") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.2") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -1251,7 +1473,7 @@ function fbRenderUsers(o, users) {
       var blocked = u.blocked === true;
       var isMe = u._dev === me;
       html += '<div class="fb-usr"><span class="fb-dot' + (isOn ? ' on' : '') + '"></span><div class="fb-usr-i"><b>' + fbEsc(u.name || "Unknown") + '</b><span>' + fbEsc(u.email || "") + '</span><span>' + fbEsc(u.device || u._dev) + ' • ' + (isOn ? "Online" : "Last seen " + fbAgo(last)) + (blocked ? ' • <b class="fb-blk-t">Blocked</b>' : "") + '</span></div>' +
-        (isMe ? '<span class="fb-you">You</span>' : '<button type="button" class="fb-btn sm" data-dev="' + fbEsc(u._dev) + '" data-blk="' + (blocked ? "0" : "1") + '">' + (blocked ? "Unblock" : "Block") + '</button>') + '</div>';
+        (isMe ? '<span class="fb-you">' + t("fb_you") + '</span>' : '<button type="button" class="fb-btn sm" data-dev="' + fbEsc(u._dev) + '" data-blk="' + (blocked ? "0" : "1") + '">' + (blocked ? t("fb_unblock") : t("fb_block")) + '</button>') + '</div>';
     });
     w.innerHTML = html;
     var btns = w.querySelectorAll(".fb-btn[data-dev]");
@@ -1276,7 +1498,7 @@ function fbAdminInit(o) {
     if (pub) pub.onclick = function () {
       var t = o.querySelector("#fbNtTitle").value.trim(), b = o.querySelector("#fbNtBody").value.trim();
       var e = o.querySelector("#fbNtEr");
-      if (!t && !b) { if (e) e.textContent = "Write a notice first."; return; }
+      if (!t && !b) { if (e) e.textContent = t("fb_nt_err"); return; }
       if (e) e.textContent = "";
       try {
         var n = { title: t || "Notice", body: b, at: firebase.database.ServerValue.TIMESTAMP, by: "Admin" };
@@ -1287,7 +1509,7 @@ function fbAdminInit(o) {
       } catch (err) { if (e) e.textContent = "Could not send. Check internet and try again."; }
     };
     var clr = o.querySelector("#fbNtClr");
-    if (clr) clr.onclick = function () { try { fbRef("notices/current").remove(); var e = o.querySelector("#fbNtEr"); if (e) e.textContent = "Notice cleared."; } catch (err) {} };
+    if (clr) clr.onclick = function () { try { fbRef("notices/current").remove(); var e = o.querySelector("#fbNtEr"); if (e) e.textContent = t("fb_nt_cleared"); } catch (err) {} };
   } catch (e) {}
 }
 
@@ -1378,7 +1600,7 @@ function est(r) {
 }
 function buildNav() {
   $("cur").textContent = sel === "all" ? "All categories" : SHORT[sel];
-  $("nav").innerHTML = [`<button data-id="calc" class="${sel === "calc" ? "on" : ""}"><span>Salary calculator</span></button>`, `<button data-id="all" class="${sel === "all" ? "on" : ""}"><span>All categories</span><small>${ROWS.length}</small></button>`].concat(DB.sections.map((s) => `<button data-id="${s.serial}" class="${sel === s.serial ? "on" : ""}" title="${esc(s.title)}"><span>${esc(SHORT[s.serial])}</span><small>${s.records.length}</small></button>`)).join("");
+  $("nav").innerHTML = [`<button data-id="calc" class="${sel === "calc" ? "on" : ""}"><span>' + t("nav_calc") + '</span></button>`, `<button data-id="all" class="${sel === "all" ? "on" : ""}"><span>' + t("nav_all") + '</span><small>${ROWS.length}</small></button>`].concat(DB.sections.map((s) => `<button data-id="${s.serial}" class="${sel === s.serial ? "on" : ""}" title="${esc(s.title)}"><span>${esc(t("cat_" + s.serial))}</span><small>${s.records.length}</small></button>`)).join("");
   $("nav").querySelectorAll("button").forEach((b) => b.onclick = () => {
     const d = b.dataset.id;
     sel = d === "all" || d === "calc" || d === "dbr" || d === "comm" ? d : +d;
@@ -1425,7 +1647,7 @@ function home(secs) {
   const opts = DB.sections.filter((s) => s.records.every((r) => r.salary_multiplier));
   let h = calc();
   if (!(salary > 0)) return h + `<div class="card empty">Enter your monthly salary above, then choose a category to see your limit.</div>`;
-  h += `<div class="pick" role="group" aria-label="Choose category">${opts.map((s) => `<button type="button" class="chip ${mcat === s.serial ? "on" : ""}" data-m="${s.serial}">${esc(SHORT[s.serial])}</button>`).join("")}</div>`;
+  h += `<div class="pick" role="group" aria-label="Choose category">${opts.map((s) => `<button type="button" class="chip ${mcat === s.serial ? "on" : ""}" data-m="${s.serial}">${esc(t("cat_" + s.serial))}</button>`).join("")}</div>`;
   return h + (secs.length ? secs.map((s) => sectionCard(s)).join("") : `<div class="card empty">Choose a category to see the limit for BDT ${fmt(salary)}.</div>`);
 }
 function bindPick() {
@@ -2114,8 +2336,10 @@ try {
     function pick(cb) {
       var f = document.createElement("input");
       f.type = "file"; f.accept = "image/*";
+      f.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
       f.onchange = function() {
         var fl = f.files && f.files[0];
+        if (f.parentNode) f.parentNode.removeChild(f);
         if (!fl) return;
         var r = new FileReader();
         r.onload = function() {
@@ -2127,10 +2351,13 @@ try {
             c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s);
             cb(c.toDataURL("image/jpeg", .82));
           };
+          im.onerror = function() { cb(null); };
           im.src = r.result;
         };
+        r.onerror = function() { cb(null); };
         r.readAsDataURL(fl);
       };
+      document.body.appendChild(f);
       f.click();
     }
     var main = document.querySelector("main");
@@ -2144,7 +2371,7 @@ try {
     var pn = document.createElement("div");
     pn.className = "apanel";
     pn.id = "apanel";
-    pn.innerHTML = '<h3>My account</h3><label for="apName">Name</label><input class="tf" id="apName" maxlength="60" autocomplete="off"><label for="apPin">PIN (4 digits, optional)</label><input class="tf" id="apPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Leave empty for no PIN"><div class="gerr" id="apErr"></div><button type="button" class="gbtn" id="apAdm" style="display:none">\u{1F6E0} Admin panel</button><button type="button" class="gbtn" id="apPh">\u{1F4F7} Change photo</button><button type="button" class="gbtn p" id="apSave">Save changes</button><button type="button" class="gbtn" id="apOut">Log out</button><button type="button" class="gbtn d" id="apDel">Delete account</button>';
+    pn.innerHTML = '<h3>' + t("ap_title") + '</h3><label for="apName">' + t("ap_name") + '</label><input class="tf" id="apName" maxlength="60" autocomplete="off"><label for="apPin">' + t("ap_pin") + '</label><input class="tf" id="apPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="' + t("ap_pin_ph") + '"><div class="gerr" id="apErr"></div><button type="button" class="gbtn" id="apAdm" style="display:none">\u{1F6E0} \' + t("ap_admin") + \'</button><button type="button" class="gbtn" id="apPh">\u{1F4F7} \' + t("ap_photo") + \'</button><button type="button" class="gbtn p" id="apSave">' + t("ap_save") + '</button><button type="button" class="gbtn" id="apOut">' + t("ap_out") + '</button><button type="button" class="gbtn d" id="apDel">' + t("ap_del") + '</button>';
     document.body.appendChild(pn);
     function show() {
       gate.className = "show";
@@ -2155,34 +2382,32 @@ try {
     }
     function gr(name) {
       var H = new Date().getHours(), g = H >= 5 && H < 12 ? "Morning" : H >= 12 && H < 17 ? "Afternoon" : "Evening";
+      if (dseLang() === "bn") return "হাই, শুভ " + (g === "Morning" ? "সকাল" : g === "Afternoon" ? "দুপুর" : "সন্ধ্যা") + " " + name + "!";
       return "Hi, Good " + g + " " + name + "!";
     }
     function draw() {
       var a = ld(); if (a && !a.role) a = null;
       var T = AB_APP_NAME;
-      var SOC = '<button type="button" class="ds-soc-btn" data-soc="Facebook" aria-label="Continue with Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>' +
-        '<button type="button" class="ds-soc-btn" data-soc="Twitter" aria-label="Continue with Twitter"><svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></button>' +
-        '<button type="button" class="ds-soc-btn" data-soc="GitHub" aria-label="Continue with GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></button>' +
-        '<button type="button" class="ds-soc-btn" data-soc="LinkedIn" aria-label="Continue with LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></button>';
-      gate.innerHTML = '<div class="dsl' + (a ? "" : " up") + '" id="dsl">' +
-        '<div class="dsl-f dsl-in" id="dsIn"><h1>Log In</h1><p class="ds-s">Welcome back! Enter your details.</p>' +
+      var SOC =                 '<button type="button" class="ds-soc-btn" data-soc="GitHub" aria-label="Continue with GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></button>';
+      gate.innerHTML = '<div class="ds-lang" id="dsLang"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></div>' + '<div class="dsl' + (a ? "" : " up") + '" id="dsl">' +
+        '<div class="dsl-f dsl-in" id="dsIn"><h1>' + t("login_title") + '</h1><p class="ds-s">' + t("login_sub") + '</p>' +
         '<div class="ds-soc">' + SOC + '</div>' +
-        '<input class="ds-i" id="siName" placeholder="Email or name" maxlength="60" autocomplete="off">' +
-        '<input class="ds-i" id="siPin" type="password" inputmode="numeric" maxlength="4" placeholder="Password (4-digit PIN)" autocomplete="off">' +
-        '<div class="ds-row"><label class="ds-check"><input type="checkbox" id="rmMe" checked> Remember me</label><a href="#" class="ds-link" id="fgPw">Forgot password?</a></div>' +
-        '<div class="ds-e" id="siErr"></div><button class="ds-b" id="siGo" type="button">LOG IN</button></div>' +
-        '<div class="dsl-f dsl-up" id="dsUp"><h1>Sign Up</h1><p class="ds-s">Create your account to get started.</p>' +
+        '<input class="ds-i" id="siName" placeholder="' + t("login_email_ph") + '" maxlength="60" autocomplete="off">' +
+        '<input class="ds-i" id="siPin" type="password" inputmode="numeric" maxlength="4" placeholder="' + t("login_pin_ph") + '" autocomplete="off">' +
+        '<div class="ds-row"><label class="ds-check"><input type="checkbox" id="rmMe" checked> ' + t("remember") + '</label><a href="#" class="ds-link" id="fgPw">' + t("forgot") + '</a></div>' +
+        '<div class="ds-e" id="siErr"></div><button class="ds-b" id="siGo" type="button">' + t("login_btn") + '</button></div>' +
+        '<div class="dsl-f dsl-up" id="dsUp"><h1>' + t("signup_title") + '</h1><p class="ds-s">' + t("signup_sub") + '</p>' +
         '<div class="ds-soc">' + SOC + '</div>' +
-        '<div class="ds-av" id="dsAv" role="button" tabindex="0" title="Add photo (optional)">\u{1F4F7}</div>' +
-        '<input class="ds-i" id="suName" placeholder="Your name" maxlength="60" autocomplete="off">' +
-        '<input class="ds-i" id="suEmail" type="email" placeholder="Email" autocomplete="off">' +
-        '<input class="ds-i" id="suPin" type="password" inputmode="numeric" maxlength="4" placeholder="Password (4-digit PIN)" autocomplete="off">' +
-        '<input class="ds-i" id="suRef" placeholder="Activation code (from admin)" autocomplete="off" autocapitalize="characters">' +
-        '<div class="ds-dev">Your Device ID: <b>' + abFmt(abDev()) + '</b> <button type="button" class="ds-cp" id="dsCp">Copy</button></div>' +
-        '<label class="ds-check ds-terms"><input type="checkbox" id="suTerms"> I accept the terms and conditions</label>' +
-        '<div class="ds-e" id="suErr"></div><button class="ds-b" id="suGo" type="button">REGISTER</button></div>' +
-        '<div class="dsl-ov"><div class="bf-face bf-front"><h2>Hello, friend!</h2><p>Enter your personal details and start your journey with us.</p><button class="ds-g" id="dsToUp" type="button">REGISTER</button></div>' +
-        '<div class="bf-face bf-back"><h2>Welcome Back!</h2><p>To keep connected with us, please log in with your personal info.</p><button class="ds-g" id="dsToIn" type="button">LOG IN</button></div></div></div>';
+        '<div class="ds-av" id="dsAv" role="button" tabindex="0" title="\' + t("photo_title") + \'">\u{1F4F7}</div>' +
+        '<input class="ds-i" id="suName" placeholder="' + t("su_name_ph") + '" maxlength="60" autocomplete="off">' +
+        '<input class="ds-i" id="suEmail" type="email" placeholder="' + t("su_email_ph") + '" autocomplete="off">' +
+        '<input class="ds-i" id="suPin" type="password" inputmode="numeric" maxlength="4" placeholder="' + t("login_pin_ph") + '" autocomplete="off">' +
+        '<input class="ds-i" id="suRef" placeholder="' + t("su_ref_ph") + '" autocomplete="off" autocapitalize="characters">' +
+        '<div class="ds-dev">' + t("device_id") + ' <b>' + abFmt(abDev()) + '</b> <button type="button" class="ds-cp" id="dsCp">' + t("copy") + '</button></div>' +
+        '<label class="ds-check ds-terms"><input type="checkbox" id="suTerms"> ' + t("terms") + '</label>' +
+        '<div class="ds-e" id="suErr"></div><button class="ds-b" id="suGo" type="button">' + t("register_btn") + '</button></div>' +
+        '<div class="dsl-ov"><div class="bf-face bf-front"><h2>' + t("ov_hello") + '</h2><p>' + t("ov_hello_p") + '</p><button class="ds-g" id="dsToUp" type="button">' + t("register_btn") + '</button></div>' +
+        '<div class="bf-face bf-back"><h2>' + t("ov_welcome") + '</h2><p>' + t("ov_welcome_p") + '</p><button class="ds-g" id="dsToIn" type="button">' + t("login_btn") + '</button></div></div></div>';
       var dsl = $("dsl");
       function sync() {
         var up = dsl.classList.contains("up");
@@ -2190,18 +2415,19 @@ try {
         $("dsIn").setAttribute("aria-hidden", up); $("dsUp").setAttribute("aria-hidden", !up);
       }
       sync();
+      document.querySelectorAll("#dsLang button").forEach(function(b) { b.onclick = function() { dseSetLang(b.getAttribute("data-lang")); draw(); dseApplyLang(); }; });
       $("dsToIn").onclick = function() { dsl.classList.remove("up"); sync(); };
       $("dsToUp").onclick = function() { dsl.classList.add("up"); sync(); };
       $("dsCp").onclick = function() { abCopy(abFmt(abDev())); };
       document.querySelectorAll(".ds-soc-btn").forEach(function(b) {
         b.onclick = function() {
           var e = dsl.classList.contains("up") ? $("suErr") : $("siErr");
-          e.textContent = b.getAttribute("data-soc") + " sign-in is not connected in this app yet.";
+          e.textContent = t("soc_nc").replace("{soc}", b.getAttribute("data-soc"));
         };
       });
       $("fgPw").onclick = function(ev) {
         ev.preventDefault();
-        $("siErr").textContent = "Your PIN lives only on this device. To reset it, delete the account from Account settings and sign up again with a new activation code.";
+        $("siErr").textContent = t("pin_reset");
       };
       if (a) $("siName").value = a.name;
       [["siName", "siGo"], ["siPin", "siGo"], ["suName", "suGo"], ["suEmail", "suGo"], ["suPin", "suGo"], ["suRef", "suGo"]].forEach(function(p) {
@@ -2210,23 +2436,23 @@ try {
       $("siGo").onclick = function() {
         var s = ld(); if (s && !s.role) s = null;
         var n = $("siName").value.trim().replace(/\s+/g, " "), e = $("siErr");
-        if (!s) { e.textContent = "No account on this device yet. Please sign up."; return; }
-        if (n.length < 2) { e.textContent = "Please enter your name."; return; }
-        if (n.toLowerCase() !== s.name.toLowerCase() && !(s.email && n.toLowerCase() === String(s.email).toLowerCase())) { e.textContent = "Name or email does not match. Check and try again."; return; }
-        if (s.pin && h($("siPin").value.trim()) !== s.pin) { e.textContent = "Wrong PIN. Try again."; return; }
+        if (!s) { e.textContent = t("err_noacct"); return; }
+        if (n.length < 2) { e.textContent = t("err_name"); return; }
+        if (n.toLowerCase() !== s.name.toLowerCase() && !(s.email && n.toLowerCase() === String(s.email).toLowerCase())) { e.textContent = t("err_nomatch"); return; }
+        if (s.pin && h($("siPin").value.trim()) !== s.pin) { e.textContent = t("err_pin"); return; }
         fbGate(s, e, function() { enter(s); if (!$("rmMe").checked) on(false); });
       };
       var gp = "";
-      $("dsAv").onclick = function() { pick(function(d) { gp = d; av($("dsAv"), { photo: d }); }); };
+      $("dsAv").onclick = function() { pick(function(d) { if (!d) return; gp = d; av($("dsAv"), { photo: d }); }); };
       $("suGo").onclick = function() {
         var n = $("suName").value.trim().replace(/\s+/g, " "), p2 = $("suPin").value.trim(), e = $("suErr");
-        if (n.length < 2) { e.textContent = "Please enter your name."; return; }
-        if (p2 && !/^\d{4}$/.test(p2)) { e.textContent = "PIN must be exactly 4 digits."; return; }
+        if (n.length < 2) { e.textContent = t("err_name"); return; }
+        if (p2 && !/^\d{4}$/.test(p2)) { e.textContent = t("err_pin4"); return; }
         var em = $("suEmail").value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { e.textContent = "Please enter a valid email address."; return; }
-        if (!$("suTerms").checked) { e.textContent = "Please accept the terms to continue."; return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { e.textContent = t("err_email"); return; }
+        if (!$("suTerms").checked) { e.textContent = t("err_terms"); return; }
         var rl = abRole($("suRef").value);
-        if (!rl) { e.textContent = "Invalid code for this device. Send your Device ID to the admin to get your code."; return; }
+        if (!rl) { e.textContent = t("err_code"); return; }
         var na = { name: n, pin: p2 ? h(p2) : "", photo: gp || "", role: rl, email: em };
         fbGate(na, e, function() { enter(na); });
       };
@@ -2254,15 +2480,15 @@ try {
       if (!pn.contains(e.target)) pn.classList.remove("show");
     });
     $("apAdm").onclick = function() { pn.classList.remove("show"); window.abAdmin && window.abAdmin(); };
-    $("apPh").onclick = function() { pick(function(d) { A.photo = d; sv(); av($("acAv"), A); }); };
+    $("apPh").onclick = function() { pick(function(d) { if (!d) { var e = $("apErr"); if (e) e.textContent = t("photo_err"); return; } A.photo = d; sv(); av($("acAv"), A); }); };
     $("apSave").onclick = function() {
       var n = $("apName").value.trim().replace(/\s+/g, " "), p = $("apPin").value.trim();
       if (n.length < 2) {
-        $("apErr").textContent = "Please enter your name.";
+        $("apErr").textContent = t("err_name");
         return;
       }
       if (p && !/^\d{4}$/.test(p)) {
-        $("apErr").textContent = "PIN must be exactly 4 digits.";
+        $("apErr").textContent = t("err_pin4");
         return;
       }
       A.name = n;
@@ -2283,15 +2509,15 @@ try {
       var t = this;
       if (!t.dataset.s) {
         t.dataset.s = "1";
-        t.textContent = "Tap again to confirm";
+        t.textContent = t("tap_confirm");
         setTimeout(function() {
           delete t.dataset.s;
-          t.textContent = "Delete account";
+          t.textContent = t("ap_del");
         }, 4e3);
         return;
       }
       delete t.dataset.s;
-      t.textContent = "Delete account";
+      t.textContent = t("ap_del");
       try {
         localStorage.removeItem("acct");
         localStorage.removeItem("acct_on");
@@ -2317,7 +2543,7 @@ window.abAdmin = function() {
   var o = document.getElementById("abAdm");
   if (!o) {
     o = document.createElement("div"); o.id = "abAdm";
-    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>Admin Panel</h1><p>Generate a device-bound activation code for a user.</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>Ask for Device ID</span></div><div class="ab-step"><b>2</b><span>Generate code</span></div><div class="ab-step"><b>3</b><span>Share &amp; copy</span></div></div><label for="abDev">User\u2019s Device ID</label><input class="tf" id="abDev" maxlength="12" placeholder="e.g. ABCD-EFGH" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">Each code works only on the one device it was made for. The Device ID is shown on the user\u2019s Sign Up screen.</p><button class="gbtn p" id="abGen" type="button">Generate activation code</button><div class="fb-sec"><h2>Live users</h2><div id="fbUsers"><p class="fb-hint">Loading users&hellip;</p></div></div><div class="fb-sec"><h2>Send notice</h2><label for="fbNtTitle">Title</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="Notice title" autocomplete="off"><label for="fbNtBody">Message</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="Write the notice for all users"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">Send notice to all users</button> <button class="gbtn" id="fbNtClr" type="button">Clear current notice</button></div><div id="abOut"></div></div></div>';
+    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">\' + t("ab_dev_l") + \'</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">\' + t("ab_hint") + \'</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div id="abOut"></div></div></div>';
     document.body.appendChild(o);
     o.querySelector("#abX").onclick = function() { o.className = ""; };
     o.querySelector("#abGen").onclick = function() {
@@ -2468,6 +2694,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     place();
   }
   $("sbmTg").onclick = function() { close(); };
+  document.querySelectorAll("#sbmLang button").forEach(function(b) { b.onclick = function(ev) { ev.stopPropagation(); dseSetLang(b.getAttribute("data-lang")); build(); place(); }; });
   $("sbmApps").onclick = function(e) {
     var b = e.target.closest(".sbm-row"); if (!b) return;
     var o = document.querySelector('.switcher .sw-b[data-app="offers"]');
