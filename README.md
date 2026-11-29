@@ -1,44 +1,54 @@
-# DSE Helper — Android project (GitHub Actions APK build)
+name: Build DSE Helper APK
 
-This folder holds the Android project that turns the DSE Helper single HTML
-file into an installable APK — built automatically on GitHub, no phone tool
-needed.
+permissions:
+  contents: write
 
-## What's inside
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
-- `app/src/main/assets/index.html` — the DSE Helper app (v2.0: force update,
-  Live AB Bank section, Share button, new logo, smooth sidebar).
-- `app/src/main/java/com/dse/helper/MainActivity.java` — a WebView wrapper:
-  loads the HTML from assets, keeps accounts working (localStorage on),
-  opens bank/Drive links in the phone's browser.
-- `app/src/main/res/drawable/ic_launcher.xml` — the app icon (vector version
-  of the DSE logo: navy rounded square with the rising chart arrow).
-- `.github/workflows/build-apk.yml` — the GitHub Actions workflow.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
 
-## How the APK gets built
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-1. Push this folder to a GitHub repo (branch `main`).
-2. GitHub Actions runs "Build DSE Helper APK" automatically.
-3. When it finishes, open the run → **Artifacts** → download
-   **DSE-Helper-v2.0.0** → the APK is inside.
-   (Or run it manually: repo → Actions → Build DSE Helper APK → Run workflow.)
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-34 build-tools;34.0.0
 
-## Updating the app later
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
 
-1. Replace `app/src/main/assets/index.html` with the new file.
-2. In `app/build.gradle`, raise `versionCode` by 1 and set `versionName`
-   (e.g. 201 / '2.0.1').
-3. Push → a new APK is built.
-4. Update the Drive version file (`dse-version.json`) to the new version and
-   point its `downloadUrl` at the new APK, so old versions are forced to update.
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --stacktrace
 
-## Important — read this
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DSE-Helper-v2.0.0
+          path: app/build/outputs/apk/debug/app-debug.apk
 
-- **Package name is `com.dse.helper`.** It must never change once users
-  install the app — changing it makes a different app.
-- **This APK is signed with GitHub's debug key.** It installs as a *new* app,
-  not as an update over the Hopweb APK (different signature). Existing
-  Hopweb users must uninstall the old app first — and will lose their
-  accounts/PINs stored in it. New users can install this APK directly.
-- Force update still works: the app checks the version file on Google Drive
-  at launch, exactly like the Hopweb build.
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DSE-Helper.apk
+          gh release create v2.0.0 DSE-Helper.apk --title "DSE Helper v2.0.0" --notes "DSE Helper v2.0.0 — force update, Live AB Bank section, Share button, new logo, smooth sidebar." || gh release upload v2.0.0 DSE-Helper.apk --clobber
+
+      - name: Upload APK to Google Drive
+        if: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS != '' }}
+        env:
+          GOOGLE_DRIVE_CREDENTIALS: ${{ secrets.GOOGLE_DRIVE_CREDENTIALS }}
+        run: |
+          pip install --quiet google-api-python-client google-auth
+          python3 .github/scripts/upload_to_drive.py DSE-Helper.apk
