@@ -758,6 +758,9 @@ body.upd-checking .app{visibility:hidden}
 .fb-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#0e5c52,#7b5cf0);padding:4px 10px;border-radius:20px}
 .fb-btn{display:inline-block;background:var(--pri,#0e5c52);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
 .fb-btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.fb-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.fb-btn.danger{background:#b3261e}
+.fb-btn.danger.sure{background:#7a1a14}
 .fb-sec{margin-top:18px;border-top:1px solid var(--line,#dbe4e2);padding-top:14px;text-align:left}
 .fb-sec h2{font-size:16px;margin:0 0 10px}
 .fb-sec label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
@@ -830,6 +833,10 @@ fb_mail_badge: "One-time setup", fb_mail_h: "Add your Gmail",
 fb_mail_p: "Enter your Gmail once so the admin can see your account.",
 fb_mail_save: "Save Gmail", fb_mail_later: "Later",
 fb_block: "Block", fb_unblock: "Unblock", fb_you: "You",
+fb_delete: "Delete", fb_delete_sure: "Sure?", fb_online: "Online", fb_last_seen: "Last seen", fb_blocked_t: "Blocked",
+fb_total: "Total", fb_online_now: "Online now", fb_no_users: "No users yet. Users appear here after they log in with v2.1.",
+fb_just_now: "just now", fb_min_ago: "min ago", fb_mins_ago: "mins ago", fb_hour_ago: "hour ago", fb_hours_ago: "hours ago", fb_day_ago: "day ago", fb_days_ago: "days ago",
+fb_nt_sent: "Notice sent to all users.", fb_nt_fail: "Could not send. Check internet and try again.", fb_nt_dflt: "Notice", fb_no_conn: "Live users need internet — Firebase is not connected.",
 fb_users_h: "Live users", fb_users_loading: "Loading users…", fb_ntc_h: "Send notice",
 fb_nt_title: "Title", fb_nt_title_ph: "Notice title", fb_nt_body: "Message",
 fb_nt_body_ph: "Write the notice for all users",
@@ -887,6 +894,10 @@ fb_mail_badge: "একবারের সেটআপ", fb_mail_h: "আপনা
 fb_mail_p: "একবার আপনার Gmail দিন, যাতে অ্যাডমিন আপনার অ্যাকাউন্ট দেখতে পারেন।",
 fb_mail_save: "Gmail সংরক্ষণ করুন", fb_mail_later: "পরে",
 fb_block: "ব্লক করুন", fb_unblock: "আনব্লক করুন", fb_you: "আপনি",
+fb_delete: "ডিলিট করুন", fb_delete_sure: "নিশ্চিত?", fb_online: "অনলাইন", fb_last_seen: "শেষ দেখা", fb_blocked_t: "ব্লকড",
+fb_total: "মোট", fb_online_now: "এখন অনলাইন", fb_no_users: "এখনো কোনো ব্যবহারকারী নেই। ব্যবহারকারীরা v2.1 দিয়ে লগ ইন করলে এখানে দেখাবে।",
+fb_just_now: "এইমাত্র", fb_min_ago: "মিনিট আগে", fb_mins_ago: "মিনিট আগে", fb_hour_ago: "ঘণ্টা আগে", fb_hours_ago: "ঘণ্টা আগে", fb_day_ago: "দিন আগে", fb_days_ago: "দিন আগে",
+fb_nt_sent: "নোটিশ সব ব্যবহারকারীকে পাঠানো হয়েছে।", fb_nt_fail: "পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", fb_nt_dflt: "নোটিশ", fb_no_conn: "লাইভ ব্যবহারকারী দেখতে ইন্টারনেট লাগবে — Firebase সংযুক্ত নয়।",
 fb_users_h: "লাইভ ব্যবহারকারী", fb_users_loading: "ব্যবহারকারী লোড হচ্ছে…", fb_ntc_h: "নোটিশ পাঠান",
 fb_nt_title: "শিরোনাম", fb_nt_title_ph: "নোটিশের শিরোনাম", fb_nt_body: "বার্তা",
 fb_nt_body_ph: "সব ব্যবহারকারীর জন্য নোটিশ লিখুন",
@@ -949,7 +960,8 @@ function dseApplyLang() {
   ph("#fbNtBody", "fb_nt_body_ph");
   tx("#fbNtPub", "fb_nt_pub");
   tx("#fbNtClr", "fb_nt_clr");
-  document.querySelectorAll(".fb-btn.sm[data-dev]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
+  document.querySelectorAll(".fb-btn.sm[data-blk]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
+  document.querySelectorAll(".fb-btn.sm[data-del]").forEach(function (b) { if (b.getAttribute("data-sure") !== "1") b.textContent = t("fb_delete"); });
   document.querySelectorAll(".fb-you").forEach(function (y) { y.textContent = t("fb_you"); });
   tx("#fbBlk h1", "fb_blocked_h");
   tx("#fbBlk p", "fb_blocked_p");
@@ -997,7 +1009,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.8";
+  var CURRENT = "2.1.9";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -1217,7 +1229,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.8 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.9 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1336,10 +1348,10 @@ function fbAgo(ts) {
   try {
     var d = Date.now() - (+ts || 0);
     if (d < 0) d = 0;
-    if (d < 60000) return "just now";
-    if (d < 3600000) { var m = Math.floor(d / 60000); return m + (m === 1 ? " min ago" : " mins ago"); }
-    if (d < 86400000) { var h = Math.floor(d / 3600000); return h + (h === 1 ? " hour ago" : " hours ago"); }
-    var dd = Math.floor(d / 86400000); return dd + (dd === 1 ? " day ago" : " days ago");
+    if (d < 60000) return t("fb_just_now");
+    if (d < 3600000) { var m = Math.floor(d / 60000); return m + " " + (m === 1 ? t("fb_min_ago") : t("fb_mins_ago")); }
+    if (d < 86400000) { var h = Math.floor(d / 3600000); return h + " " + (h === 1 ? t("fb_hour_ago") : t("fb_hours_ago")); }
+    var dd = Math.floor(d / 86400000); return dd + " " + (dd === 1 ? t("fb_day_ago") : t("fb_days_ago"));
   } catch (e) { return ""; }
 }
 function fbInit() {
@@ -1456,7 +1468,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.8") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.9") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -1495,22 +1507,35 @@ function fbRenderUsers(o, users) {
     });
     list.sort(function (x, y) { return (+y.lastSeen || 0) - (+x.lastSeen || 0); });
     var me = fbDev();
-    var html = '<p class="fb-count">Total: <b>' + total + '</b> &nbsp;•&nbsp; Online now: <b>' + online + '</b></p>';
-    if (!list.length) html += '<p class="fb-hint">No users yet. Users appear here after they log in with v2.1.</p>';
+    var html = '<p class="fb-count">' + t("fb_total") + ': <b>' + total + '</b> &nbsp;•&nbsp; ' + t("fb_online_now") + ': <b>' + online + '</b></p>';
+    if (!list.length) html += '<p class="fb-hint">' + t("fb_no_users") + '</p>';
     list.forEach(function (u) {
       var last = +u.lastSeen || 0;
       var isOn = u.online === true && last && (Date.now() - last) < 300000;
       var blocked = u.blocked === true;
       var isMe = u._dev === me;
-      html += '<div class="fb-usr"><span class="fb-dot' + (isOn ? ' on' : '') + '"></span><div class="fb-usr-i"><b>' + fbEsc(u.name || "Unknown") + '</b><span>' + fbEsc(u.email || "") + '</span><span>' + fbEsc(u.device || u._dev) + ' • ' + (isOn ? "Online" : "Last seen " + fbAgo(last)) + (blocked ? ' • <b class="fb-blk-t">Blocked</b>' : "") + '</span></div>' +
-        (isMe ? '<span class="fb-you">' + t("fb_you") + '</span>' : '<button type="button" class="fb-btn sm" data-dev="' + fbEsc(u._dev) + '" data-blk="' + (blocked ? "0" : "1") + '">' + (blocked ? t("fb_unblock") : t("fb_block")) + '</button>') + '</div>';
+      html += '<div class="fb-usr"><span class="fb-dot' + (isOn ? ' on' : '') + '"></span><div class="fb-usr-i"><b>' + fbEsc(u.name || "Unknown") + '</b><span>' + fbEsc(u.email || "") + '</span><span>' + fbEsc(u.device || u._dev) + ' • ' + (isOn ? t("fb_online") : t("fb_last_seen") + " " + fbAgo(last)) + (blocked ? ' • <b class="fb-blk-t">' + t("fb_blocked_t") + '</b>' : "") + '</span></div>' +
+        (isMe ? '<span class="fb-you">' + t("fb_you") + '</span>' : '<span class="fb-acts"><button type="button" class="fb-btn sm" data-dev="' + fbEsc(u._dev) + '" data-blk="' + (blocked ? "0" : "1") + '">' + (blocked ? t("fb_unblock") : t("fb_block")) + '</button><button type="button" class="fb-btn sm danger" data-dev="' + fbEsc(u._dev) + '" data-del="1">' + t("fb_delete") + '</button></span>') + '</div>';
     });
     w.innerHTML = html;
-    var btns = w.querySelectorAll(".fb-btn[data-dev]");
+    var btns = w.querySelectorAll(".fb-btn[data-blk]");
     for (var i = 0; i < btns.length; i++) {
       btns[i].onclick = function () {
         var d = this.getAttribute("data-dev"), b = this.getAttribute("data-blk") === "1";
         try { fbRef("users/" + d + "/blocked").set(b); } catch (e) {}
+      };
+    }
+    var dels = w.querySelectorAll(".fb-btn[data-del]");
+    for (var j = 0; j < dels.length; j++) {
+      dels[j].onclick = function () {
+        if (this.getAttribute("data-sure") === "1") {
+          var d = this.getAttribute("data-dev");
+          try { fbRef("users/" + d).remove(); } catch (e) {}
+        } else {
+          this.setAttribute("data-sure", "1");
+          this.classList.add("sure");
+          this.textContent = t("fb_delete_sure");
+        }
       };
     }
   } catch (e) {}
@@ -1519,7 +1544,7 @@ function fbAdminInit(o) {
   try {
     if (!fbInit()) {
       var w = o.querySelector("#fbUsers");
-      if (w) w.innerHTML = '<p class="fb-hint">Live users need internet — Firebase is not connected.</p>';
+      if (w) w.innerHTML = '<p class="fb-hint">' + t("fb_no_conn") + '</p>';
     } else if (!window._fbUsersOn) {
       window._fbUsersOn = true;
       fbRef("users").on("value", function (s) { try { fbRenderUsers(o, s ? s.val() : null); } catch (e) {} });
@@ -1531,12 +1556,12 @@ function fbAdminInit(o) {
       if (!t && !b) { if (e) e.textContent = t("fb_nt_err"); return; }
       if (e) e.textContent = "";
       try {
-        var n = { title: t || "Notice", body: b, at: firebase.database.ServerValue.TIMESTAMP, by: "Admin" };
+        var n = { title: t || t("fb_nt_dflt"), body: b, at: firebase.database.ServerValue.TIMESTAMP, by: "Admin" };
         fbRef("notices/current").set(n);
         fbRef("notices/history").push(n);
         o.querySelector("#fbNtTitle").value = ""; o.querySelector("#fbNtBody").value = "";
-        if (e) e.textContent = "Notice sent to all users.";
-      } catch (err) { if (e) e.textContent = "Could not send. Check internet and try again."; }
+        if (e) e.textContent = t("fb_nt_sent");
+      } catch (err) { if (e) e.textContent = t("fb_nt_fail"); }
     };
     var clr = o.querySelector("#fbNtClr");
     if (clr) clr.onclick = function () { try { fbRef("notices/current").remove(); var e = o.querySelector("#fbNtEr"); if (e) e.textContent = t("fb_nt_cleared"); } catch (err) {} };
