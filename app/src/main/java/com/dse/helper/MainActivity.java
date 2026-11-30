@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
 import android.view.KeyEvent;
+import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -95,6 +96,11 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        // Native share sheet (v2.1.12): navigator.share() does not reliably open
+        // the system share sheet from inside a WebView, so the page calls this
+        // bridge instead. It fires a normal ACTION_SEND chooser with every app
+        // the phone offers (WhatsApp, Facebook, Messenger, ...).
+        webView.addJavascriptInterface(new ShareBridge(), "DSEShare");
         // The address MUST come from WebViewAssetLoader.DEFAULT_DOMAIN
         // ("appassets.androidplatform.net" in webkit 1.12.0) - hardcoding the
         // old documented address "appassets.androidx.webkit.internal" broke
@@ -123,6 +129,26 @@ public class MainActivity extends Activity {
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             startActivity(intent);
         } catch (Exception ignored) {}
+    }
+
+    private class ShareBridge {
+        @JavascriptInterface
+        public void share(final String title, final String text, final String url) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String body = text == null ? "" : text;
+                        if (url != null && url.length() > 0) body = body + "\n" + url;
+                        Intent intent = new Intent(Intent.ACTION_SEND);
+                        intent.setType("text/plain");
+                        if (title != null) intent.putExtra(Intent.EXTRA_SUBJECT, title);
+                        intent.putExtra(Intent.EXTRA_TEXT, body);
+                        startActivity(Intent.createChooser(intent, title));
+                    } catch (Exception ignored) {}
+                }
+            });
+        }
     }
 
     @Override

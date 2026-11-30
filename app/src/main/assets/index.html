@@ -1009,7 +1009,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.10";
+  var CURRENT = "2.1.12";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -1229,7 +1229,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.10 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.12 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1330,7 +1330,7 @@ function abCopy(t) {
   function fb() { var a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); abToast(t("copied")); } catch (e) {} document.body.removeChild(a); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function() { abToast(t("copied")); }, fb); else fb();
 }
-function abShare(t) { if (navigator.share) navigator.share({ text: t }).catch(function() {}); else abCopy(t); }
+function abShare(t) { if (window.DSEShare && window.DSEShare.share) { try { window.DSEShare.share("DSE Helper", t, ""); return; } catch (e) {} } if (navigator.share) navigator.share({ text: t }).catch(function() {}); else abCopy(t); }
 
 /* ===== Firebase — live users, block/unblock, notices (v2.1.0) ===== */
 var FB_CFG = {
@@ -1468,7 +1468,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.10") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.12") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2974,9 +2974,9 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
 })();
 </script>
 <script>
-/* ===== Share DSE Helper (v2.1.0) ===== */
+/* ===== Share DSE Helper (v2.1.12: share only the latest APK, not the folder) ===== */
 (function () {
-  var LINK = "https://drive.google.com/drive/folders/1YNjG257gnszkNaLipigi2N3hLYyDkxOZ";
+  var LINK = "https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk";
   var TEXT = "DSE Helper অ্যাপটি ডাউনলোড করুন";
   var btn = document.getElementById("sbmShare");
   if (!btn) return;
@@ -3007,6 +3007,9 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   }
   btn.addEventListener("click", function () {
     document.body.classList.remove("open");
+    if (window.DSEShare && window.DSEShare.share) {
+      try { window.DSEShare.share("DSE Helper", TEXT, LINK); return; } catch (e) {}
+    }
     if (navigator.share) {
       navigator.share({ title: "DSE Helper", text: TEXT, url: LINK }).catch(function (err) {
         if (err && err.name !== "AbortError") copyLink();
