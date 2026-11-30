@@ -1009,7 +1009,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.9";
+  var CURRENT = "2.1.10";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
   window.DSE_APP_VERSION = CURRENT;
@@ -1229,7 +1229,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.9 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.10 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1468,7 +1468,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.9") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.10") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2426,7 +2426,7 @@ try {
     var pn = document.createElement("div");
     pn.className = "apanel";
     pn.id = "apanel";
-    pn.innerHTML = '<h3>' + t("ap_title") + '</h3><label for="apName">' + t("ap_name") + '</label><input class="tf" id="apName" maxlength="60" autocomplete="off"><label for="apPin">' + t("ap_pin") + '</label><input class="tf" id="apPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="' + t("ap_pin_ph") + '"><div class="gerr" id="apErr"></div><button type="button" class="gbtn" id="apAdm" style="display:none">\u{1F6E0} \' + t("ap_admin") + \'</button><button type="button" class="gbtn" id="apPh">\u{1F4F7} \' + t("ap_photo") + \'</button><button type="button" class="gbtn p" id="apSave">' + t("ap_save") + '</button><button type="button" class="gbtn" id="apOut">' + t("ap_out") + '</button><button type="button" class="gbtn d" id="apDel">' + t("ap_del") + '</button>';
+    pn.innerHTML = '<h3>' + t("ap_title") + '</h3><label for="apName">' + t("ap_name") + '</label><input class="tf" id="apName" maxlength="60" autocomplete="off"><label for="apPin">' + t("ap_pin") + '</label><input class="tf" id="apPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="' + t("ap_pin_ph") + '"><div class="gerr" id="apErr"></div><button type="button" class="gbtn" id="apAdm" style="display:none">\u{1F6E0} ' + t("ap_admin") + '</button><button type="button" class="gbtn" id="apPh">\u{1F4F7} ' + t("ap_photo") + '</button><button type="button" class="gbtn p" id="apSave">' + t("ap_save") + '</button><button type="button" class="gbtn" id="apOut">' + t("ap_out") + '</button><button type="button" class="gbtn d" id="apDel">' + t("ap_del") + '</button>';
     document.body.appendChild(pn);
     function show() {
       gate.className = "show";
@@ -2453,7 +2453,7 @@ try {
         '<div class="ds-e" id="siErr"></div><button class="ds-b" id="siGo" type="button">' + t("login_btn") + '</button></div>' +
         '<div class="dsl-f dsl-up" id="dsUp"><h1>' + t("signup_title") + '</h1><p class="ds-s">' + t("signup_sub") + '</p>' +
         '<div class="ds-soc">' + SOC + '</div>' +
-        '<div class="ds-av" id="dsAv" role="button" tabindex="0" title="\' + t("photo_title") + \'">\u{1F4F7}</div>' +
+        '<div class="ds-av" id="dsAv" role="button" tabindex="0" title="' + t("photo_title") + '">\u{1F4F7}</div>' +
         '<input class="ds-i" id="suName" placeholder="' + t("su_name_ph") + '" maxlength="60" autocomplete="off">' +
         '<input class="ds-i" id="suEmail" type="email" placeholder="' + t("su_email_ph") + '" autocomplete="off">' +
         '<input class="ds-i" id="suPin" type="password" inputmode="numeric" maxlength="4" placeholder="' + t("login_pin_ph") + '" autocomplete="off">' +
@@ -2600,7 +2600,7 @@ window.abAdmin = function() {
   var o = document.getElementById("abAdm");
   if (!o) {
     o = document.createElement("div"); o.id = "abAdm";
-    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">\' + t("ab_dev_l") + \'</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">\' + t("ab_hint") + \'</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div id="abOut"></div></div></div>';
+    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">' + t("ab_dev_l") + '</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">' + t("ab_hint") + '</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div id="abOut"></div></div></div>';
     document.body.appendChild(o);
     o.querySelector("#abX").onclick = function() { o.className = ""; };
     o.querySelector("#abGen").onclick = function() {
