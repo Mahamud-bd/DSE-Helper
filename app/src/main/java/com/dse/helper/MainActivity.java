@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Message;
+import android.util.Base64;
 import android.view.KeyEvent;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -15,7 +16,10 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
+import java.io.File;
+import java.io.FileOutputStream;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -101,6 +105,9 @@ public class MainActivity extends Activity {
         // bridge instead. It fires a normal ACTION_SEND chooser with every app
         // the phone offers (WhatsApp, Facebook, Messenger, ...).
         webView.addJavascriptInterface(new ShareBridge(), "DSEShare");
+        // In-app update (v2.1.14): downloads the APK inside the app and
+        // opens the system installer (see UpdateBridge below).
+        webView.addJavascriptInterface(new UpdateBridge(), "DSEUpdate");
         // The address MUST come from WebViewAssetLoader.DEFAULT_DOMAIN
         // ("appassets.androidplatform.net" in webkit 1.12.0) - hardcoding the
         // old documented address "appassets.androidx.webkit.internal" broke
@@ -148,6 +155,133 @@ public class MainActivity extends Activity {
                     } catch (Exception ignored) {}
                 }
             });
+        }
+
+        // Share a notification photo (v2.1.13): the page passes the photo as a
+        // JPEG data URL. It is written to the cache dir and shared through a
+        // FileProvider content URI, so WhatsApp/Facebook/Messenger receive the
+        // actual image (a file:// URI would be rejected on Android 7+).
+        // On any failure, fall back to the text-only share sheet.
+        @JavascriptInterface
+        public void shareImage(final String title, final String text, final String dataUrl) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String b64 = dataUrl;
+                        int comma = dataUrl.indexOf(',');
+                        if (comma >= 0) b64 = dataUrl.substring(comma + 1);
+                        byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                        File dir = new File(getCacheDir(), "shared");
+                        dir.mkdirs();
+                        File f = new File(dir, "dse-share.jpg");
+                        FileOutputStream fos = new FileOutputStream(f);
+                        fos.write(bytes);
+                        fos.close();
+                        android.net.Uri uri = FileProvider.getUriForFile(MainActivity.this, "com.dse.helper.fileprovider", f);
+                        Intent intent = new Intent(Intent.ACTION_SEND);
+                        intent.setType("image/jpeg");
+                        if (title != null) intent.putExtra(Intent.EXTRA_SUBJECT, title);
+                        intent.putExtra(Intent.EXTRA_TEXT, text == null ? "" : text);
+                        intent.putExtra(Intent.EXTRA_STREAM, uri);
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(Intent.createChooser(intent, title));
+                    } catch (Exception e) {
+                        share(title, text, "");
+                    }
+                }
+            });
+        }
+    }
+
+    // In-app update (v2.1.14): the page downloads the APK through this
+    // bridge instead of the browser. The file is written to the cache
+    // dir and installed through the FileProvider (same provider the
+    // notification photo share uses). The system installer still asks
+    // the user to tap Install once - Android does not allow silent
+    // installs for sideloaded apps. On Android 8+ the user must also
+    // allow "install unknown apps" for DSE Helper once (canInstall()
+    // reports it; openInstallSettings() opens that settings page).
+    private class UpdateBridge {
+        private volatile int progress = -2; // -2 not started, -1 failed, 0-100
+        private volatile boolean downloading = false;
+
+        @JavascriptInterface
+        public boolean canInstall() {
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                try { return getPackageManager().canRequestPackageInstalls(); } catch (Exception e) { return false; }
+            }
+            return true;
+        }
+
+        @JavascriptInterface
+        public void openInstallSettings() {
+            try {
+                Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            } catch (Exception ignored) {}
+        }
+
+        @JavascriptInterface
+        public void startDownload(final String url) {
+            if (downloading) return;
+            downloading = true;
+            progress = 0;
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        java.net.URL u = new java.net.URL(url);
+                        java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
+                        c.setConnectTimeout(30000);
+                        c.setReadTimeout(30000);
+                        c.setInstanceFollowRedirects(true);
+                        c.connect();
+                        int total = c.getContentLength();
+                        java.io.InputStream in = c.getInputStream();
+                        File dir = new File(getCacheDir(), "shared");
+                        dir.mkdirs();
+                        File f = new File(dir, "DSE-Helper.apk");
+                        FileOutputStream out = new FileOutputStream(f);
+                        byte[] buf = new byte[8192];
+                        int n;
+                        long got = 0;
+                        while ((n = in.read(buf)) != -1) {
+                            out.write(buf, 0, n);
+                            got += n;
+                            if (total > 0) progress = (int) (got * 100 / total);
+                        }
+                        out.close();
+                        in.close();
+                        progress = 100;
+                    } catch (Exception e) {
+                        progress = -1;
+                    } finally {
+                        downloading = false;
+                    }
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public int getProgress() {
+            return progress;
+        }
+
+        @JavascriptInterface
+        public boolean install() {
+            try {
+                File f = new File(new File(getCacheDir(), "shared"), "DSE-Helper.apk");
+                if (!f.exists()) return false;
+                android.net.Uri uri = FileProvider.getUriForFile(MainActivity.this, "com.dse.helper.fileprovider", f);
+                Intent intent = new Intent(Intent.ACTION_VIEW);
+                intent.setDataAndType(uri, "application/vnd.android.package-archive");
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
         }
     }
 

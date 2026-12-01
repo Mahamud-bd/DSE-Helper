@@ -701,6 +701,13 @@ html:root #acBtn{display:none!important}
 /* ===== Force update (v2.0.0) ===== */
 #upd{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:20px;background:linear-gradient(160deg,#0b1b3d,#241a5e);color:#fff;overflow:auto}
 #upd.show{display:grid}
+.upd-prog{font-size:13px;color:#5d6e6c;margin:12px 0 0}
+.upd-prog[hidden]{display:none}
+.sbm-ver{margin:10px 14px 0;padding:10px 12px;border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:12px;color:#cfe0dd;display:flex;flex-direction:column;gap:8px}
+.sbm-ver-t{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sbm-ver-t b{color:#fff}
+#sbmChk{all:unset;cursor:pointer;text-align:center;background:#fff;color:#123;border-radius:9px;padding:8px 10px;font-size:12.5px;font-weight:700}
+#sbmChk:disabled{opacity:.6;cursor:default}
 body.upd-checking .app{visibility:hidden}
 .upd-card{width:min(420px,100%);background:#fff;color:#1b1535;border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .upd-logo{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,#0b3d91,#7b2ff7)}
@@ -763,6 +770,33 @@ body.upd-checking .app{visibility:hidden}
 .fb-btn.danger.sure{background:#7a1a14}
 .fb-sec{margin-top:18px;border-top:1px solid var(--line,#dbe4e2);padding-top:14px;text-align:left}
 .fb-sec h2{font-size:16px;margin:0 0 10px}
+.ntf-bell{all:unset;cursor:pointer;position:relative;margin-left:auto;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:19px;flex:none}
+.ntf-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.ntf-badge[hidden]{display:none}
+#ntfView{position:fixed;inset:0;z-index:130;display:none;background:#edf1f0;padding:24px 16px;overflow-y:auto}
+#ntfView.show{display:flex;align-items:flex-start;justify-content:center}
+.ntf-panel{background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28);width:100%;max-width:560px;max-height:calc(100vh - 48px);overflow-y:auto}
+.ntf-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0b3d91,#1d7be0 55%,#7b2ff7);color:#fff;padding:14px 16px;border-radius:18px 18px 0 0}
+.ntf-head h1{flex:1;margin:0;font-size:18px;color:#fff}
+.ntf-x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;display:grid;place-items:center;flex:none}
+.ntf-list{padding:14px 16px 24px}
+.ntf-card{background:#fff;border:1px solid #dbe4e2;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 8px 28px rgba(40,60,120,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #ntfView{background:#000}:root:not([data-theme="light"]) .ntf-panel,:root:not([data-theme="light"]) .ntf-card{background:#000}:root:not([data-theme="light"]) .ntf-card{border-color:#243836}:root:not([data-theme="light"]) .ntf-card h2,:root:not([data-theme="light"]) .ntf-card p{color:#e4efed}:root:not([data-theme="light"]) .ntf-meta,:root:not([data-theme="light"]) .ntf-empty{color:#93a8a5}}
+html[data-theme="dark"] #ntfView{background:#000}
+html[data-theme="dark"] .ntf-panel,html[data-theme="dark"] .ntf-card{background:#000}
+html[data-theme="dark"] .ntf-card{border-color:#243836}
+html[data-theme="dark"] .ntf-card h2,html[data-theme="dark"] .ntf-card p{color:#e4efed}
+html[data-theme="dark"] .ntf-meta,html[data-theme="dark"] .ntf-empty{color:#93a8a5}
+.ntf-card img{width:100%;border-radius:12px;display:block;margin-bottom:10px}
+.ntf-card h2{font-size:16px;margin:0 0 6px;color:#12201f}
+.ntf-card p{font-size:14px;line-height:1.55;color:#12201f;margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
+.ntf-meta{font-size:12px;color:#5d6e6c;margin-bottom:10px}
+.ntf-share{display:inline-block;background:var(--pri,#0e5c52);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
+.ntf-empty{text-align:center;color:#5d6e6c;padding:40px 16px;font-size:14px}
+.fb-nf-prev{max-width:100%;border-radius:12px;margin-top:8px;display:block}
+.fb-nf-row{display:flex;gap:8px;margin-top:8px}
+.fb-nf-row .fb-btn{flex:1}
+
 .fb-sec label{display:block;font-size:13px;font-weight:600;margin:8px 0 4px}
 .fb-sec .tf{width:100%}
 .fb-count{font-size:13px;color:var(--muted,#5d6e6c);margin:0 0 8px}
@@ -825,6 +859,12 @@ upd_p2: "is out. Please update the app to continue using it.",
 upd_ver_your: "Your version:", upd_ver_latest: "Latest:",
 upd_now: "Update now", upd_link: "If the button does not open the download, copy this link:",
 upd_ask: "Please ask the admin for the new version.", upd_checking: "Checking for update…",
+chk_btn: "Check for update", chk_latest: "You have the latest version",
+chk_fail: "Could not check for updates. Check your connection and try again.",
+chk_new: "Update available", ver_lat: "Latest",
+upd_dl: "Downloading…", upd_dl_fail: "Download failed. Try the link below.",
+upd_allow: "Allow DSE Helper to install apps, then tap Update again.",
+upd_done: "Download complete. Opening installer…",
 fb_blocked_h: "Account blocked",
 fb_blocked_p: "This account has been blocked by the admin. Please contact the admin to restore access.",
 fb_retry: "Try again", fb_blocked_err: "This account is blocked. Contact the admin.",
@@ -842,6 +882,9 @@ fb_nt_title: "Title", fb_nt_title_ph: "Notice title", fb_nt_body: "Message",
 fb_nt_body_ph: "Write the notice for all users",
 fb_nt_pub: "Send notice to all users", fb_nt_clr: "Clear current notice",
 fb_nt_err: "Write a notice first.", fb_nt_cleared: "Notice cleared.",
+ntf_title: "Notifications", ntf_empty: "No notifications yet.", ntf_share: "Share", ntf_new: "New notification arrived", ntf_close: "Close",
+nf_h: "Send notification", nf_pick: "Add photo", nf_rm: "Remove photo",
+nf_pub: "Send notification to all users", nf_err: "Write a title or message first.", nf_sent: "Notification sent to all users.", nf_fail: "Could not send. Check internet and try again.", nf_list_h: "Sent notifications", nf_no: "No notifications sent yet.",
 ab_h: "Admin Panel", ab_p: "Generate a device-bound activation code for a user.",
 ab_s1: "Ask for Device ID", ab_s2: "Generate code", ab_s3: "Share & copy",
 ab_dev_l: "User’s Device ID", ab_dev_ph: "e.g. ABCD-EFGH",
@@ -886,6 +929,12 @@ upd_p2: "এসেছে। অ্যাপ ব্যবহার চালি�
 upd_ver_your: "আপনার সংস্করণ:", upd_ver_latest: "সর্বশেষ:",
 upd_now: "এখনই আপডেট করুন", upd_link: "বাটনে ডাউনলোড না খুললে এই লিংকটি কপি করুন:",
 upd_ask: "নতুন সংস্করণের জন্য অ্যাডমিনকে জিজ্ঞেস করুন।", upd_checking: "আপডেট যাচাই করা হচ্ছে…",
+chk_btn: "আপডেট চেক করুন", chk_latest: "আপনি সর্বশেষ ভার্সন ব্যবহার করছেন",
+chk_fail: "আপডেট চেক করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+chk_new: "নতুন আপডেট এসেছে", ver_lat: "সর্বশেষ",
+upd_dl: "ডাউনলোড হচ্ছে…", upd_dl_fail: "ডাউনলোড হয়নি। নিচের লিংক দিয়ে চেষ্টা করুন।",
+upd_allow: "DSE Helper-কে অ্যাপ ইনস্টলের অনুমতি দিন, তারপর আবার Update চাপুন।",
+upd_done: "ডাউনলোড শেষ। ইনস্টলার খুলছে…",
 fb_blocked_h: "অ্যাকাউন্ট ব্লক করা হয়েছে",
 fb_blocked_p: "অ্যাডমিন এই অ্যাকাউন্টটি ব্লক করেছেন। অ্যাক্সেস ফিরে পেতে অ্যাডমিনের সাথে যোগাযোগ করুন।",
 fb_retry: "আবার চেষ্টা করুন", fb_blocked_err: "এই অ্যাকাউন্টটি ব্লক করা হয়েছে। অ্যাডমিনের সাথে যোগাযোগ করুন।",
@@ -903,6 +952,9 @@ fb_nt_title: "শিরোনাম", fb_nt_title_ph: "নোটিশের শ
 fb_nt_body_ph: "সব ব্যবহারকারীর জন্য নোটিশ লিখুন",
 fb_nt_pub: "সব ব্যবহারকারীকে নোটিশ পাঠান", fb_nt_clr: "বর্তমান নোটিশ মুছুন",
 fb_nt_err: "আগে একটি নোটিশ লিখুন।", fb_nt_cleared: "নোটিশ মোছা হয়েছে।",
+ntf_title: "নোটিফিকেশন", ntf_empty: "এখনো কোনো নোটিফিকেশন নেই।", ntf_share: "শেয়ার করুন", ntf_new: "নতুন নোটিফিকেশন এসেছে", ntf_close: "বন্ধ করুন",
+nf_h: "নোটিফিকেশন পাঠান", nf_pick: "ছবি যোগ করুন", nf_rm: "ছবি সরান",
+nf_pub: "সব ব্যবহারকারীকে নোটিফিকেশন পাঠান", nf_err: "আগে শিরোনাম বা বার্তা লিখুন।", nf_sent: "নোটিফিকেশন সব ব্যবহারকারীকে পাঠানো হয়েছে।", nf_fail: "পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।", nf_list_h: "পাঠানো নোটিফিকেশন", nf_no: "এখনো কোনো নোটিফিকেশন পাঠানো হয়নি।",
 ab_h: "অ্যাডমিন প্যানেল", ab_p: "একজন ব্যবহারকারীর জন্য ডিভাইস-নির্দিষ্ট অ্যাক্টিভেশন কোড তৈরি করুন।",
 ab_s1: "ডিভাইস আইডি চান", ab_s2: "কোড তৈরি করুন", ab_s3: "শেয়ার ও কপি করুন",
 ab_dev_l: "ব্যবহারকারীর ডিভাইস আইডি", ab_dev_ph: "যেমন ABCD-EFGH",
@@ -960,6 +1012,18 @@ function dseApplyLang() {
   ph("#fbNtBody", "fb_nt_body_ph");
   tx("#fbNtPub", "fb_nt_pub");
   tx("#fbNtClr", "fb_nt_clr");
+  if (fh[2]) fh[2].textContent = t("nf_h");
+  tx('label[for="fbNfTitle"]', "fb_nt_title");
+  ph("#fbNfTitle", "fb_nt_title_ph");
+  tx('label[for="fbNfBody"]', "fb_nt_body");
+  ph("#fbNfBody", "fb_nt_body_ph");
+  tx("#fbNfPub", "nf_pub");
+  tx("#fbNfPick", "nf_pick");
+  tx("#fbNfRm", "nf_rm");
+  tx("#sbmNtf .sbm-t", "ntf_title");
+  tx("#sbmChk", "chk_btn");
+  if (window.DSE_REFRESH_VER) window.DSE_REFRESH_VER();
+  tx("#ntfTitle", "ntf_title");
   document.querySelectorAll(".fb-btn.sm[data-blk]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
   document.querySelectorAll(".fb-btn.sm[data-del]").forEach(function (b) { if (b.getAttribute("data-sure") !== "1") b.textContent = t("fb_delete"); });
   document.querySelectorAll(".fb-you").forEach(function (y) { y.textContent = t("fb_you"); });
@@ -1009,9 +1073,11 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.12";
+  var CURRENT = "2.1.14";
+  var URL_TEST = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/test-update/dse-version.json";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
-  var URL2 = "https://drive.google.com/uc?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download&confirm=t";
+  var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
+  var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
   window.DSE_APP_VERSION = CURRENT;
   function cmp(a, b) {
     var pa = String(a).split("."), pb = String(b).split(".");
@@ -1044,8 +1110,10 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
     window.DSE_UPDATE_BLOCKED = true;
     window.DSE_DL_URL = dl;
     ov.innerHTML = '<div class="upd-card"><div class="upd-logo">' + LOGO + '</div><span class="upd-badge">' + t("upd_badge") + '</span><h1>' + t("upd_h") + '</h1><p>DSE Helper <b>v' + esc(latest) + '</b> ' + t("upd_p2") + '</p><p class="upd-ver">' + t("upd_ver_your") + ' v' + esc(CURRENT) + ' &nbsp;&bull;&nbsp; ' + t("upd_ver_latest") + ' v' + esc(latest) + '</p>' +
-      (dl ? '<a class="upd-btn" href="' + esc(dl) + '" target="_blank" rel="noopener">' + t("upd_now") + '</a><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">' + t("upd_link") + '<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">' + t("upd_ask") + '</p>') + '</div>';
+      (dl ? '<button class="upd-btn" id="updGo" type="button">' + t("upd_now") + '</button><p class="upd-prog" id="updProg" hidden></p><div class="upd-dl"><a class="upd-dl-btn upd-gh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener">⬇ GitHub</a><a class="upd-dl-btn upd-drv" href="' + esc(dl) + '" target="_blank" rel="noopener">⬇ Drive</a></div><p class="upd-link">' + t("upd_link") + '<br><span>' + esc(dl) + '</span></p>' : '<p class="upd-link">' + t("upd_ask") + '</p>') + '</div>';
     ov.classList.add("show");
+    var go = document.getElementById("updGo");
+    if (go) go.addEventListener("click", function () { updStartInApp(info); });
     if (timer) clearTimeout(timer);
     settled = true;
   }
@@ -1058,8 +1126,116 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
         .then(res, rej);
     });
   }
-  fetchJson(URL1, 6000).catch(function () { return fetchJson(URL2, 6000); }).then(function (info) {
+
+  /* v2.1.14: hardened check — 10s timeout, retry, mirrors. URLS is tried
+     in order; the first success wins. URL_TEST is a TEST-BUILD-ONLY
+     trigger (test-update branch, minVersion 2.1.15) so the block screen
+     and the in-app install can be proven before release. It MUST be
+     removed for the release build. */
+  var URLS = [URL_TEST, URL1, URL1, URL_GH, URL_JS];
+  function checkUpdate() {
+    var i = 0;
+    function next() {
+      if (i >= URLS.length) return Promise.reject(new Error("all failed"));
+      var u = URLS[i++];
+      return fetchJson(u, 10000).catch(next);
+    }
+    return next();
+  }
+  function updToast(msg) {
+    try {
+      var el = document.createElement("div");
+      el.textContent = msg;
+      el.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9998;background:rgba(18,24,48,.94);color:#fff;font-size:13px;padding:10px 16px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:86vw;text-align:center";
+      document.body.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+    } catch (e) {}
+  }
+  function refreshVerLabel() {
+    var el = document.getElementById("sbmVerLat");
+    if (!el) return;
+    var L = window.DSE_LATEST;
+    if (L && L.v) el.textContent = L.newer ? (t("chk_new") + " v" + L.v) : (t("ver_lat") + " v" + L.v);
+    else {
+      var saved = null;
+      try { saved = localStorage.getItem("dse_latest"); } catch (e) {}
+      if (saved) el.textContent = t("ver_lat") + " v" + saved;
+    }
+  }
+  window.DSE_REFRESH_VER = refreshVerLabel;
+  function setLatest(info) {
+    var v = (info && (info.version || info.minVersion)) || "";
+    if (!v) return;
+    var need = info.minVersion || info.version;
+    window.DSE_LATEST = { v: v, newer: !!(need && cmp(CURRENT, need) < 0) };
+    try { localStorage.setItem("dse_latest", v); } catch (e) {}
+    refreshVerLabel();
+  }
+  function manualCheck() {
+    var btn = document.getElementById("sbmChk");
+    if (btn) { btn.disabled = true; btn.textContent = t("upd_checking"); }
+    checkUpdate().then(function (info) {
+      if (btn) { btn.disabled = false; btn.textContent = t("chk_btn"); }
+      if (!info) { updToast(t("chk_fail")); return; }
+      setLatest(info);
+      var need = info.minVersion || info.version;
+      if (need && cmp(CURRENT, need) < 0) block(info);
+      else updToast(t("chk_latest"));
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = t("chk_btn"); }
+      updToast(t("chk_fail"));
+    });
+  }
+  /* In-app update (v2.1.14): if the native DSEUpdate bridge exists, the
+     APK is downloaded inside the app and the system installer is opened
+     from there. Otherwise the browser link is used (old behaviour). */
+  function updStartInApp(info) {
+    var dl = (info && info.downloadUrl) || window.DSE_DL_URL || "";
+    var btn = document.getElementById("updGo");
+    var prog = document.getElementById("updProg");
+    function showProg(m) { if (prog) { prog.hidden = false; prog.textContent = m; } }
+    if (!dl) return;
+    if (!window.DSEUpdate || !window.DSEUpdate.startDownload) {
+      try { window.open(dl, "_blank"); } catch (e) {}
+      return;
+    }
+    try {
+      if (!window.DSEUpdate.canInstall()) {
+        showProg(t("upd_allow"));
+        try { window.DSEUpdate.openInstallSettings(); } catch (e) {}
+        return;
+      }
+    } catch (e) {}
+    try { window.DSEUpdate.startDownload(dl); } catch (e) { showProg(t("upd_dl_fail")); return; }
+    if (btn) btn.disabled = true;
+    var poll = setInterval(function () {
+      var p = -1;
+      try { p = window.DSEUpdate.getProgress(); } catch (e) {}
+      if (p >= 100) {
+        clearInterval(poll);
+        showProg(t("upd_done"));
+        try { window.DSEUpdate.install(); } catch (e) {}
+        if (btn) { btn.disabled = false; btn.textContent = t("upd_now"); }
+      } else if (p < 0) {
+        clearInterval(poll);
+        showProg(t("upd_dl_fail"));
+        if (btn) { btn.disabled = false; btn.textContent = t("upd_now"); }
+      } else if (btn) {
+        btn.textContent = t("upd_dl") + " " + p + "%";
+      }
+    }, 400);
+  }
+  function wireSidebar() {
+    var cur = document.getElementById("sbmVerCur");
+    if (cur) cur.textContent = "v" + CURRENT;
+    var btn = document.getElementById("sbmChk");
+    if (btn) { btn.textContent = t("chk_btn"); btn.addEventListener("click", function () { manualCheck(); }); }
+    refreshVerLabel();
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", wireSidebar); } else { wireSidebar(); }
+  checkUpdate().then(function (info) {
     if (!info) return done();
+    setLatest(info);
     window.DSE_DL_URL = info.downloadUrl || "";
     var dr = document.getElementById("sbmDrv"); if (dr && info.downloadUrl) dr.href = info.downloadUrl;
     var need = info.minVersion || info.version;
@@ -1071,8 +1247,9 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
      update exists — otherwise they change nothing. */
   function recheck() {
     if (document.body.classList.contains("upd-block")) return;
-    fetchJson(URL1, 6000).catch(function () { return fetchJson(URL2, 6000); }).then(function (info) {
+    checkUpdate().then(function (info) {
       if (!info) return;
+      setLatest(info);
       window.DSE_DL_URL = info.downloadUrl || "";
       var need = info.minVersion || info.version;
       if (need && cmp(CURRENT, need) < 0) block(info);
@@ -1086,7 +1263,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 </script>
 
 <div class="app">
-<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open category menu">☰</button><div><b>DSE Helper</b><span id="cur">All categories</span></div></div>
+<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open category menu">☰</button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="sbm" id="sbm" role="navigation" aria-label="Main menu">
  <div class="sbm-strip"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span id="sbmVl">Home</span></div>
@@ -1098,10 +1275,12 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-hr"></div><div class="sbm-lbl"><span>CATEGORIES</span></div>
   <div class="sbm-cats" id="sbmCats"></div>
   <div style="flex:1;min-height:20px"></div>
+  <button type="button" class="sbm-row" id="sbmNtf"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="sbm-t">Notifications</span></button>
   <button type="button" class="sbm-row" id="sbmShare"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span><span class="sbm-t">Share DSE Helper</span></button>
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.14</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1229,7 +1408,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.12 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.14 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1431,6 +1610,89 @@ function fbOnNotice(n) {
     m.className = "show";
   } catch (e) {}
 }
+var _ntfCache = [];
+function fbNtfSeen() { try { return parseInt(localStorage.getItem("ntf_seen") || "0", 10) || 0; } catch (e) { return 0; } }
+function fbNtfBadge() {
+  try {
+    var seen = fbNtfSeen(), n = 0;
+    _ntfCache.forEach(function (x) { if ((+x.at || 0) > seen) n++; });
+    var b = document.getElementById("ntfBadge");
+    if (b) { b.hidden = n === 0; b.textContent = n > 99 ? "99+" : String(n); }
+  } catch (e) {}
+}
+function fbNtfRender() {
+  try {
+    var w = document.getElementById("ntfList");
+    if (!w) return;
+    if (!_ntfCache.length) { w.innerHTML = '<p class="ntf-empty">' + fbEsc(t("ntf_empty")) + '</p>'; return; }
+    var html = "";
+    _ntfCache.forEach(function (n, i) {
+      html += '<div class="ntf-card">' + (n.img ? '<img src="' + fbEsc(n.img) + '" alt="">' : '') + '<h2>' + fbEsc(n.title || t("fb_nt_dflt")) + '</h2><p>' + fbEsc(n.body || "") + '</p><div class="ntf-meta">' + fbAgo(+n.at || 0) + '</div><button type="button" class="ntf-share" data-ntf="' + i + '">' + fbEsc(t("ntf_share")) + '</button></div>';
+    });
+    w.innerHTML = html;
+    var btns = w.querySelectorAll("[data-ntf]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () { var n = _ntfCache[+this.getAttribute("data-ntf")]; if (n) ntfShare(n); };
+    }
+  } catch (e) {}
+}
+function ntfOpen() {
+  try {
+    var v = document.getElementById("ntfView");
+    if (!v) return;
+    fbNtfRender();
+    v.classList.add("show");
+    try { localStorage.setItem("ntf_seen", String(Date.now())); } catch (e) {}
+    fbNtfBadge();
+  } catch (e) {}
+}
+function ntfClose() { try { var v = document.getElementById("ntfView"); if (v) v.classList.remove("show"); } catch (e) {} }
+function ntfToast(msg) {
+  try {
+    var d = document.createElement("div");
+    d.textContent = msg;
+    d.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9998;background:rgba(18,24,48,.94);color:#fff;font-size:13px;padding:10px 16px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:86vw;text-align:center";
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 2600);
+  } catch (e) {}
+}
+function ntfShare(n) {
+  try {
+    var text = (n.title || t("fb_nt_dflt")) + "\n" + (n.body || "") + "\n\n— via DSE Helper";
+    if (n.img && window.DSEShare && window.DSEShare.shareImage) {
+      try { window.DSEShare.shareImage(n.title || "DSE Helper", text, n.img); return; } catch (e) {}
+    }
+    if (window.DSEShare && window.DSEShare.share) {
+      try { window.DSEShare.share("DSE Helper", text, ""); return; } catch (e) {}
+    }
+    if (navigator.share) { navigator.share({ title: n.title || "DSE Helper", text: text }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { ntfToast(t("copied")); }, function () {});
+  } catch (e) {}
+}
+function fbNtfStart() {
+  try {
+    if (!fbInit() || window._fbNtfOn) return;
+    window._fbNtfOn = true;
+    window._ntfInitAt = Date.now();
+    fbRef("notifications").limitToLast(30).on("value", function (s) {
+      try {
+        var val = s ? s.val() : null, list = [];
+        if (val) Object.keys(val).forEach(function (k) { var n = val[k] || {}; n._id = k; list.push(n); });
+        list.sort(function (a, b) { return (+b.at || 0) - (+a.at || 0); });
+        var seen = fbNtfSeen();
+        var isNew = list.length > 0 && (+list[0].at || 0) > Math.max(seen, window._ntfInitAt || 0);
+        _ntfCache = list;
+        fbNtfBadge();
+        var v = document.getElementById("ntfView");
+        if (v && v.classList.contains("show")) fbNtfRender();
+        else if (isNew) ntfToast(t("ntf_new"));
+      } catch (e) {}
+    });
+  } catch (e) {}
+}
+function fbNtfStop() {
+  try { if (FB_APP) fbRef("notifications").off(); window._fbNtfOn = false; } catch (e) {}
+}
 function fbAskEmail(a) {
   try {
     if (a.email) return;
@@ -1468,12 +1730,13 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.12") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.14") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
         window._fbHb = setInterval(function () { try { ref.update({ lastSeen: Date.now(), online: true }); } catch (e) {} }, 60000);
         fbRef("notices/current").on("value", function (s) { try { fbOnNotice(s ? s.val() : null); } catch (e) {} });
+        fbNtfStart();
       } catch (e) {}
     };
     var done = false;
@@ -1489,6 +1752,7 @@ function fbStopSession() {
     var ref = fbRef("users/" + fbDev());
     try { ref.child("blocked").off(); } catch (e) {}
     try { fbRef("notices/current").off(); } catch (e) {}
+    fbNtfStop();
     try { ref.update({ online: false, lastSeen: Date.now() }); } catch (e) {}
   } catch (e) {}
 }
@@ -1565,6 +1829,101 @@ function fbAdminInit(o) {
     };
     var clr = o.querySelector("#fbNtClr");
     if (clr) clr.onclick = function () { try { fbRef("notices/current").remove(); var e = o.querySelector("#fbNtEr"); if (e) e.textContent = t("fb_nt_cleared"); } catch (err) {} };
+    var nfPick = o.querySelector("#fbNfPick");
+    if (nfPick) nfPick.onclick = function () { var f = o.querySelector("#fbNfImg"); if (f) f.click(); };
+    var nfImg = o.querySelector("#fbNfImg");
+    if (nfImg) nfImg.onchange = function () {
+      try {
+        var f = nfImg.files && nfImg.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try {
+            var im = new Image();
+            im.onload = function () {
+              try {
+                var mw = 800, w = im.width, h = im.height, sc = Math.min(1, mw / Math.max(1, w));
+                var cv = document.createElement("canvas");
+                cv.width = Math.round(w * sc); cv.height = Math.round(h * sc);
+                cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+                window._ntfImg = cv.toDataURL("image/jpeg", 0.72);
+                var pv = o.querySelector("#fbNfPrev");
+                if (pv) { pv.src = window._ntfImg; pv.hidden = false; }
+                var rm = o.querySelector("#fbNfRm"); if (rm) rm.hidden = false;
+              } catch (e) {}
+            };
+            im.onerror = function () {};
+            im.src = r.result;
+          } catch (e) {}
+        };
+        r.readAsDataURL(f);
+      } catch (e) {}
+    };
+    var nfRm = o.querySelector("#fbNfRm");
+    if (nfRm) nfRm.onclick = function () {
+      window._ntfImg = "";
+      var pv = o.querySelector("#fbNfPrev"); if (pv) { pv.hidden = true; pv.removeAttribute("src"); }
+      var im = o.querySelector("#fbNfImg"); if (im) im.value = "";
+      nfRm.hidden = true;
+    };
+    var nfPub = o.querySelector("#fbNfPub");
+    if (nfPub) nfPub.onclick = function () {
+      var ti = o.querySelector("#fbNfTitle").value.trim(), bo = o.querySelector("#fbNfBody").value.trim();
+      var e = o.querySelector("#fbNfEr");
+      if (!ti && !bo) { if (e) e.textContent = t("nf_err"); return; }
+      if (e) e.textContent = "";
+      try {
+        var n = { title: ti || t("fb_nt_dflt"), body: bo, img: window._ntfImg || "", at: firebase.database.ServerValue.TIMESTAMP, by: "Admin" };
+        fbRef("notifications").push(n);
+        window._ntfImg = "";
+        var pv = o.querySelector("#fbNfPrev"); if (pv) { pv.hidden = true; pv.removeAttribute("src"); }
+        var rm = o.querySelector("#fbNfRm"); if (rm) rm.hidden = true;
+        o.querySelector("#fbNfTitle").value = ""; o.querySelector("#fbNfBody").value = "";
+        if (e) e.textContent = t("nf_sent");
+        try {
+          fbRef("notifications").limitToLast(31).once("value").then(function (s) {
+            var v = s ? s.val() : null;
+            if (v && Object.keys(v).length > 30) {
+              var keys = Object.keys(v).sort(function (a, b) { return (+((v[a] || {}).at) || 0) - (+((v[b] || {}).at) || 0); });
+              fbRef("notifications/" + keys[0]).remove();
+            }
+          }).catch(function () {});
+        } catch (err2) {}
+      } catch (err) { if (e) e.textContent = t("nf_fail"); }
+    };
+    if (!window._fbNfListOn) {
+      window._fbNfListOn = true;
+      try {
+        fbRef("notifications").limitToLast(30).on("value", function (s) {
+          try {
+            var w = o.querySelector("#fbNfList");
+            if (!w) return;
+            var v = s ? s.val() : null, list = [];
+            if (v) Object.keys(v).forEach(function (k) { var n = v[k] || {}; n._id = k; list.push(n); });
+            list.sort(function (a, b) { return (+b.at || 0) - (+a.at || 0); });
+            var html = '<p class="fb-hint" style="margin:0 0 8px">' + fbEsc(t("nf_list_h")) + '</p>';
+            if (!list.length) html += '<p class="fb-hint">' + fbEsc(t("nf_no")) + '</p>';
+            list.forEach(function (n) {
+              html += '<div class="fb-usr"><div class="fb-usr-i"><b>' + fbEsc(n.title || t("fb_nt_dflt")) + '</b><span>' + fbEsc((n.body || "").slice(0, 80)) + '</span><span>' + fbAgo(+n.at || 0) + (n.img ? ' • 📷' : '') + '</span></div><button type="button" class="fb-btn sm danger" data-dev="' + fbEsc(n._id) + '" data-del="1">' + fbEsc(t("fb_delete")) + '</button></div>';
+            });
+            w.innerHTML = html;
+            var dels = w.querySelectorAll(".fb-btn[data-del]");
+            for (var j = 0; j < dels.length; j++) {
+              dels[j].onclick = function () {
+                if (this.getAttribute("data-sure") === "1") {
+                  var d = this.getAttribute("data-dev");
+                  try { fbRef("notifications/" + d).remove(); } catch (e) {}
+                } else {
+                  this.setAttribute("data-sure", "1");
+                  this.classList.add("sure");
+                  this.textContent = t("fb_delete_sure");
+                }
+              };
+            }
+          } catch (e) {}
+        });
+      } catch (e) {}
+    }
   } catch (e) {}
 }
 
@@ -2600,7 +2959,7 @@ window.abAdmin = function() {
   var o = document.getElementById("abAdm");
   if (!o) {
     o = document.createElement("div"); o.id = "abAdm";
-    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">' + t("ab_dev_l") + '</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">' + t("ab_hint") + '</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div id="abOut"></div></div></div>';
+    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">' + t("ab_dev_l") + '</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">' + t("ab_hint") + '</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div class="fb-sec"><h2>' + t("nf_h") + '</h2><label for="fbNfTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNfTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNfBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNfBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="fb-nf-row"><button class="fb-btn" id="fbNfPick" type="button">' + t("nf_pick") + '</button><button class="fb-btn" id="fbNfRm" type="button" hidden>' + t("nf_rm") + '</button></div><input type="file" id="fbNfImg" accept="image/*" hidden><img class="fb-nf-prev" id="fbNfPrev" hidden alt=""><div class="gerr" id="fbNfEr"></div><button class="gbtn p" id="fbNfPub" type="button">' + t("nf_pub") + '</button><div id="fbNfList" style="margin-top:12px"></div></div><div id="abOut"></div></div></div>';
     document.body.appendChild(o);
     o.querySelector("#abX").onclick = function() { o.className = ""; };
     o.querySelector("#abGen").onclick = function() {
@@ -3016,6 +3375,26 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
       });
     } else copyLink();
   });
+})();
+</script>
+<div id="ntfView" role="dialog" aria-label="Notifications">
+ <div class="ntf-panel">
+ <div class="ntf-head"><h1 id="ntfTitle">Notifications</h1><button class="ntf-x" id="ntfX" type="button" aria-label="Close">✕</button></div>
+ <div class="ntf-list" id="ntfList"></div>
+ </div>
+</div>
+<script>
+/* ===== Notifications view wiring (v2.1.13) ===== */
+(function () {
+  var bell = document.getElementById("ntfBell");
+  if (bell) bell.addEventListener("click", function () { ntfOpen(); });
+  var row = document.getElementById("sbmNtf");
+  if (row) row.addEventListener("click", function () { document.body.classList.remove("open"); ntfOpen(); });
+  var x = document.getElementById("ntfX");
+  if (x) x.addEventListener("click", function () { ntfClose(); });
+  var v = document.getElementById("ntfView");
+  if (v) v.addEventListener("click", function (e) { if (e.target === v) ntfClose(); });
+  fbNtfBadge();
 })();
 </script>
 </body>
