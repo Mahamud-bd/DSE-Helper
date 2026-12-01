@@ -1074,7 +1074,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
   var CURRENT = "2.1.14";
-  var URL_TEST = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/test-update/dse-version.json";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1128,11 +1127,8 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   }
 
   /* v2.1.14: hardened check — 10s timeout, retry, mirrors. URLS is tried
-     in order; the first success wins. URL_TEST is a TEST-BUILD-ONLY
-     trigger (test-update branch, minVersion 2.1.15) so the block screen
-     and the in-app install can be proven before release. It MUST be
-     removed for the release build. */
-  var URLS = [URL_TEST, URL1, URL1, URL_GH, URL_JS];
+     in order; the first success wins. */
+  var URLS = [URL1, URL1, URL_GH, URL_JS];
   function checkUpdate() {
     var i = 0;
     function next() {
