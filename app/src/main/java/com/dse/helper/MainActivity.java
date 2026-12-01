@@ -38,7 +38,10 @@ public class MainActivity extends Activity {
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        // v2.1.16b: never serve a cached index.html — after an APK update the
+        // app data (incl. WebView cache) survives, so LOAD_DEFAULT could keep
+        // showing the OLD page and a fix would never reach the phone.
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setSupportMultipleWindows(true);
         // Durable loading (v2.1.7): the app is served from a real https address
         // inside the phone (WebViewAssetLoader) instead of a local file
@@ -176,6 +179,34 @@ public class MainActivity extends Activity {
                         if (title != null) intent.putExtra(Intent.EXTRA_SUBJECT, title);
                         intent.putExtra(Intent.EXTRA_TEXT, body);
                         startActivity(Intent.createChooser(intent, title));
+                    } catch (Exception ignored) {}
+                }
+            });
+        }
+
+        // Long-text share (v2.1.17): the JS->Java bridge cuts a single call at
+        // ~4KB (the World card share is ~7KB, so its tail + footer never
+        // reached WhatsApp). The page splits long text into <=3500-byte
+        // chunks and calls shareLong for each; the chunks are reassembled
+        // here and shared once, in order, when the last chunk arrives.
+        private final StringBuilder shareBuf = new StringBuilder();
+        @JavascriptInterface
+        public void shareLong(final String title, final String chunk, final int index, final int total) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (index == 0) shareBuf.setLength(0);
+                        if (chunk != null) shareBuf.append(chunk);
+                        if (index >= total - 1) {
+                            String body = shareBuf.toString();
+                            shareBuf.setLength(0);
+                            Intent intent = new Intent(Intent.ACTION_SEND);
+                            intent.setType("text/plain");
+                            if (title != null) intent.putExtra(Intent.EXTRA_SUBJECT, title);
+                            intent.putExtra(Intent.EXTRA_TEXT, body);
+                            startActivity(Intent.createChooser(intent, title));
+                        }
                     } catch (Exception ignored) {}
                 }
             });
