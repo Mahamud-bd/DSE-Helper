@@ -736,6 +736,28 @@ body.upd-checking .app{visibility:hidden}
 #live{display:none}.live-mode #live{display:block}
 .app-mode #live{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
 @media(max-width:860px){html:root .app-mode #live{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
+#cards{display:none}.cards-mode #cards{display:block}
+.app-mode #cards{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
+@media(max-width:860px){html:root .app-mode #cards{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
+.lv-pill{all:unset;cursor:pointer;margin-left:auto;flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;background:#e11d48;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px}
+.lv-pill i{font-style:normal;width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block}
+#cdPills .chip{padding:7px 14px;font-size:13px}
+.cd-hint{background:#fff;border:1px dashed #dbe4e2;border-radius:12px;padding:18px 14px;text-align:center;font-size:13.5px;color:#5d6e6c}
+.cd-name{font-size:17px;margin:0 0 2px;color:#12201f}
+.cd-sum{font-size:12.5px;color:#5d6e6c;margin:0 0 12px}
+.cd-slot{background:#fff;border:1px solid #dbe4e2;border-radius:12px;margin-bottom:8px;overflow:hidden}
+.cd-slot button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;font-size:13.5px;font-weight:700;color:#12201f}
+.cd-slot button b{margin-left:auto;font-size:17px;color:#0e5c52;font-weight:400;flex:none}
+.cd-slot .cd-body{border-top:1px solid #dbe4e2;padding:11px 13px;font-size:13.5px;line-height:1.6;color:#12201f}
+.cd-btns{display:flex;gap:8px;margin-top:12px}
+.cd-web{flex:1;text-align:center;font-size:13px;font-weight:600;color:#0e5c52;background:#e1f0ed;border-radius:10px;padding:10px 0;text-decoration:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd-slot{background:#000;border-color:#243836}:root:not([data-theme="light"]) .cd-slot button,:root:not([data-theme="light"]) .cd-slot .cd-body,:root:not([data-theme="light"]) .cd-name{color:#e4efed}:root:not([data-theme="light"]) .cd-sum{color:#93a8a5}:root:not([data-theme="light"]) .cd-web{background:#12211f;color:#5fc2b2}:root:not([data-theme="light"]) .cd-hint{background:#000;border-color:#243836;color:#93a8a5}}
+html[data-theme="dark"] .cd-slot{background:#000;border-color:#243836}
+html[data-theme="dark"] .cd-slot button,html[data-theme="dark"] .cd-slot .cd-body,html[data-theme="dark"] .cd-name{color:#e4efed}
+html[data-theme="dark"] .cd-sum{color:#93a8a5}
+html[data-theme="dark"] .cd-web{background:#12211f;color:#5fc2b2}
+html[data-theme="dark"] .cd-hint{background:#000;border-color:#243836;color:#93a8a5}
+
 .lv-note{font-size:13px;color:var(--muted,#6c6685);line-height:1.55;margin:6px 0 0}
 .lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
 .lv-it{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#e5e0f0);text-decoration:none;color:inherit}
@@ -770,7 +792,7 @@ body.upd-checking .app{visibility:hidden}
 .fb-btn.danger.sure{background:#7a1a14}
 .fb-sec{margin-top:18px;border-top:1px solid var(--line,#dbe4e2);padding-top:14px;text-align:left}
 .fb-sec h2{font-size:16px;margin:0 0 10px}
-.ntf-bell{all:unset;cursor:pointer;position:relative;margin-left:auto;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:19px;flex:none}
+.ntf-bell{all:unset;cursor:pointer;position:relative;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:19px;flex:none}
 .ntf-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .ntf-badge[hidden]{display:none}
 #ntfView{position:fixed;inset:0;z-index:130;display:none;background:#edf1f0;padding:24px 16px;overflow-y:auto}
@@ -843,7 +865,8 @@ err_terms: "Please accept the terms to continue.",
 err_code: "Invalid code for this device. Send your Device ID to the admin to get your code.",
 tap_confirm: "Tap again to confirm", copied: "Copied", photo_err: "Could not read that photo. Try another image.",
 sw_limit: "Limit Finder", sw_dbr: "DBR", sw_comm: "Commission", sw_age: "Age", sw_emi: "EMI",
-sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live",
+sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live", sw_cards: "Cards",
+cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details",
 nav_calc: "Salary calculator", nav_all: "All categories",
 cat_1: "Government / Semi-Govt", cat_2: "Armed Forces", cat_3: "Police", cat_4: "Banker & NBFI",
 cat_5: "Doctor (BMDC registration)", cat_6: "Doctor (Medical college)", cat_7: "Teacher",
@@ -913,7 +936,8 @@ err_terms: "চালিয়ে যেতে শর্তাবলি মে�
 err_code: "এই ডিভাইসের জন্য কোডটি সঠিক নয়। আপনার ডিভাইস আইডি অ্যাডমিনকে পাঠিয়ে কোড নিন।",
 tap_confirm: "নিশ্চিত করতে আবার চাপ দিন", copied: "কপি হয়েছে", photo_err: "ছবিটি পড়া যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
 sw_limit: "লিমিট ফাইন্ডার", sw_dbr: "ডিবিআর", sw_comm: "কমিশন", sw_age: "বয়স", sw_emi: "ইএমআই",
-sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ",
+sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ", sw_cards: "কার্ড",
+cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত",
 nav_calc: "বেতন ক্যালকুলেটর", nav_all: "সব ক্যাটাগরি",
 cat_1: "সরকারি / আধা-সরকারি", cat_2: "সশস্ত্র বাহিনী", cat_3: "পুলিশ", cat_4: "ব্যাংকার ও এনবিএফআই",
 cat_5: "ডাক্তার (বিএমডিসি রেজিস্ট্রেশন)", cat_6: "ডাক্তার (মেডিকেল কলেজ)", cat_7: "শিক্ষক",
@@ -970,7 +994,7 @@ function dseApplyLang() {
   function tx(sel, key) { var el = document.querySelector(sel); if (el) el.textContent = t(key); }
   function ph(sel, key) { var el = document.querySelector(sel); if (el) el.setAttribute("placeholder", t(key)); }
   function lastText(sel, key) { var el = document.querySelector(sel); if (el && el.childNodes.length) { var n = el.childNodes[el.childNodes.length - 1]; if (n.nodeType === 3) n.textContent = " " + t(key); } }
-  var SW = { limit: "sw_limit", dbr: "sw_dbr", comm: "sw_comm", age: "sw_age", emi: "sw_emi", dps: "sw_dps", pct: "sw_pct", basic: "sw_basic", offers: "sw_offers", live: "sw_live" };
+  var SW = { limit: "sw_limit", dbr: "sw_dbr", comm: "sw_comm", age: "sw_age", emi: "sw_emi", dps: "sw_dps", pct: "sw_pct", basic: "sw_basic", offers: "sw_offers", live: "sw_live", cards: "sw_cards" };
   Object.keys(SW).forEach(function (a) { tx('.sw-b[data-app="' + a + '"] span', SW[a]); });
   tx('#nav button[data-id="calc"] span', "nav_calc");
   tx('#nav button[data-id="all"] span', "nav_all");
@@ -1022,6 +1046,10 @@ function dseApplyLang() {
   tx("#fbNfRm", "nf_rm");
   tx("#sbmNtf .sbm-t", "ntf_title");
   tx("#sbmChk", "chk_btn");
+  tx("#cdH", "cd_h");
+  tx("#cdNote", "cd_note");
+  tx("#lvPillTx", "sw_live");
+  if (window.DSE_CARDS_REFRESH) window.DSE_CARDS_REFRESH();
   if (window.DSE_REFRESH_VER) window.DSE_REFRESH_VER();
   tx("#ntfTitle", "ntf_title");
   document.querySelectorAll(".fb-btn.sm[data-blk]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
@@ -1073,7 +1101,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.14";
+  var CURRENT = "2.1.15";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1259,7 +1287,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 </script>
 
 <div class="app">
-<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open category menu">☰</button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
+<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open category menu">☰</button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="lv-pill" id="lvPill" type="button" aria-label="Live"><i></i><span id="lvPillTx">Live</span></button><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="sbm" id="sbm" role="navigation" aria-label="Main menu">
  <div class="sbm-strip"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span id="sbmVl">Home</span></div>
@@ -1276,7 +1304,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.14</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.15</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1288,7 +1316,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
  <p class="side-note">Pick a category to see its full limit grid, or search across every category at once.</p>
 </aside>
 <main>
- <div class="switcher" role="group" aria-label="Apps"><button class="sw-b on" data-app="limit" type="button"><i>💳</i><span>Limit Finder</span></button><button class="sw-b" data-app="dbr" type="button"><i>📊</i><span>DBR</span></button><button class="sw-b" data-app="comm" type="button"><i>💰</i><span>Commission</span></button><button class="sw-b" data-app="age" type="button"><i>🎂</i><span>Age</span></button><button class="sw-b" data-app="emi" type="button"><i>🏦</i><span>EMI</span></button><button class="sw-b" data-app="dps" type="button"><i>📈</i><span>DPS</span></button><button class="sw-b" data-app="pct" type="button"><i>％</i><span>Percent</span></button><button class="sw-b" data-app="basic" type="button"><i>🧮</i><span>Calculator</span></button><button class="sw-b" data-app="offers" type="button"><i>🎁</i><span>Offers</span></button><button class="sw-b" data-app="live" type="button"><i>🌐</i><span>Live</span></button><button class="sw-t" id="swTheme" type="button" aria-label="Switch theme">🌙</button></div>
+ <div class="switcher" role="group" aria-label="Apps"><button class="sw-b on" data-app="limit" type="button"><i>💳</i><span>Limit Finder</span></button><button class="sw-b" data-app="dbr" type="button"><i>📊</i><span>DBR</span></button><button class="sw-b" data-app="comm" type="button"><i>💰</i><span>Commission</span></button><button class="sw-b" data-app="age" type="button"><i>🎂</i><span>Age</span></button><button class="sw-b" data-app="emi" type="button"><i>🏦</i><span>EMI</span></button><button class="sw-b" data-app="dps" type="button"><i>📈</i><span>DPS</span></button><button class="sw-b" data-app="pct" type="button"><i>％</i><span>Percent</span></button><button class="sw-b" data-app="basic" type="button"><i>🧮</i><span>Calculator</span></button><button class="sw-b" data-app="offers" type="button"><i>🎁</i><span>Offers</span></button><button class="sw-b" data-app="cards" type="button"><i>🪪</i><span>Cards</span></button><button class="sw-t" id="swTheme" type="button" aria-label="Switch theme">🌙</button></div>
  <div class="head"><div><h1>Maximum Credit Limit Finder</h1><p class="sub">Search any designation, grade, rank, profession or years of service and see the maximum credit limit.</p></div><button class="theme" id="theme" type="button">Switch theme</button></div>
  <div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Try: SP, Grade-3, 15 years, Professor, Dental, Army…" autocomplete="off" aria-label="Search"><button class="clear" id="clr" type="button" hidden>Clear</button></div>
  <p class="hint" id="hint"></p>
@@ -1390,7 +1418,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 </div></div>
 <div id="live"><div class="ag-wrap">
  <section class="ag-card"><h2>🌐 Live — AB Bank Retail Banking</h2>
-  <p class="lv-note">AB Bank's website does not allow showing inside the app, so each category opens live in your browser — always the bank's latest information. Tap any category below.</p>
+  <p class="lv-note">Tap any category below — the bank's page opens inside the app with the latest information. Use your phone's Back button to return here.</p>
   <div class="lv-grid">
    <a class="lv-it" href="https://abbl.com/retail-banking/" target="_blank" rel="noopener"><b>🏦 Retail Banking</b><span>All retail products</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/ebiz/cards/" target="_blank" rel="noopener"><b>💳 Cards</b><span>Credit &amp; debit cards</span><i>Open ↗</i></a>
@@ -1404,7 +1432,16 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.14 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.15 • Live data comes from abbl.com</p>
+ </section>
+</div></div>
+
+<div id="cards"><div class="ag-wrap">
+ <section class="ag-card"><h2 id="cdH">💳 Cards — AB Bank</h2>
+  <p class="lv-note" id="cdNote">Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.</p>
+  <div class="pick" id="cdPills"></div>
+  <div id="cdDetail"></div>
+  <p class="lv-ver">DSE Helper v2.1.15 • Card data from abbl.com • Helpline 16207</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1726,7 +1763,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.14") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.15") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2075,8 +2112,9 @@ function render(keep) {
   document.body.classList.toggle("pct-mode", sel === "pct");
   document.body.classList.toggle("basic-mode", sel === "basic");
   document.body.classList.toggle("live-mode", sel === "live");
+  document.body.classList.toggle("cards-mode", sel === "cards");
   document.body.classList.toggle("offers-mode", sel === "offers");
-  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live"].includes(sel);
+  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards"].includes(sel);
   document.body.classList.toggle("app-mode", ap);
   if (!ap) lastLimit = sel;
   document.querySelectorAll(".sw-b").forEach((b) => b.classList.toggle("on", b.dataset.app === (ap ? sel : "limit")));
@@ -2458,6 +2496,7 @@ render();
     var on = document.querySelector(".sw-b.on");
     if (on && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest" });
   }
+  window.DSE_GO = go;
   document.querySelectorAll(".sw-b").forEach(function(b) {
     b.onclick = function() {
       go(b.dataset.app);
@@ -3140,6 +3179,58 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   window.addEventListener("resize", place);
 })();
 
+
+
+/* ===== Cards — AB Bank credit & debit cards (v2.1.15) ===== */
+(function () {
+  var CD = {"world": {"name": "World MasterCard", "tag": "Credit Card", "sum": "13 sections • Max limit BDT 10,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/world-master-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 10,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Credit Card, on an affordable transfer rate."], ["Complimentary Access to Balaka Lounge at Hazrat Shahjalal International Airport, Dhaka", "Complimentary access to Balaka Business Lounge. This free usage facility is extended to you and one travel companion."], ["Loungekey : Airport Lounge Access", "Your World Card acts as your Lounge Key — access over 1,100 VIP lounges in more than 600 cities worldwide, regardless of class or airline. Updated list: www.loungekey.com/abbank"], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."], ["MasterCard Privileges", "Privileged Access Program — World MasterCard Experience Program (changes bi-monthly): distinctive travel, epicurean dining, member-only golf courses. Privileged Travel & Accommodation: hotel benefits (best prices, room upgrades, late check-out), cruise (USD 200 shipboard credit per cabin on select sailings), luxury train benefits. Exclusive Rent-A-Car: complimentary HERTZ Gold Plus Rewards membership, 10% off all car groups (excl. Dream Cars) min 1 day, 10% off + free two-car-class upgrade min 4 days. Global Golf Course Access."]], "share": "এবি ব্যাংক ওয়ার্ল্ড মাস্টারকার্ড ক্রেডিট কার্ড\n\nসারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\nসর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ১০,০০,০০০ টাকা।\n\nবার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\nসাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\nতাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\nব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা লাউঞ্জে ফ্রি প্রবেশ\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা বিজনেস লাউঞ্জে ফ্রি প্রবেশ। এই সুবিধা আপনি ও আপনার একজন সফরসঙ্গী পাবেন।\n\nLoungekey: এয়ারপোর্ট লাউঞ্জ সুবিধা\nআপনার World কার্ডই আপনার Lounge Key — ক্লাস বা এয়ারলাইন যাই হোক, বিশ্বের ৬০০+ শহরের ১,১০০+ VIP লাউঞ্জে প্রবেশ করুন। হালনাগাদ তালিকা: www.loungekey.com/abbank\n\nSMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\nইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\nনমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\nMasterCard সুবিধা\nপ্রিভিলেজড অ্যাকসেস প্রোগ্রাম — World MasterCard Experience Program (দুই মাস পর পর বদলায়): বিশেষ ভ্রমণ, দারুণ খাবারের অভিজ্ঞতা, শুধু সদস্যদের গলফ কোর্স। প্রিভিলেজড ট্রাভেল ও আবাসন: হোটেল সুবিধা (সেরা দাম, রুম আপগ্রেড, লেট চেক-আউট), ক্রুজে প্রতি কেবিনে USD ২০০ শিপবোর্ড ক্রেডিট, বিলাসবহুল ট্রেন ভ্রমণ সুবিধা। এক্সক্লুসিভ গাড়ি ভাড়া: ফ্রি HERTZ Gold Plus Rewards সদস্যপদ, সব গাড়িতে ১০% ছাড় (Dream Cars ছাড়া) কমপক্ষে ১ দিন, ৪+ দিনে ১০% ছাড় + ফ্রি দুই ক্লাস আপগ্রেড। গ্লোবাল গলফ কোর্স সুবিধা।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/world-master-card/\n— DSE Helper এর মাধ্যমে শেয়ার করা হয়েছে"}, "titanium": {"name": "Titanium MasterCard", "tag": "Credit Card", "sum": "13 sections • Max limit BDT 10,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/titanium-mastercard-credit-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 10,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Titanium Credit Card, on an affordable transfer rate."], ["Complimentary Access to Balaka Lounge at Hazrat Shahjalal International Airport, Dhaka", "Complimentary access to Balaka Business Lounge at Hazrat Shahjalal International Airport, Dhaka."], ["Great Discounts & 0% interest EMI", "Over 1100 merchant outlets offering fabulous discounts and/or zero percent interest EMI to AB Titanium MasterCard Credit Cardholders. Please see the Offers tab in this app to learn more about the current offers."], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-Hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."], ["Loungekey : Airport Lounge Access", "Your Titanium Card acts as your Lounge Key — access over 1,100 VIP lounges in more than 600 cities worldwide, regardless of class or airline. Updated list: www.loungekey.com/abbank"]], "share": "এবি ব্যাংক টাইটানিয়াম মাস্টারকার্ড ক্রেডিট কার্ড\n\nসারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\nসর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ১০,০০,০০০ টাকা।\n\nবার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\nসাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\nতাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\nব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক টাইটানিয়াম ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা লাউঞ্জে ফ্রি প্রবেশ\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা বিজনেস লাউঞ্জে ফ্রি প্রবেশ।\n\nদারুণ ডিসকাউন্ট ও ০% সুদে EMI\nবাংলাদেশে ১১০০+ দোকানে দারুণ ডিসকাউন্ট ও ০% সুদে EMI সুবিধা।\n\nSMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\nইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\nনমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\nLoungekey: এয়ারপোর্ট লাউঞ্জ সুবিধা\nআপনার Titanium কার্ডই আপনার Lounge Key — ক্লাস বা এয়ারলাইন যাই হোক, বিশ্বের ৬০০+ শহরের ১,১০০+ VIP লাউঞ্জে প্রবেশ করুন। হালনাগাদ তালিকা: www.loungekey.com/abbank\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/titanium-mastercard-credit-card/\n— DSE Helper এর মাধ্যমে শেয়ার করা হয়েছে"}, "gold": {"name": "Gold MasterCard", "tag": "Credit Card", "sum": "11 sections • Max limit BDT 5,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/gold-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 5,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Gold Credit Card, on an affordable transfer rate."], ["Great Discounts & 0% interest EMI", "Over 1100 merchant outlets offering fabulous discounts and/or zero percent interest EMI to AB Gold MasterCard Credit Cardholders. Please see the Offers tab in this app to learn more about the current offers."], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."]], "share": "এবি ব্যাংক গোল্ড মাস্টারকার্ড ক্রেডিট কার্ড\n\nসারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\nসর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ৫,০০,০০০ টাকা।\n\nবার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\nসাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\nতাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\nব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক গোল্ড ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\nদারুণ ডিসকাউন্ট ও ০% সুদে EMI\nবাংলাদেশে ১১০০+ দোকানে দারুণ ডিসকাউন্ট ও ০% সুদে EMI সুবিধা।\n\nSMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\nইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\nনমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/gold-card/\n— DSE Helper এর মাধ্যমে শেয়ার করা হয়েছে"}, "debit": {"name": "Visa Debit Card", "tag": "Debit Card", "sum": "Daily limits • No interest", "url": "https://abbl.com/ebiz/cards/debit-card/", "slots": [["সুবিধা", "বিদেশে ব্যবহার — পাসপোর্ট এনডোর্সমেন্ট (AD শাখায়)। EMV চিপ কার্ড • বয়স ১৮+ হতে হবে। কোনো সুদ নেই — নিজের অ্যাকাউন্টের টাকা। সারা বিশ্বের Visa ATM ও দোকানে ব্যবহার।"], ["দৈনিক লিমিট", "ATM থেকে নগদ: দিনে ৳২,০০,০০০। দোকানে কেনাকাটা: দিনে ৳২,৫০,০০০। ব্রাঞ্চে POS: দিনে ৳৩,০০,০০০।"], ["কীভাবে পাবেন", "AB Bank-এ অ্যাকাউন্ট থাকতে হবে। নিজের ব্রাঞ্চে গিয়ে আবেদন ফরম জমা দিন। কার্ড পেয়ে স্বীকৃতি স্লিপে সই করে ব্রাঞ্চে পাঠান।"], ["নিরাপত্তা", "কার্ডের পেছনে সই করুন। দোকানে কার্ড চোখের আড়াল করবেন না। সেলস স্লিপের টাকা মিলিয়ে দেখুন। PIN কার্ডে লিখবেন না, মাসে একবার PIN বদলান।"], ["হারিয়ে গেলে", "কল করুন: ১৬২০৭ / ০৯৬৭৮৯ ১৬২০৭। ইমেইল: support@abbl.com। নতুন কার্ড পাবেন ২-৩ কর্মদিবসে।"]], "share": "এবি ব্যাংক ভিসা ডেবিট কার্ড\n\nসুবিধা\nবিদেশে ব্যবহার — পাসপোর্ট এনডোর্সমেন্ট (AD শাখায়)। EMV চিপ কার্ড • বয়স ১৮+ হতে হবে। কোনো সুদ নেই — নিজের অ্যাকাউন্টের টাকা। সারা বিশ্বের Visa ATM ও দোকানে ব্যবহার।\n\nদৈনিক লিমিট\nATM থেকে নগদ: দিনে ৳২,০০,০০০। দোকানে কেনাকাটা: দিনে ৳২,৫০,০০০। ব্রাঞ্চে POS: দিনে ৳৩,০০,০০০।\n\nকীভাবে পাবেন\nAB Bank-এ অ্যাকাউন্ট থাকতে হবে। নিজের ব্রাঞ্চে গিয়ে আবেদন ফরম জমা দিন। কার্ড পেয়ে স্বীকৃতি স্লিপে সই করে ব্রাঞ্চে পাঠান।\n\nনিরাপত্তা\nকার্ডের পেছনে সই করুন। দোকানে কার্ড চোখের আড়াল করবেন না। সেলস স্লিপের টাকা মিলিয়ে দেখুন। PIN কার্ডে লিখবেন না, মাসে একবার PIN বদলান।\n\nহারিয়ে গেলে\nকল করুন: ১৬২০৭ / ০৯৬৭৮৯ ১৬২০৭। ইমেইল: support@abbl.com। নতুন কার্ড পাবেন ২-৩ কর্মদিবসে।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/debit-card/\n— DSE Helper এর মাধ্যমে শেয়ার করা হয়েছে"}};
+  var ORDER = ["world", "titanium", "gold", "debit"];
+  var cur = null, openSlot = -1;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function renderPills() {
+    var p = $("cdPills"); if (!p) return;
+    p.innerHTML = ORDER.map(function (id) {
+      return '<button type="button" class="chip' + (cur === id ? ' on' : '') + '" data-cd="' + id + '">' + esc(CD[id].name) + '</button>';
+    }).join("");
+    p.querySelectorAll("[data-cd]").forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-cd")); }; });
+  }
+  function renderHome() {
+    cur = null; openSlot = -1;
+    renderPills();
+    var d = $("cdDetail"); if (!d) return;
+    d.innerHTML = '<div class="cd-hint">' + esc(t("cd_hint")) + '</div>';
+  }
+  function renderDetail(id) {
+    cur = id; renderPills();
+    var c = CD[id];
+    var d = $("cdDetail"); if (!d) return;
+    var h = '<h3 class="cd-name">' + esc(c.name) + '</h3><p class="cd-sum">' + esc(c.sum) + '</p>';
+    h += c.slots.map(function (sl, i) {
+      return '<div class="cd-slot"><button type="button" data-slot="' + i + '"><span>' + esc(sl[0]) + '</span><b>' + (openSlot === i ? '\u2212' : '+') + '</b></button>'
+        + (openSlot === i ? '<div class="cd-body">' + esc(sl[1]) + '</div>' : '') + '</div>';
+    }).join("");
+    h += '<div class="cd-btns"><button type="button" class="ntf-share" id="cdShare">' + esc(t("cd_share")) + '</button>'
+      + '<a class="cd-web" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(t("cd_web")) + '</a></div>';
+    d.innerHTML = h;
+    d.querySelectorAll("[data-slot]").forEach(function (b) {
+      b.onclick = function () { var i = +b.getAttribute("data-slot"); openSlot = (openSlot === i ? -1 : i); renderDetail(id); };
+    });
+    var sh = $("cdShare"); if (sh) sh.onclick = function () { try { abShare(c.share); } catch (e) {} };
+  }
+  function show(id) { openSlot = -1; if (cur === id) { renderHome(); } else { renderDetail(id); } }
+  window.DSE_CARDS_REFRESH = function () {
+    if (cur) renderDetail(cur); else renderHome();
+    var h = $("cdH"); if (h) h.textContent = t("cd_h");
+    var n = $("cdNote"); if (n) n.textContent = t("cd_note");
+  };
+  var lp = $("lvPill");
+  if (lp) lp.onclick = function () {
+    if (window.DSE_GO) window.DSE_GO("live");
+    var cc = $("cur"); if (cc) { try { cc.textContent = t("sw_live"); } catch (e) {} }
+  };
+  renderHome();
+})();
 
 /* ===== Basic Calculator (added - no existing code changed) ===== */
 (function() {

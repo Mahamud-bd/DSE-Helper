@@ -61,6 +61,13 @@ public class MainActivity extends Activity {
                 Uri uri = request.getUrl();
                 String scheme = uri.getScheme();
                 if ("http".equals(scheme) || "https".equals(scheme)) {
+                    // v2.1.15: AB Bank pages (Live + Cards links) open INSIDE the
+                    // app so the user stays in DSE Helper; Back returns to the app.
+                    // Every other domain still opens in the external browser.
+                    if (isAbbl(uri)) {
+                        view.loadUrl(uri.toString());
+                        return true;
+                    }
                     openExternal(uri);
                     return true;
                 }
@@ -91,7 +98,14 @@ public class MainActivity extends Activity {
                 temp.setWebViewClient(new WebViewClient() {
                     @Override
                     public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
-                        openExternal(request.getUrl());
+                        Uri u = request.getUrl();
+                        // v2.1.15: target=_blank abbl.com links (Live + Cards)
+                        // open in the MAIN WebView, not the browser.
+                        if (isAbbl(u)) {
+                            view.loadUrl(u.toString());
+                            return true;
+                        }
+                        openExternal(u);
                         return true;
                     }
                 });
@@ -136,6 +150,16 @@ public class MainActivity extends Activity {
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             startActivity(intent);
         } catch (Exception ignored) {}
+    }
+
+    // v2.1.15: only abbl.com and www.abbl.com stay inside the WebView.
+    // Subdomains (e.g. internet banking) and every other site stay external.
+    private boolean isAbbl(Uri uri) {
+        if (uri == null) return false;
+        String scheme = uri.getScheme();
+        if (!"http".equals(scheme) && !"https".equals(scheme)) return false;
+        String host = uri.getHost();
+        return "abbl.com".equals(host) || "www.abbl.com".equals(host);
     }
 
     private class ShareBridge {
