@@ -1,7 +1,1 @@
-{
-  "app": "DSE Helper",
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t",
-  "minVersion": "2.1.18",
-  "notes": "v2.1.18 - Cards fix: selecting a card now auto-opens its first section and scrolls it into view.",
-  "version": "2.1.18"
-}
+{"app":"DSE Helper","downloadUrl":"https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t","minVersion":"2.1.1","notes":"v2.1.1 - Documents (side menu top, real in-app viewer, working Download to Downloads folder, file names on one line) + Cards offers tab + Cards fullscreen fix.","version":"2.1.1"}
