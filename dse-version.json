@@ -1,1 +1,7 @@
-{"app":"DSE Helper","downloadUrl":"https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t","minVersion":"2.1.17","notes":"v2.1.17 - Admin panel: activation code in one place, ad (notification) edit, device connected + codes generated stats; Login: photo icon clearly visible, Google Drive download icon; Card share slots numbered.","version":"2.1.17"}
+{
+  "app": "DSE Helper",
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t",
+  "minVersion": "2.1.18",
+  "notes": "v2.1.18 - Cards fix: selecting a card now auto-opens its first section and scrolls it into view.",
+  "version": "2.1.18"
+}
