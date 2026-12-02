@@ -740,6 +740,26 @@ body.upd-checking .app{visibility:hidden}
 .app-mode #live{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
 @media(max-width:860px){html:root .app-mode #live{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
 #cards{display:none}.cards-mode #cards{display:block}
+#docs{display:none}.docs-mode #docs{display:block}
+.app-mode #docs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:1000px;margin:0 auto}
+.doc-crumb{background:none;border:0;color:#0e5c52;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;padding:4px 2px}
+.doc-sep{color:#5d6e6c}
+.doc-actions{display:flex;gap:8px;margin:12px 0}
+.doc-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#fff;border:1px solid #dbe4e2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.doc-ic{font-size:18px}
+.doc-nm{font-weight:700;font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-sz{font-size:12px;color:#5d6e6c;flex:none}
+.doc-acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.doc-btn{border:1px solid #dbe4e2;background:#fff;color:#0e5c52;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.doc-btn.doc-del{color:#b3261e;border-color:#f0c6c2}
+.doc-btn.doc-arm{background:#b3261e;color:#fff;border-color:#b3261e}
+.doc-open{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;flex:1 1 140px;min-width:0;cursor:pointer;font-family:inherit;text-align:left}
+.doc-badge{flex:none;font-size:10.5px;font-weight:800;border-radius:6px;padding:4px 7px;color:#fff;min-width:44px;text-align:center}
+.b-pdf{background:#c62828}.b-img{background:#00897b}.b-doc{background:#1565c0}.b-xls{background:#2e7d32}.b-other{background:#616161}
+.doc-empty{text-align:center;color:#5d6e6c;font-size:13.5px;padding:26px 10px}
+.doc-edit-in{flex:1;min-width:0;border:1.5px solid #0e5c52;border-radius:8px;padding:7px 9px;font-size:14px;font-family:inherit}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .doc-row{background:#000;border-color:#243836}:root:not([data-theme="light"]) .doc-nm{color:#e4efed}:root:not([data-theme="light"]) .doc-sz{color:#93a8a5}:root:not([data-theme="light"]) .doc-btn{background:#12211f;border-color:#243836;color:#5fc2b2}:root:not([data-theme="light"]) .doc-crumb{color:#5fc2b2}}
+html[data-theme="dark"] .doc-row{background:#000;border-color:#243836}
 .app-mode #cards{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
 @media(max-width:860px){html:root .app-mode #cards{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
 .lv-pill{all:unset;cursor:pointer;margin-left:auto;flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;background:#e11d48;color:#fff;font-size:12px;font-weight:800;letter-spacing:.3px}
@@ -753,6 +773,7 @@ body.upd-checking .app{visibility:hidden}
 .cd-slot button b{margin-left:auto;font-size:17px;color:#0e5c52;font-weight:400;flex:none}
 .cd-slot .cd-body{border-top:1px solid #dbe4e2;padding:11px 13px;font-size:13.5px;line-height:1.6;color:#12201f}
 .cd-btns{display:flex;gap:8px;margin-top:12px}
+.cd-of-btn{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:10px;background:#0e5c52;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .cd-web{flex:1;text-align:center;font-size:13px;font-weight:600;color:#0e5c52;background:#e1f0ed;border-radius:10px;padding:10px 0;text-decoration:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cd-slot{background:#000;border-color:#243836}:root:not([data-theme="light"]) .cd-slot button,:root:not([data-theme="light"]) .cd-slot .cd-body,:root:not([data-theme="light"]) .cd-name{color:#e4efed}:root:not([data-theme="light"]) .cd-sum{color:#93a8a5}:root:not([data-theme="light"]) .cd-web{background:#12211f;color:#5fc2b2}:root:not([data-theme="light"]) .cd-hint{background:#000;border-color:#243836;color:#93a8a5}}
 html[data-theme="dark"] .cd-slot{background:#000;border-color:#243836}
@@ -871,7 +892,7 @@ err_code: "Invalid code for this device. Send your Device ID to the admin to get
 tap_confirm: "Tap again to confirm", copied: "Copied", photo_err: "Could not read that photo. Try another image.",
 sw_limit: "Limit Finder", sw_dbr: "DBR", sw_comm: "Commission", sw_age: "Age", sw_emi: "EMI",
 sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live", sw_cards: "Cards",
-cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details",
+cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details", cd_offers: "Offers", cd_of_all: "All", cd_of_disc: "Discount", cd_of_emi: "0% EMI", cd_of_view: "View this card's offers", cd_of_more: "Show more", cd_of_count: "offers", cd_of_search: "Search merchant, zone, offer\u2026", doc_h: "Documents", doc_home: "Documents", doc_new_folder: "New folder", doc_upload: "Upload file", doc_edit: "Edit", doc_del: "Delete", doc_confirm: "Confirm?", doc_dl: "Download", doc_share: "Share", doc_empty: "This folder is empty.", doc_dup: "A folder with this name already exists.", doc_big: "File is too large (max 5 MB).", doc_renamed: "Renamed.", doc_deleted: "Deleted.", doc_uploaded: "File uploaded.", doc_folder_created: "Folder created.", doc_save: "Save", doc_cancel: "Cancel", doc_loading: "Loading documents\u2026", doc_back: "Back", doc_view: "View", doc_prev: "Prev", doc_next: "Next", doc_page: "Page", doc_of: "of", doc_loading_pdf: "Loading PDF\u2026", doc_pdf_fail: "Could not open this PDF. Try Download.", doc_no_preview: "No in-app preview for this file type. Use Download or Share.", doc_close: "Close",
 nav_calc: "Salary calculator", nav_all: "All categories",
 cat_1: "Government / Semi-Govt", cat_2: "Armed Forces", cat_3: "Police", cat_4: "Banker & NBFI",
 cat_5: "Doctor (BMDC registration)", cat_6: "Doctor (Medical college)", cat_7: "Teacher",
@@ -942,7 +963,7 @@ err_code: "এই ডিভাইসের জন্য কোডটি সঠ�
 tap_confirm: "নিশ্চিত করতে আবার চাপ দিন", copied: "কপি হয়েছে", photo_err: "ছবিটি পড়া যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
 sw_limit: "লিমিট ফাইন্ডার", sw_dbr: "ডিবিআর", sw_comm: "কমিশন", sw_age: "বয়স", sw_emi: "ইএমআই",
 sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ", sw_cards: "কার্ড",
-cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত",
+cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত", cd_offers: "অফার", cd_of_all: "সব", cd_of_disc: "ডিসকাউন্ট", cd_of_emi: "০% EMI", cd_of_view: "এই কার্ডের অফার দেখুন", cd_of_more: "আরও দেখুন", cd_of_count: "টি অফার", cd_of_search: "মার্চেন্ট, জোন, অফার খুঁজুন\u2026", doc_h: "ডকুমেন্টস", doc_home: "ডকুমেন্টস", doc_new_folder: "নতুন ফোল্ডার", doc_upload: "ফাইল আপলোড", doc_edit: "এডিট", doc_del: "ডিলিট", doc_confirm: "নিশ্চিত?", doc_dl: "ডাউনলোড", doc_share: "শেয়ার", doc_empty: "এই ফোল্ডারটি খালি।", doc_dup: "এই নামে একটি ফোল্ডার আছে।", doc_big: "ফাইলটি অনেক বড় (সর্বোচ্চ ৫ MB)।", doc_renamed: "নাম পরিবর্তন হয়েছে।", doc_deleted: "মুছে ফেলা হয়েছে।", doc_uploaded: "ফাইল আপলোড হয়েছে।", doc_folder_created: "ফোল্ডার তৈরি হয়েছে।", doc_save: "সংরক্ষণ", doc_cancel: "বাতিল", doc_loading: "ডকুমেন্টস লোড হচ্ছে\u2026", doc_back: "পেছনে", doc_view: "দেখুন", doc_prev: "আগের", doc_next: "পরের", doc_page: "পাতা", doc_of: "/", doc_loading_pdf: "PDF খুলছে\u2026", doc_pdf_fail: "এই PDF খোলা যায়নি। ডাউনলোড করে দেখুন।", doc_no_preview: "এই ফাইলের সরাসরি প্রিভিউ নেই। ডাউনলোড বা শেয়ার করুন।", doc_close: "বন্ধ করুন",
 nav_calc: "বেতন ক্যালকুলেটর", nav_all: "সব ক্যাটাগরি",
 cat_1: "সরকারি / আধা-সরকারি", cat_2: "সশস্ত্র বাহিনী", cat_3: "পুলিশ", cat_4: "ব্যাংকার ও এনবিএফআই",
 cat_5: "ডাক্তার (বিএমডিসি রেজিস্ট্রেশন)", cat_6: "ডাক্তার (মেডিকেল কলেজ)", cat_7: "শিক্ষক",
@@ -1054,6 +1075,7 @@ function dseApplyLang() {
   tx("#sbmNtf .sbm-t", "ntf_title");
   tx("#sbmChk", "chk_btn");
   tx("#cdH", "cd_h");
+  tx("#docH", "doc_h");
   tx("#cdNote", "cd_note");
   tx("#lvPillTx", "sw_live");
   if (window.DSE_CARDS_REFRESH) window.DSE_CARDS_REFRESH();
@@ -1109,7 +1131,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.18";
+  var CURRENT = "2.1.1";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1302,8 +1324,9 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
  <div class="sbm-in">
   <button type="button" class="sbm-row sbm-logo" id="sbmTg" aria-label="Close menu"><span class="sbm-ib" id="sbmLogo"></span><span class="sbm-t"><span id="sbmName">App</span></span><span class="sbm-n"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></button>
   <button type="button" class="sbm-row" id="sbmSearch"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><span class="sbm-t" style="color:#9db4de">Search…</span></button>
-  <div class="sbm-lbl"><span>OFFERS</span></div>
-  <div class="sbm-menu" id="sbmMenu"><div class="sbm-sl" id="sbmSl"></div><div id="sbmApps" style="display:contents"></div></div>
+  <div class="sbm-lbl"><span>DOCUMENTS</span></div>
+  <button type="button" class="sbm-row" id="sbmDocs"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span class="sbm-t">Documents</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
+  <div class="sbm-menu" id="sbmMenu"><div class="sbm-sl" id="sbmSl"></div></div>
   <div class="sbm-hr"></div><div class="sbm-lbl"><span>CATEGORIES</span></div>
   <div class="sbm-cats" id="sbmCats"></div>
   <div style="flex:1;min-height:20px"></div>
@@ -1312,7 +1335,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.18</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.1</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1440,7 +1463,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.18 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.1 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 
@@ -1449,7 +1472,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <p class="lv-note" id="cdNote">Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.</p>
   <div class="pick" id="cdPills"></div>
   <div id="cdDetail"></div>
-  <p class="lv-ver">DSE Helper v2.1.18 • Card data from abbl.com • Helpline 16207</p>
+  <p class="lv-ver">DSE Helper v2.1.1 • Card data from abbl.com • Helpline 16207</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1480,6 +1503,20 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="tn" style="margin-top:8px"><select class="tf" id="of-seg"></select><select class="tf" id="of-zone"></select></div>
   <p class="help" id="of-n"></p></section>
  <div id="of-list"></div>
+</div></div>
+<div id="docs"><div class="ag-wrap">
+ <section class="ag-card"><h2 id="docH">📁 Documents</h2>
+  <p class="help" id="docCrumb"></p>
+  <p class="help" id="docMsg"></p>
+  <div class="doc-actions"><button type="button" class="chip" id="docNewFolder">📁 New folder</button><button type="button" class="chip" id="docUploadBtn">📂 Upload file</button></div>
+  <input type="file" id="docFile" hidden>
+  <div id="docList"><div class="doc-empty">Loading documents\u2026</div></div>
+  <div id="docViewer" hidden style="margin-top:12px"><section class="ag-card" style="padding:12px">
+   <div style="display:flex;align-items:center;gap:8px"><b id="docVwTitle" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">file</b><button type="button" class="chip" id="docVwClose">Close</button></div>
+   <div id="docVwBody" style="margin-top:10px;overflow:auto;max-height:60vh;text-align:center"></div>
+   <div id="docVwNav" hidden style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px"><button type="button" class="chip" id="docVwPrev">Prev</button><span id="docVwPage" style="font-size:13px;font-weight:700">Page 1 of 1</span><button type="button" class="chip" id="docVwNext">Next</button></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="chip" id="docVwDl" style="flex:1">Download</button><button type="button" class="chip" id="docVwSh" style="flex:1">Share</button></div>
+  </section></div></section>
 </div></div>
 <div id="age"><div class="ag-wrap">
  <section class="ag-card"><h2>🎂 Age Calculator</h2>
@@ -1771,7 +1808,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.18") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.1") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2186,7 +2223,8 @@ function render(keep) {
   document.body.classList.toggle("live-mode", sel === "live");
   document.body.classList.toggle("cards-mode", sel === "cards");
   document.body.classList.toggle("offers-mode", sel === "offers");
-  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards"].includes(sel);
+  document.body.classList.toggle("docs-mode", sel === "docs");
+  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards", "docs"].includes(sel);
   document.body.classList.toggle("app-mode", ap);
   if (!ap) lastLimit = sel;
   document.querySelectorAll(".sw-b").forEach((b) => b.classList.toggle("on", b.dataset.app === (ap ? sel : "limit")));
@@ -3195,15 +3233,8 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     if (a) { sl.style.display = "block"; sl.style.transform = "translateY(" + a.offsetTop + "px)"; } else sl.style.display = "none";
   }
   function build() {
-    var D = window.AB_DATA || { d: [], e: [] }, body = document.body, off = body.classList.contains("offers-mode"), td = $("of-td"), dOn = off && td && td.classList.contains("on"), eOn = off && !dOn;
-    function orow(k, label, n, on, ic) {
-      return '<button type="button" class="sbm-row' + (on ? " on" : "") + '" data-of="' + k + '"><span class="sbm-ib"><svg viewBox="0 0 24 24">' + ic + '</svg></span><span class="sbm-t">' + label + '</span><span class="sbm-n">' + n + "</span></button>";
-    }
-    var h = orow("d", "Discount partners", D.d.length, dOn, '<path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="8.5" r="1.2"/>') +
-            orow("e", "0% EMI partners", D.e.length, eOn, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M14 9l-4 6"/><circle cx="9.5" cy="9.5" r=".8"/><circle cx="14.5" cy="14.5" r=".8"/>');
     var cur = document.querySelector(".switcher .sw-b.on span");
-    $("sbmApps").innerHTML = h;
-    $("sbmVl").textContent = off ? (dOn ? "Discount" : "0% EMI") : (cur ? cur.textContent.trim() : "Menu");
+    $("sbmVl").textContent = cur ? cur.textContent.trim() : "Menu";
     var c = "", k = 0;
     document.querySelectorAll("#nav button").forEach(function(b) {
       var s = b.querySelector("span"), m = b.querySelector("small"), col = COL[k++ % COL.length];
@@ -3222,11 +3253,11 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   }
   $("sbmTg").onclick = function() { close(); };
   document.querySelectorAll("#sbmLang button").forEach(function(b) { b.onclick = function(ev) { ev.stopPropagation(); dseSetLang(b.getAttribute("data-lang")); build(); place(); }; });
-  $("sbmApps").onclick = function(e) {
-    var b = e.target.closest(".sbm-row"); if (!b) return;
-    var o = document.querySelector('.switcher .sw-b[data-app="offers"]');
-    if (o && !document.body.classList.contains("offers-mode")) o.click();
-    var t = $(b.dataset.of === "d" ? "of-td" : "of-te"); if (t) t.click();
+  var sd = $("sbmDocs");
+  if (sd) sd.onclick = function() {
+    if (window.DSE_GO) window.DSE_GO("docs");
+    if (window.DSE_DOCS_OPEN) window.DSE_DOCS_OPEN();
+    var cc = $("cur"); if (cc) { try { cc.textContent = t("doc_h"); } catch (e) {} }
     close();
   };
   $("sbmCats").onclick = function(e) {
@@ -3257,18 +3288,19 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
 
 
 
-/* ===== Cards — AB Bank credit & debit cards (v2.1.18) ===== */
+/* ===== Cards — AB Bank credit & debit cards (v2.1.1) ===== */
 (function () {
   var CD = {"world": {"name": "World MasterCard", "tag": "Credit Card", "sum": "13 sections • Max limit BDT 10,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/world-master-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 10,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Credit Card, on an affordable transfer rate."], ["Complimentary Access to Balaka Lounge at Hazrat Shahjalal International Airport, Dhaka", "Complimentary access to Balaka Business Lounge. This free usage facility is extended to you and one travel companion."], ["Loungekey : Airport Lounge Access", "Your World Card acts as your Lounge Key — access over 1,100 VIP lounges in more than 600 cities worldwide, regardless of class or airline. Updated list: www.loungekey.com/abbank"], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."], ["MasterCard Privileges", "Privileged Access Program — World MasterCard Experience Program (changes bi-monthly): distinctive travel, epicurean dining, member-only golf courses. Privileged Travel & Accommodation: hotel benefits (best prices, room upgrades, late check-out), cruise (USD 200 shipboard credit per cabin on select sailings), luxury train benefits. Exclusive Rent-A-Car: complimentary HERTZ Gold Plus Rewards membership, 10% off all car groups (excl. Dream Cars) min 1 day, 10% off + free two-car-class upgrade min 4 days. Global Golf Course Access."]], "share": "এবি ব্যাংক ওয়ার্ল্ড মাস্টারকার্ড ক্রেডিট কার্ড\n\n১. সারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\n২. সর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ১০,০০,০০০ টাকা।\n\n৩. বার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\n৪. সাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\n৫. তাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\n৬. ব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\n৭. ঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা লাউঞ্জে ফ্রি প্রবেশ\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা বিজনেস লাউঞ্জে ফ্রি প্রবেশ। এই সুবিধা আপনি ও আপনার একজন সফরসঙ্গী পাবেন।\n\n৮. Loungekey: এয়ারপোর্ট লাউঞ্জ সুবিধা\nআপনার World কার্ডই আপনার Lounge Key — ক্লাস বা এয়ারলাইন যাই হোক, বিশ্বের ৬০০+ শহরের ১,১০০+ VIP লাউঞ্জে প্রবেশ করুন। হালনাগাদ তালিকা: www.loungekey.com/abbank\n\n৯. SMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n১০. ২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\n১১. ইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\n১২. নমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\n১৩. MasterCard সুবিধা\nপ্রিভিলেজড অ্যাকসেস প্রোগ্রাম — World MasterCard Experience Program (দুই মাস পর পর বদলায়): বিশেষ ভ্রমণ, দারুণ খাবারের অভিজ্ঞতা, শুধু সদস্যদের গলফ কোর্স। প্রিভিলেজড ট্রাভেল ও আবাসন: হোটেল সুবিধা (সেরা দাম, রুম আপগ্রেড, লেট চেক-আউট), ক্রুজে প্রতি কেবিনে USD ২০০ শিপবোর্ড ক্রেডিট, বিলাসবহুল ট্রেন ভ্রমণ সুবিধা। এক্সক্লুসিভ গাড়ি ভাড়া: ফ্রি HERTZ Gold Plus Rewards সদস্যপদ, সব গাড়িতে ১০% ছাড় (Dream Cars ছাড়া) কমপক্ষে ১ দিন, ৪+ দিনে ১০% ছাড় + ফ্রি দুই ক্লাস আপগ্রেড। গ্লোবাল গলফ কোর্স সুবিধা।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/world-master-card/\n— Share Via DSE Helper"}, "titanium": {"name": "Titanium MasterCard", "tag": "Credit Card", "sum": "13 sections • Max limit BDT 10,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/titanium-mastercard-credit-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 10,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Titanium Credit Card, on an affordable transfer rate."], ["Complimentary Access to Balaka Lounge at Hazrat Shahjalal International Airport, Dhaka", "Complimentary access to Balaka Business Lounge at Hazrat Shahjalal International Airport, Dhaka."], ["Great Discounts & 0% interest EMI", "Over 1100 merchant outlets offering fabulous discounts and/or zero percent interest EMI to AB Titanium MasterCard Credit Cardholders. Please see the Offers tab in this app to learn more about the current offers."], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-Hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."], ["Loungekey : Airport Lounge Access", "Your Titanium Card acts as your Lounge Key — access over 1,100 VIP lounges in more than 600 cities worldwide, regardless of class or airline. Updated list: www.loungekey.com/abbank"]], "share": "এবি ব্যাংক টাইটানিয়াম মাস্টারকার্ড ক্রেডিট কার্ড\n\n১. সারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\n২. সর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ১০,০০,০০০ টাকা।\n\n৩. বার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\n৪. সাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\n৫. তাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\n৬. ব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক টাইটানিয়াম ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\n৭. ঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা লাউঞ্জে ফ্রি প্রবেশ\nঢাকার হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দরে বলাকা বিজনেস লাউঞ্জে ফ্রি প্রবেশ।\n\n৮. দারুণ ডিসকাউন্ট ও ০% সুদে EMI\nবাংলাদেশে ১১০০+ দোকানে দারুণ ডিসকাউন্ট ও ০% সুদে EMI সুবিধা।\n\n৯. SMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n১০. ২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\n১১. ইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\n১২. নমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\n১৩. Loungekey: এয়ারপোর্ট লাউঞ্জ সুবিধা\nআপনার Titanium কার্ডই আপনার Lounge Key — ক্লাস বা এয়ারলাইন যাই হোক, বিশ্বের ৬০০+ শহরের ১,১০০+ VIP লাউঞ্জে প্রবেশ করুন। হালনাগাদ তালিকা: www.loungekey.com/abbank\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/titanium-mastercard-credit-card/\n— Share Via DSE Helper"}, "gold": {"name": "Gold MasterCard", "tag": "Credit Card", "sum": "11 sections • Max limit BDT 5,00,000", "url": "https://abbl.com/ebiz/cards/credit-card/gold-card/", "slots": [["Worldwide Acceptance", "Accepted at over 40,000,000 merchant points and over 2,000,000 ATMs within and outside Bangladesh. Use at Super Stores, Hotels, Restaurants, Airlines, Hospitals, Jewelry, Electronics and Computer Shops."], ["Maximum Credit Limit", "Maximum credit limit of BDT 5,00,000 as per Bangladesh Bank guidelines."], ["Annual Fee Waiver", "Annual Fee will be waived for Primary card from second year onward if total number of transaction 18 or above over the year."], ["Supplementary Card", "Free supplementary card for your loved ones. They share all your benefits — dining and shopping privileges, airport lounge access, Priority Pass and much more. Control each supplementary card's monthly spending by setting a specific limit. Both primary and supplementary cardholders receive SMS and Email alerts."], ["Immediate Cash Advance Facility", "Withdraw instant cash from any AB Bank ATM and MasterCard ATMs across Bangladesh and worldwide. You can withdraw up to 50% of your credit limit."], ["Balance Transfer", "Pay off balances you owe to other banks through your AB Bank Gold Credit Card, on an affordable transfer rate."], ["Great Discounts & 0% interest EMI", "Over 1100 merchant outlets offering fabulous discounts and/or zero percent interest EMI to AB Gold MasterCard Credit Cardholders. Please see the Offers tab in this app to learn more about the current offers."], ["Transaction Alert via SMS and Email", "Keep track of every transaction via SMS and Email. Get your Credit Card's mini statement details instantly without postal delays."], ["24-hour Call Centre", "Accessible 24 hours a day, 7 days a week, 365 days a year, from anywhere in the world. Call 16207 (from mobile), 096789 16207."], ["Statement via Email", "E-Statement — receive your statement as soon as it is available, in a password-protected file through your email. No need to wait 7 to 14 days for postal delivery."], ["Flexible Payment Options", "Pay by cash, cheque or by debiting your AB Bank Savings or Current Account. Pay the total amount due, or as little as 5% (or Tk 500, whichever is higher), or any amount in between. Pay within 15 days after each billing date."]], "share": "এবি ব্যাংক গোল্ড মাস্টারকার্ড ক্রেডিট কার্ড\n\n১. সারা বিশ্বে গ্রহণযোগ্যতা\nবাংলাদেশসহ সারা বিশ্বের ৪ কোটির বেশি মার্চেন্ট পয়েন্ট ও ২০ লাখের বেশি ATM-এ ব্যবহার করা যায়। সুপার স্টোর, হোটেল, রেস্টুরেন্ট, এয়ারলাইন, হাসপাতাল, জুয়েলারি, ইলেকট্রনিক্স ও কম্পিউটার শপে কেনাকাটা করা যায়।\n\n২. সর্বোচ্চ ক্রেডিট লিমিট\nবাংলাদেশ ব্যাংকের নির্দেশনা অনুযায়ী সর্বোচ্চ ক্রেডিট লিমিট ৫,০০,০০০ টাকা।\n\n৩. বার্ষিক ফি মওকুফ\nবছরে ১৮ বা তার বেশি লেনদেন করলে ২য় বছর থেকে প্রাইমারি কার্ডের বার্ষিক ফি মওকুফ হবে।\n\n৪. সাপ্লিমেন্টারি কার্ড\nআপনার প্রিয়জনদের জন্য ফ্রি সাপ্লিমেন্টারি কার্ড নিন। তারা আপনার সব সুবিধা পাবেন — ডাইনিং ও শপিং সুবিধা, এয়ারপোর্ট লাউঞ্জ, Priority Pass আরও অনেক কিছু। প্রতিটা সাপ্লিমেন্টারি কার্ডের মাসিক খরচের লিমিট আপনি নিজে ঠিক করে দিতে পারবেন। প্রাইমারি ও সাপ্লিমেন্টারি — দুই কার্ডধারীই SMS ও ইমেইলে অ্যালার্ট পাবেন।\n\n৫. তাৎক্ষণিক ক্যাশ অ্যাডভান্স সুবিধা\nজরুরি প্রয়োজনে যেকোনো এবি ব্যাংক ATM ও সারা বিশ্বের MasterCard লোগোযুক্ত যেকোনো ATM থেকে তাৎক্ষণিক নগদ টাকা তুলুন। আপনার ক্রেডিট লিমিটের সর্বোচ্চ ৫০% পর্যন্ত তুলতে পারবেন।\n\n৬. ব্যালান্স ট্রান্সফার\nঅন্য ব্যাংকের কার্ডের বকেয়া আপনার এবি ব্যাংক গোল্ড ক্রেডিট কার্ড দিয়ে সাশ্রয়ী রেটে পরিশোধ করুন।\n\n৭. দারুণ ডিসকাউন্ট ও ০% সুদে EMI\nবাংলাদেশে ১১০০+ দোকানে দারুণ ডিসকাউন্ট ও ০% সুদে EMI সুবিধা।\n\n৮. SMS ও ইমেইলে লেনদেনের অ্যালার্ট\nপ্রতিটা লেনদেনের খবর SMS ও ইমেইলে পান। ডাকের অপেক্ষা ছাড়াই তাৎক্ষণিকভাবে আপনার ক্রেডিট কার্ডের মিনি স্টেটমেন্ট পাবেন।\n\n৯. ২৪ ঘণ্টা কল সেন্টার\nবিশ্বের যেকোনো জায়গা থেকে সপ্তাহে ৭ দিন, বছরে ৩৬৫ দিন, ২৪ ঘণ্টা। কল করুন ১৬২০৭ (মোবাইল থেকে), ০৯৬৭৮৯ ১৬২০৭।\n\n১০. ইমেইলে স্টেটমেন্ট\nই-স্টেটমেন্ট — স্টেটমেন্ট পাওয়া মাত্রই পাসওয়ার্ড-সুরক্ষিত ফাইলে ইমেইলে পাবেন। ডাকে ৭ থেকে ১৪ দিন অপেক্ষা করতে হবে না।\n\n১১. নমনীয় বিল পেমেন্ট\nনগদ, চেক বা আপনার এবি ব্যাংক সেভিংস/কারেন্ট অ্যাকাউন্ট থেকে কেটে বিল দিন। পুরো টাকা, অথবা কমপক্ষে ৫% (বা ৫০০ টাকা, যেটা বেশি), অথবা মাঝামাঝি যেকোনো অংক দিন। প্রত্যেক বিলিং ডেটের ১৫ দিনের মধ্যে দিতে পারবেন।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/credit-card/gold-card/\n— Share Via DSE Helper"}, "debit": {"name": "Visa Debit Card", "tag": "Debit Card", "sum": "Daily limits • No interest", "url": "https://abbl.com/ebiz/cards/debit-card/", "slots": [["সুবিধা", "বিদেশে ব্যবহার — পাসপোর্ট এনডোর্সমেন্ট (AD শাখায়)। EMV চিপ কার্ড • বয়স ১৮+ হতে হবে। কোনো সুদ নেই — নিজের অ্যাকাউন্টের টাকা। সারা বিশ্বের Visa ATM ও দোকানে ব্যবহার।"], ["দৈনিক লিমিট", "ATM থেকে নগদ: দিনে ৳২,০০,০০০। দোকানে কেনাকাটা: দিনে ৳২,৫০,০০০। ব্রাঞ্চে POS: দিনে ৳৩,০০,০০০।"], ["কীভাবে পাবেন", "AB Bank-এ অ্যাকাউন্ট থাকতে হবে। নিজের ব্রাঞ্চে গিয়ে আবেদন ফরম জমা দিন। কার্ড পেয়ে স্বীকৃতি স্লিপে সই করে ব্রাঞ্চে পাঠান।"], ["নিরাপত্তা", "কার্ডের পেছনে সই করুন। দোকানে কার্ড চোখের আড়াল করবেন না। সেলস স্লিপের টাকা মিলিয়ে দেখুন। PIN কার্ডে লিখবেন না, মাসে একবার PIN বদলান।"], ["হারিয়ে গেলে", "কল করুন: ১৬২০৭ / ০৯৬৭৮৯ ১৬২০৭। ইমেইল: support@abbl.com। নতুন কার্ড পাবেন ২-৩ কর্মদিবসে।"]], "share": "এবি ব্যাংক ভিসা ডেবিট কার্ড\n\n১. সুবিধা\nবিদেশে ব্যবহার — পাসপোর্ট এনডোর্সমেন্ট (AD শাখায়)। EMV চিপ কার্ড • বয়স ১৮+ হতে হবে। কোনো সুদ নেই — নিজের অ্যাকাউন্টের টাকা। সারা বিশ্বের Visa ATM ও দোকানে ব্যবহার।\n\n২. দৈনিক লিমিট\nATM থেকে নগদ: দিনে ৳২,০০,০০০। দোকানে কেনাকাটা: দিনে ৳২,৫০,০০০। ব্রাঞ্চে POS: দিনে ৳৩,০০,০০০।\n\n৩. কীভাবে পাবেন\nAB Bank-এ অ্যাকাউন্ট থাকতে হবে। নিজের ব্রাঞ্চে গিয়ে আবেদন ফরম জমা দিন। কার্ড পেয়ে স্বীকৃতি স্লিপে সই করে ব্রাঞ্চে পাঠান।\n\n৪. নিরাপত্তা\nকার্ডের পেছনে সই করুন। দোকানে কার্ড চোখের আড়াল করবেন না। সেলস স্লিপের টাকা মিলিয়ে দেখুন। PIN কার্ডে লিখবেন না, মাসে একবার PIN বদলান।\n\n৫. হারিয়ে গেলে\nকল করুন: ১৬২০৭ / ০৯৬৭৮৯ ১৬২০৭। ইমেইল: support@abbl.com। নতুন কার্ড পাবেন ২-৩ কর্মদিবসে।\n\nবিস্তারিত জানুন: https://abbl.com/ebiz/cards/debit-card/\n— Share Via DSE Helper"}};
   var ORDER = ["world", "titanium", "gold", "debit"];
   var cur = null, openSlot = -1;
+  var OF = { f: "all", lim: 10, q: "" };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function renderPills() {
     var p = $("cdPills"); if (!p) return;
     p.innerHTML = ORDER.map(function (id) {
       return '<button type="button" class="chip' + (cur === id ? ' on' : '') + '" data-cd="' + id + '">' + esc(CD[id].name) + '</button>';
-    }).join("");
+    }).join("") + '<button type="button" class="chip' + (cur === "offers" ? ' on' : '') + '" data-cd="offers">' + esc(t("cd_offers")) + '</button>';
     p.querySelectorAll("[data-cd]").forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-cd")); }; });
   }
   function renderHome() {
@@ -3289,24 +3321,80 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     h += '<div class="cd-btns"><button type="button" class="ntf-share" id="cdShare">' + esc(t("cd_share")) + '</button>'
       + '<button type="button" class="ntf-share" id="cdCopy">' + esc(t("cd_copy")) + '</button>'
       + '<a class="cd-web" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(t("cd_web")) + '</a></div>';
+    h += '<button type="button" class="cd-of-btn" id="cdOfBtn">' + esc(t("cd_of_view")) + '</button>';
     d.innerHTML = h;
     d.querySelectorAll("[data-slot]").forEach(function (b) {
       b.onclick = function () { var i = +b.getAttribute("data-slot"); openSlot = (openSlot === i ? -1 : i); renderDetail(id); };
     });
     var sh = $("cdShare"); if (sh) sh.onclick = function () { try { abShare(c.share); } catch (e) {} };
     var cp = $("cdCopy"); if (cp) cp.onclick = function () { try { abCopy(c.share); } catch (e) {} };
+    var ob = $("cdOfBtn"); if (ob) ob.onclick = function () { OF.f = "all"; OF.lim = 10; renderOffers(); };
+  }
+
+  function ofTxt(kind, i) {
+    var D = window.AB_DATA || { d: [], e: [] };
+    var r = D[kind][i];
+    if (!r) return "";
+    if (kind === "d") return r[0] + " (" + r[1] + ")\n" + r[2] + "\nCard: " + r[3] + "\n" + r[4] + ", " + r[5];
+    return r[0] + " (" + r[1] + ")\n0% EMI \u2022 " + r[2] + (r[4] ? "\nMin. transaction: " + r[4] : "") + "\n" + r[3];
+  }
+  function renderOffers() {
+    cur = "offers"; renderPills();
+    var D = window.AB_DATA || { d: [], e: [] };
+    var d = $("cdDetail"); if (!d) return;
+    var toks = OF.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var items = [];
+    function ok(r) {
+      if (!toks.length) return true;
+      var txt = r.join(" ").toLowerCase();
+      for (var j = 0; j < toks.length; j++) if (txt.indexOf(toks[j]) < 0) return false;
+      return true;
+    }
+    if (OF.f === "all" || OF.f === "d") D.d.forEach(function (r, i) { if (ok(r)) items.push({ k: "d", i: i }); });
+    if (OF.f === "all" || OF.f === "e") D.e.forEach(function (r, i) { if (ok(r)) items.push({ k: "e", i: i }); });
+    var h = '<input class="tf" id="cdOfQ" type="search" placeholder="' + esc(t("cd_of_search")) + '" style="margin-bottom:10px" value="' + esc(OF.q) + '">'
+      + '<div class="chips"><button type="button" class="chip' + (OF.f === "all" ? ' on' : '') + '" data-of="all">' + esc(t("cd_of_all")) + '</button>'
+      + '<button type="button" class="chip' + (OF.f === "d" ? ' on' : '') + '" data-of="d">' + esc(t("cd_of_disc")) + '</button>'
+      + '<button type="button" class="chip' + (OF.f === "e" ? ' on' : '') + '" data-of="e">' + esc(t("cd_of_emi")) + '</button></div>';
+    h += '<p class="help">' + items.length + ' ' + esc(t("cd_of_count")) + '</p>';
+    h += items.slice(0, OF.lim).map(function (it) {
+      var r = D[it.k][it.i];
+      var body = it.k === "d"
+        ? '<p class="of-o">' + esc(r[2]) + '</p><small>' + esc(r[3]) + ' \u2022 ' + esc(r[4]) + '</small><small>' + esc(r[5]) + '</small>'
+        : '<p class="of-o">0% EMI \u2022 ' + esc(r[2]) + '</p>' + (r[4] ? '<small>Min. transaction: \u09F3' + esc(r[4]) + '</small>' : '') + '<small>' + esc(r[3]) + '</small>';
+      return '<div class="ag-card of-it"><b>' + esc(r[0]) + '</b><span class="tag">' + esc(r[1]) + '</span>' + body
+        + '<button class="chip" type="button" data-ok="' + it.k + '" data-oi="' + it.i + '">' + esc(t("cd_share")) + '</button></div>';
+    }).join("");
+    if (items.length > OF.lim) h += '<button class="chip" id="cdOfMore" type="button">' + esc(t("cd_of_more")) + '</button>';
+    if (!items.length) h += '<div class="empty">No partner found</div>';
+    d.innerHTML = h;
+    d.querySelectorAll("[data-of]").forEach(function (b) { b.onclick = function () { OF.f = b.getAttribute("data-of"); OF.lim = 10; renderOffers(); }; });
+    d.querySelectorAll("[data-ok]").forEach(function (b) { b.onclick = function () { try { abShare(ofTxt(b.getAttribute("data-ok"), +b.getAttribute("data-oi")) + "\n\n\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u099C\u09BE\u09A8\u09C1\u09A8: https://abbl.com/offers/\n\u2014 Share Via DSE Helper"); } catch (e) {} }; });
+    var m = $("cdOfMore"); if (m) m.onclick = function () { OF.lim += 20; renderOffers(); };
+    var q = $("cdOfQ");
+    if (q) {
+      q.oninput = function () {
+        OF.q = q.value; OF.lim = 10;
+        if (window._cdOfT) clearTimeout(window._cdOfT);
+        window._cdOfT = setTimeout(function () {
+          renderOffers();
+          var q2 = $("cdOfQ");
+          if (q2) { try { q2.focus(); var v = q2.value; q2.value = ""; q2.value = v; } catch (e) {} }
+        }, 250);
+      };
+    }
   }
   function show(id) {
+    if (id === "offers") { OF.f = "all"; OF.lim = 10; renderOffers(); return; }
     if (cur === id) { openSlot = -1; renderHome(); }
     else {
       openSlot = 0;
       renderDetail(id);
-      var d = $("cdDetail");
-      if (d && d.scrollIntoView) { try { d.scrollIntoView({ block: "nearest" }); } catch (e) {} }
     }
   }
   window.DSE_CARDS_REFRESH = function () {
-    if (cur) renderDetail(cur); else renderHome();
+    if (cur === "offers") renderOffers();
+    else if (cur) renderDetail(cur); else renderHome();
     var h = $("cdH"); if (h) h.textContent = t("cd_h");
     var n = $("cdNote"); if (n) n.textContent = t("cd_note");
   };
@@ -3316,6 +3404,294 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     var cc = $("cur"); if (cc) { try { cc.textContent = t("sw_live"); } catch (e) {} }
   };
   renderHome();
+})();
+
+
+/* ===== Documents — shared file library (v2.1.1, Firebase) ===== */
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var path = ["root"];
+  var folders = {}, files = {};
+  var editing = null; // {kind, id}
+  var delArm = null; // {kind, id}
+  var creating = false;
+  var MAX_BYTES = 5 * 1024 * 1024;
+  var msgT = null;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cur() { return path[path.length - 1]; }
+  function fmtSize(n) {
+    if (n == null || isNaN(n)) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return Math.round(n / 1024) + " KB";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+  function extOf(name) {
+    var mm = String(name || "").match(/\.([A-Za-z0-9]+)$/);
+    return mm ? mm[1].toUpperCase() : "FILE";
+  }
+  function badgeCls(ext) {
+    if (ext === "PDF") return "b-pdf";
+    if (ext === "JPG" || ext === "JPEG" || ext === "PNG" || ext === "WEBP" || ext === "GIF") return "b-img";
+    if (ext === "DOC" || ext === "DOCX") return "b-doc";
+    if (ext === "XLS" || ext === "XLSX") return "b-xls";
+    return "b-other";
+  }
+  function showMsg(m) {
+    var el = $("docMsg"); if (!el) return;
+    el.textContent = m || "";
+    if (msgT) clearTimeout(msgT);
+    if (m) msgT = setTimeout(function () { var e2 = $("docMsg"); if (e2) e2.textContent = ""; }, 3000);
+  }
+  function ensureDocs() {
+    try {
+      if (window._docsOn) return true;
+      if (typeof fbInit !== "function" || !fbInit()) return false;
+      window._docsOn = true;
+      fbRef("documents/folders").on("value", function (sn) { folders = sn.val() || {}; render(); });
+      fbRef("documents/files").on("value", function (sn) { files = sn.val() || {}; render(); });
+      return true;
+    } catch (e) { return false; }
+  }
+  window.DSE_DOCS_OPEN = function () { ensureDocs(); render(); };
+  function kids(parentId) {
+    var f = [], fl = [];
+    Object.keys(folders).forEach(function (id) { if (folders[id] && folders[id].parent === parentId) f.push({ id: id, name: folders[id].name || "" }); });
+    Object.keys(files).forEach(function (id) { if (files[id] && files[id].parent === parentId) fl.push({ id: id, d: files[id] }); });
+    f.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    fl.sort(function (a, b) { return (a.d.name || "").localeCompare(b.d.name || ""); });
+    return { folders: f, files: fl };
+  }
+  function render() {
+    var wrap = $("docList"); if (!wrap) return;
+    if (!window._docsOn && !ensureDocs()) { wrap.innerHTML = '<div class="doc-empty">' + esc(t("doc_loading")) + '</div>'; return; }
+    var cr = $("docCrumb");
+    if (cr) {
+      var h = '<button type="button" class="doc-crumb" data-cr="0">' + esc(t("doc_home")) + '</button>';
+      for (var i = 1; i < path.length; i++) {
+        if (folders[path[i]]) h += ' <span class="doc-sep">/</span> <button type="button" class="doc-crumb" data-cr="' + i + '">' + esc(folders[path[i]].name) + '</button>';
+      }
+      cr.innerHTML = h;
+      cr.querySelectorAll("[data-cr]").forEach(function (b) { b.onclick = function () { path = path.slice(0, +b.getAttribute("data-cr") + 1); editing = null; delArm = null; creating = false; render(); }; });
+    }
+    var k = kids(cur());
+    var h2 = "";
+    if (creating) {
+      h2 += '<div class="doc-row"><span class="doc-ic">\u{1F4C1}</span><input class="doc-edit-in" id="docNewIn" placeholder="' + esc(t("doc_new_folder")) + '"><span class="doc-acts"><button type="button" class="doc-btn" data-csv="1">' + esc(t("doc_save")) + '</button><button type="button" class="doc-btn" data-ccx="1">' + esc(t("doc_cancel")) + '</button></span></div>';
+    }
+    k.folders.forEach(function (fo) {
+      if (editing && editing.kind === "folder" && editing.id === fo.id) {
+        h2 += '<div class="doc-row"><input class="doc-edit-in" id="docEditIn" value="' + esc(fo.name) + '"><span class="doc-acts"><button type="button" class="doc-btn" data-sv="1">' + esc(t("doc_save")) + '</button><button type="button" class="doc-btn" data-cx="1">' + esc(t("doc_cancel")) + '</button></span></div>';
+      } else {
+        var armed = delArm && delArm.kind === "folder" && delArm.id === fo.id;
+        h2 += '<div class="doc-row doc-folder"><button type="button" class="doc-open" data-fo="' + fo.id + '"><span class="doc-ic">\u{1F4C1}</span><span class="doc-nm">' + esc(fo.name) + '</span></button>'
+          + '<span class="doc-acts"><button type="button" class="doc-btn" data-ef="' + fo.id + '">' + esc(t("doc_edit")) + '</button>'
+          + '<button type="button" class="doc-btn doc-del' + (armed ? ' doc-arm' : '') + '" data-df="' + fo.id + '">' + esc(armed ? t("doc_confirm") : t("doc_del")) + '</button></span></div>';
+      }
+    });
+    k.files.forEach(function (fi) {
+      var d = fi.d, ext = extOf(d.name);
+      if (editing && editing.kind === "file" && editing.id === fi.id) {
+        h2 += '<div class="doc-row"><input class="doc-edit-in" id="docEditIn" value="' + esc(d.name) + '"><span class="doc-acts"><button type="button" class="doc-btn" data-sv="1">' + esc(t("doc_save")) + '</button><button type="button" class="doc-btn" data-cx="1">' + esc(t("doc_cancel")) + '</button></span></div>';
+      } else {
+        var armed2 = delArm && delArm.kind === "file" && delArm.id === fi.id;
+        h2 += '<div class="doc-row"><span class="doc-badge ' + badgeCls(ext) + '">' + esc(ext) + '</span><button type="button" class="doc-open" data-vw="' + fi.id + '"><span class="doc-nm">' + esc(d.name) + '</span></button><span class="doc-sz">' + esc(fmtSize(d.size)) + '</span>'
+          + '<span class="doc-acts"><button type="button" class="doc-btn" data-dl="' + fi.id + '">' + esc(t("doc_dl")) + '</button>'
+          + '<button type="button" class="doc-btn" data-sh="' + fi.id + '">' + esc(t("doc_share")) + '</button>'
+          + '<button type="button" class="doc-btn" data-efl="' + fi.id + '">' + esc(t("doc_edit")) + '</button>'
+          + '<button type="button" class="doc-btn doc-del' + (armed2 ? ' doc-arm' : '') + '" data-dfl="' + fi.id + '">' + esc(armed2 ? t("doc_confirm") : t("doc_del")) + '</button></span></div>';
+      }
+    });
+    if (!k.folders.length && !k.files.length && !creating) h2 += '<div class="doc-empty">' + esc(t("doc_empty")) + '</div>';
+    wrap.innerHTML = h2;
+    wrap.querySelectorAll("[data-fo]").forEach(function (b) { b.onclick = function () { path.push(b.getAttribute("data-fo")); editing = null; delArm = null; creating = false; render(); }; });
+    wrap.querySelectorAll("[data-ef]").forEach(function (b) { b.onclick = function () { editing = { kind: "folder", id: b.getAttribute("data-ef") }; delArm = null; creating = false; render(); var inp = $("docEditIn"); if (inp) inp.focus(); }; });
+    wrap.querySelectorAll("[data-efl]").forEach(function (b) { b.onclick = function () { editing = { kind: "file", id: b.getAttribute("data-efl") }; delArm = null; creating = false; render(); var inp = $("docEditIn"); if (inp) inp.focus(); }; });
+    wrap.querySelectorAll("[data-sv]").forEach(function (b) { b.onclick = function () { saveEdit(); }; });
+    wrap.querySelectorAll("[data-cx]").forEach(function (b) { b.onclick = function () { editing = null; render(); }; });
+    wrap.querySelectorAll("[data-csv]").forEach(function (b) { b.onclick = function () { saveNewFolder(); }; });
+    wrap.querySelectorAll("[data-ccx]").forEach(function (b) { b.onclick = function () { creating = false; render(); }; });
+    wrap.querySelectorAll("[data-df]").forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-df"); if (delArm && delArm.kind === "folder" && delArm.id === id) { deleteFolder(id); } else { delArm = { kind: "folder", id: id }; render(); } }; });
+    wrap.querySelectorAll("[data-dfl]").forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-dfl"); if (delArm && delArm.kind === "file" && delArm.id === id) { deleteFile(id); } else { delArm = { kind: "file", id: id }; render(); } }; });
+    wrap.querySelectorAll("[data-vw]").forEach(function (b) { b.onclick = function () { openViewer(b.getAttribute("data-vw")); }; });
+    wrap.querySelectorAll("[data-dl]").forEach(function (b) { b.onclick = function () { downloadFile(b.getAttribute("data-dl")); }; });
+    wrap.querySelectorAll("[data-sh]").forEach(function (b) { b.onclick = function () { shareFile(b.getAttribute("data-sh")); }; });
+    var ni = $("docNewIn"); if (ni) ni.focus();
+  }
+  function saveEdit() {
+    if (!editing) return;
+    var inp = $("docEditIn"); if (!inp) return;
+    var name = inp.value.trim();
+    if (!name) { editing = null; render(); return; }
+    var kind = editing.kind, id = editing.id;
+    try {
+      if (kind === "folder") {
+        var dup = false;
+        Object.keys(folders).forEach(function (fid) { if (fid !== id && folders[fid].parent === cur() && (folders[fid].name || "").toLowerCase() === name.toLowerCase()) dup = true; });
+        if (dup) { showMsg(t("doc_dup")); return; }
+        fbRef("documents/folders/" + id).update({ name: name });
+      } else {
+        fbRef("documents/files/" + id).update({ name: name });
+      }
+      showMsg(t("doc_renamed"));
+    } catch (e) {}
+    editing = null; render();
+  }
+  function saveNewFolder() {
+    var inp = $("docNewIn"); if (!inp) return;
+    var name = inp.value.trim();
+    if (!name) { creating = false; render(); return; }
+    var dup = false;
+    Object.keys(folders).forEach(function (fid) { if (folders[fid].parent === cur() && (folders[fid].name || "").toLowerCase() === name.toLowerCase()) dup = true; });
+    if (dup) { showMsg(t("doc_dup")); return; }
+    try {
+      fbRef("documents/folders").push({ name: name, parent: cur(), at: firebase.database.ServerValue.TIMESTAMP });
+      showMsg(t("doc_folder_created"));
+    } catch (e) {}
+    creating = false; render();
+  }
+  function deleteFolder(id) {
+    try {
+      var toDelF = [id], toDelFiles = [], stack = [id];
+      while (stack.length) {
+        var pid = stack.pop();
+        Object.keys(folders).forEach(function (fid) { if (folders[fid] && folders[fid].parent === pid) { toDelF.push(fid); stack.push(fid); } });
+        Object.keys(files).forEach(function (fid) { if (files[fid] && files[fid].parent === pid) toDelFiles.push(fid); });
+      }
+      toDelF.forEach(function (fid) { fbRef("documents/folders/" + fid).remove(); });
+      toDelFiles.forEach(function (fid) { fbRef("documents/files/" + fid).remove(); });
+      showMsg(t("doc_deleted"));
+    } catch (e) {}
+    delArm = null;
+    var ix = path.indexOf(id);
+    if (ix >= 0) path = path.slice(0, ix);
+    render();
+  }
+  function deleteFile(id) {
+    try { fbRef("documents/files/" + id).remove(); showMsg(t("doc_deleted")); } catch (e) {}
+    delArm = null; render();
+  }
+  function downloadFile(id) {
+    var d = files[id]; if (!d || !d.data) return;
+    try {
+      if (window.DSEShare && DSEShare.downloadFile) { DSEShare.downloadFile(d.name || "file", d.type || "", d.data); showMsg(t("doc_dl") + ": " + (d.name || "file")); return; }
+    } catch (e) {}
+    try {
+      var a = document.createElement("a");
+      a.href = d.data;
+      a.download = d.name || "file";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e2) {
+      try { window.open(d.data, "_blank"); } catch (e3) {}
+    }
+  }
+  function shareFile(id) {
+    var d = files[id]; if (!d || !d.data) return;
+    try {
+      if (window.DSEShare && DSEShare.shareFile) { DSEShare.shareFile(d.name || "Document", d.name || "file", d.type || "", d.data); return; }
+    } catch (e) {}
+    try { abShare((d.name || "Document") + "\n\u2014 Share Via DSE Helper"); } catch (e2) {}
+  }
+  var vwFile = null, vwPdf = null, vwPage = 1;
+  function dataUrlToBytes(dataUrl) {
+    var b64 = (dataUrl.split(",")[1] || "");
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function loadPdfJs(cb) {
+    if (window.pdfjsLib) return cb(null);
+    var sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload = function () {
+      try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; } catch (e) {}
+      cb(null);
+    };
+    sc.onerror = function () { cb(new Error("pdf.js load failed")); };
+    document.head.appendChild(sc);
+  }
+  function renderPdfPage() {
+    var body = $("docVwBody"); if (!body || !vwPdf) return;
+    var cv = document.createElement("canvas");
+    cv.style.maxWidth = "100%";
+    body.innerHTML = "";
+    body.appendChild(cv);
+    vwPdf.getPage(vwPage).then(function (page) {
+      var vp = page.getViewport({ scale: 1.6 });
+      cv.width = vp.width; cv.height = vp.height;
+      page.render({ canvasContext: cv.getContext("2d"), viewport: vp });
+    });
+    var pg = $("docVwPage");
+    if (pg) pg.textContent = t("doc_page") + " " + vwPage + " " + t("doc_of") + " " + vwPdf.numPages;
+    var nav = $("docVwNav"); if (nav) nav.hidden = vwPdf.numPages <= 1;
+  }
+  function openViewer(id) {
+    var d = files[id]; if (!d || !d.data) return;
+    vwFile = id; vwPdf = null; vwPage = 1;
+    var vw = $("docViewer"); if (!vw) return;
+    var tt = $("docVwTitle"); if (tt) tt.textContent = d.name || "file";
+    var body = $("docVwBody");
+    vw.hidden = false;
+    var ext = extOf(d.name);
+    if (ext === "JPG" || ext === "JPEG" || ext === "PNG" || ext === "WEBP" || ext === "GIF") {
+      if (body) body.innerHTML = '<img src="' + d.data.replace(/"/g, "") + '" style="max-width:100%;border-radius:10px" alt="">';
+      var nav = $("docVwNav"); if (nav) nav.hidden = true;
+    } else if (ext === "PDF") {
+      if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_loading_pdf")) + '</div>';
+      loadPdfJs(function (err) {
+        if (err || !window.pdfjsLib) { if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_pdf_fail")) + '</div>'; return; }
+        try {
+          window.pdfjsLib.getDocument({ data: dataUrlToBytes(d.data) }).promise.then(function (pdf) {
+            vwPdf = pdf; vwPage = 1; renderPdfPage();
+          }, function () { if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_pdf_fail")) + '</div>'; });
+        } catch (e) { if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_pdf_fail")) + '</div>'; }
+      });
+    } else if (ext === "TXT" || ext === "CSV" || ext === "MD" || ext === "JSON") {
+      try {
+        var txt = decodeURIComponent(escape(atob((d.data.split(",")[1] || ""))));
+        if (body) body.innerHTML = '<pre style="text-align:left;white-space:pre-wrap;word-break:break-word;font-size:13px;margin:0">' + esc(txt) + '</pre>';
+      } catch (e) { if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_no_preview")) + '</div>'; }
+      var nav2 = $("docVwNav"); if (nav2) nav2.hidden = true;
+    } else {
+      if (body) body.innerHTML = '<div class="doc-empty">' + esc(t("doc_no_preview")) + '</div>';
+      var nav3 = $("docVwNav"); if (nav3) nav3.hidden = true;
+    }
+    if (vw.scrollIntoView) vw.scrollIntoView({ block: "nearest" });
+  }
+  function closeViewer() {
+    var vw = $("docViewer"); if (vw) vw.hidden = true;
+    vwFile = null; vwPdf = null;
+  }
+  function uploadFile(f) {
+    if (!f) return;
+    if (f.size > MAX_BYTES) { showMsg(t("doc_big")); return; }
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        fbRef("documents/files").push({ name: f.name, type: f.type || "", size: f.size, parent: cur(), data: rd.result, at: firebase.database.ServerValue.TIMESTAMP });
+        showMsg(t("doc_uploaded"));
+      } catch (e) {}
+    };
+    rd.readAsDataURL(f);
+  }
+  var nf = $("docNewFolder");
+  if (nf) nf.onclick = function () { if (ensureDocs()) { creating = true; editing = null; delArm = null; render(); } };
+  var ub = $("docUploadBtn");
+  var fi = $("docFile");
+  if (ub && fi) {
+    ub.onclick = function () { if (ensureDocs()) fi.click(); };
+    fi.onchange = function () { var f = fi.files && fi.files[0]; fi.value = ""; if (f) uploadFile(f); };
+  }
+  var vc = $("docVwClose"); if (vc) vc.onclick = function () { closeViewer(); };
+  var vp2 = $("docVwPrev"); if (vp2) vp2.onclick = function () { if (vwPdf && vwPage > 1) { vwPage--; renderPdfPage(); } };
+  var vn = $("docVwNext"); if (vn) vn.onclick = function () { if (vwPdf && vwPage < vwPdf.numPages) { vwPage++; renderPdfPage(); } };
+  var vd = $("docVwDl"); if (vd) vd.onclick = function () { if (vwFile) downloadFile(vwFile); };
+  var vs = $("docVwSh"); if (vs) vs.onclick = function () { if (vwFile) shareFile(vwFile); };
+  ensureDocs();
+  render();
 })();
 
 /* ===== Basic Calculator (added - no existing code changed) ===== */

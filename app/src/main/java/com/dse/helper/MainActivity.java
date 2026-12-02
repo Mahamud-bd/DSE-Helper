@@ -247,6 +247,90 @@ public class MainActivity extends Activity {
                 }
             });
         }
+
+        @JavascriptInterface
+        public void shareFile(final String title, final String filename, final String mime, final String dataUrl) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String b64 = dataUrl;
+                        int comma = dataUrl.indexOf(',');
+                        if (comma >= 0) b64 = dataUrl.substring(comma + 1);
+                        byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                        File dir = new File(getCacheDir(), "shared");
+                        dir.mkdirs();
+                        String safe = (filename == null || filename.isEmpty()) ? "dse-file" : filename.replaceAll("[^A-Za-z0-9._-]", "_");
+                        File f = new File(dir, safe);
+                        FileOutputStream fos = new FileOutputStream(f);
+                        fos.write(bytes);
+                        fos.close();
+                        android.net.Uri uri = FileProvider.getUriForFile(MainActivity.this, "com.dse.helper.fileprovider", f);
+                        Intent intent = new Intent(Intent.ACTION_SEND);
+                        intent.setType((mime == null || mime.isEmpty()) ? "application/octet-stream" : mime);
+                        if (title != null) intent.putExtra(Intent.EXTRA_SUBJECT, title);
+                        intent.putExtra(Intent.EXTRA_STREAM, uri);
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(Intent.createChooser(intent, title));
+                    } catch (Exception e) {
+                        share(title, filename, "");
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void downloadFile(final String filename, final String mime, final String dataUrl) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String b64 = dataUrl;
+                        int comma = dataUrl.indexOf(',');
+                        if (comma >= 0) b64 = dataUrl.substring(comma + 1);
+                        byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                        String safe = (filename == null || filename.isEmpty()) ? "dse-file" : filename.replaceAll("[^A-Za-z0-9._-]", "_");
+                        String mt = (mime == null || mime.isEmpty()) ? "application/octet-stream" : mime;
+                        boolean saved = false;
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                            try {
+                                android.content.ContentValues values = new android.content.ContentValues();
+                                values.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, safe);
+                                values.put(android.provider.MediaStore.Downloads.MIME_TYPE, mt);
+                                values.put(android.provider.MediaStore.Downloads.IS_PENDING, 1);
+                                android.net.Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                                if (uri != null) {
+                                    java.io.OutputStream os = getContentResolver().openOutputStream(uri);
+                                    os.write(bytes);
+                                    os.close();
+                                    values.clear();
+                                    values.put(android.provider.MediaStore.Downloads.IS_PENDING, 0);
+                                    getContentResolver().update(uri, values, null, null);
+                                    saved = true;
+                                }
+                            } catch (Exception e) { saved = false; }
+                        }
+                        if (!saved) {
+                            File dir = getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS);
+                            if (dir == null) dir = new File(getCacheDir(), "downloads");
+                            dir.mkdirs();
+                            File f = new File(dir, safe);
+                            FileOutputStream fos = new FileOutputStream(f);
+                            fos.write(bytes);
+                            fos.close();
+                            saved = true;
+                        }
+                        if (saved) {
+                            android.widget.Toast.makeText(MainActivity.this, "Downloaded: " + safe, android.widget.Toast.LENGTH_LONG).show();
+                        } else {
+                            throw new Exception("save failed");
+                        }
+                    } catch (Exception e) {
+                        try { shareFile(filename, filename, mime, dataUrl); } catch (Exception e2) {}
+                    }
+                }
+            });
+        }
     }
 
     // In-app update (v2.1.14): the page downloads the APK through this
