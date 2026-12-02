@@ -3296,7 +3296,15 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     var sh = $("cdShare"); if (sh) sh.onclick = function () { try { abShare(c.share); } catch (e) {} };
     var cp = $("cdCopy"); if (cp) cp.onclick = function () { try { abCopy(c.share); } catch (e) {} };
   }
-  function show(id) { openSlot = -1; if (cur === id) { renderHome(); } else { renderDetail(id); } }
+  function show(id) {
+    if (cur === id) { openSlot = -1; renderHome(); }
+    else {
+      openSlot = 0;
+      renderDetail(id);
+      var d = $("cdDetail");
+      if (d && d.scrollIntoView) { try { d.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+    }
+  }
   window.DSE_CARDS_REFRESH = function () {
     if (cur) renderDetail(cur); else renderHome();
     var h = $("cdH"); if (h) h.textContent = t("cd_h");
