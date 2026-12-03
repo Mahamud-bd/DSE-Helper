@@ -331,6 +331,78 @@ public class MainActivity extends Activity {
                 }
             });
         }
+
+        @JavascriptInterface
+        public void downloadUrl(final String url, final String filename) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    boolean saved = false;
+                    String safe = (filename == null || filename.isEmpty()) ? "ab-form.pdf" : filename.replaceAll("[^A-Za-z0-9._-]", "_");
+                    try {
+                        java.net.URL u = new java.net.URL(url);
+                        java.net.HttpURLConnection c = (java.net.HttpURLConnection) u.openConnection();
+                        c.setConnectTimeout(30000);
+                        c.setReadTimeout(60000);
+                        c.setInstanceFollowRedirects(true);
+                        c.setRequestProperty("User-Agent", "Mozilla/5.0");
+                        int code = c.getResponseCode();
+                        if (code >= 200 && code < 300) {
+                            java.io.InputStream in = c.getInputStream();
+                            java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                            byte[] buf = new byte[8192];
+                            int n;
+                            while ((n = in.read(buf)) > 0) baos.write(buf, 0, n);
+                            in.close();
+                            byte[] bytes = baos.toByteArray();
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                                try {
+                                    android.content.ContentValues values = new android.content.ContentValues();
+                                    values.put(android.provider.MediaStore.Downloads.DISPLAY_NAME, safe);
+                                    values.put(android.provider.MediaStore.Downloads.MIME_TYPE, "application/pdf");
+                                    values.put(android.provider.MediaStore.Downloads.IS_PENDING, 1);
+                                    android.net.Uri uri = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                                    if (uri != null) {
+                                        java.io.OutputStream os = getContentResolver().openOutputStream(uri);
+                                        os.write(bytes);
+                                        os.close();
+                                        values.clear();
+                                        values.put(android.provider.MediaStore.Downloads.IS_PENDING, 0);
+                                        getContentResolver().update(uri, values, null, null);
+                                        saved = true;
+                                    }
+                                } catch (Exception e) { saved = false; }
+                            }
+                            if (!saved) {
+                                File dir = getExternalFilesDir(android.os.Environment.DIRECTORY_DOWNLOADS);
+                                if (dir == null) dir = new File(getCacheDir(), "downloads");
+                                dir.mkdirs();
+                                File f = new File(dir, safe);
+                                FileOutputStream fos = new FileOutputStream(f);
+                                fos.write(bytes);
+                                fos.close();
+                                saved = true;
+                            }
+                        }
+                    } catch (Exception e) { saved = false; }
+                    final boolean ok = saved;
+                    final String nm = safe;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (ok) {
+                                android.widget.Toast.makeText(MainActivity.this, "Downloaded: " + nm, android.widget.Toast.LENGTH_LONG).show();
+                            } else {
+                                try {
+                                    Intent intent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                                    startActivity(intent);
+                                } catch (Exception e2) {}
+                            }
+                        }
+                    });
+                }
+            }).start();
+        }
     }
 
     // In-app update (v2.1.14): the page downloads the APK through this

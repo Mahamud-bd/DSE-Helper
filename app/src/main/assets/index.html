@@ -110,6 +110,9 @@ tr{padding:7px 12px}td{padding:1px 0;font-size:13px}td::before{display:inline;ma
 #dbr .seg{display:flex;background:rgba(255,255,255,.16);border-radius:10px;padding:3px}
 #dbr .seg button{border:0;background:transparent;color:#fff;font:inherit;font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer}
 #dbr .seg button[aria-pressed="true"]{background:#fff;color:#0b3d91;font-weight:600}
+#dbr .mode{display:flex;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:3px;margin-bottom:11px}
+#dbr .mode button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:8px 10px;border-radius:9px;cursor:pointer}
+#dbr .mode button[aria-pressed="true"]{background:var(--pri);color:#fff}
 #dbr .wrap{max-width:560px;margin:-38px auto 0;padding:0 12px calc(24px + env(safe-area-inset-bottom,0px))}
 #dbr .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
 #dbr .card h2{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
@@ -741,6 +744,12 @@ body.upd-checking .app{visibility:hidden}
 @media(max-width:860px){html:root .app-mode #live{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
 #cards{display:none}.cards-mode #cards{display:block}
 #docs{display:none}.docs-mode #docs{display:block}
+#forms{display:none}.forms-mode #forms{display:block}
+.form-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dbe4e2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.form-badge{flex:0 0 38px;height:38px;border-radius:10px;background:#e1f0ed;color:#0e5c52;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.form-tx{flex:1;min-width:0}.form-tx b{display:block;font-size:13.5px;line-height:1.35}.form-tx span{display:block;font-size:12px;color:#5d6e6c;margin-top:1px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .form-row{background:#000;border-color:#243836}:root:not([data-theme="light"]) .form-tx span{color:#93a8a5}}
+html[data-theme="dark"] .form-row{background:#000;border-color:#243836}
 #docViewer{display:none;position:fixed;inset:0;z-index:80;background:rgba(10,21,20,.45);align-items:flex-start;justify-content:center;padding:18px 12px;overflow-y:auto}
 #docViewer.doc-vw-open{display:flex}
 #docViewer .ag-card{width:100%;max-width:520px;background:#fff}
@@ -901,7 +910,7 @@ err_code: "Invalid code for this device. Send your Device ID to the admin to get
 tap_confirm: "Tap again to confirm", copied: "Copied", photo_err: "Could not read that photo. Try another image.",
 sw_limit: "Limit Finder", sw_dbr: "DBR", sw_comm: "Commission", sw_age: "Age", sw_emi: "EMI",
 sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live", sw_cards: "Cards",
-cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details", cd_offers: "Offers", cd_of_all: "All", cd_of_disc: "Discount", cd_of_emi: "0% EMI", cd_of_view: "View this card's offers", cd_of_more: "Show more", cd_of_count: "offers", cd_of_search: "Search merchant, zone, offer\u2026", doc_h: "Documents", doc_home: "Documents", doc_new_folder: "New folder", doc_upload: "Upload file", doc_edit: "Edit", doc_del: "Delete", doc_confirm: "Confirm?", doc_dl: "Download", doc_share: "Share", doc_empty: "This folder is empty.", doc_dup: "A folder with this name already exists.", doc_big: "File is too large (max 5 MB).", doc_renamed: "Renamed.", doc_deleted: "Deleted.", doc_uploaded: "File uploaded.", doc_folder_created: "Folder created.", doc_save: "Save", doc_cancel: "Cancel", doc_loading: "Loading documents\u2026", doc_back: "Back", doc_view: "View", doc_prev: "Prev", doc_next: "Next", doc_page: "Page", doc_of: "of", doc_loading_pdf: "Loading PDF\u2026", doc_pdf_fail: "Could not open this PDF. Try Download.", doc_no_preview: "No in-app preview for this file type. Use Download or Share.", doc_close: "Close",
+cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details", cd_offers: "Offers", cd_of_all: "All", cd_of_disc: "Discount", cd_of_emi: "0% EMI", cd_of_view: "View this card's offers", cd_of_more: "Show more", cd_of_count: "offers", cd_of_search: "Search merchant, zone, offer\u2026", doc_h: "Documents", doc_home: "Documents", doc_new_folder: "New folder", doc_upload: "Upload file", doc_edit: "Edit", doc_del: "Delete", doc_confirm: "Confirm?", doc_dl: "Download", doc_share: "Share", doc_empty: "This folder is empty.", doc_dup: "A folder with this name already exists.", doc_big: "File is too large (max 5 MB).", doc_renamed: "Renamed.", doc_deleted: "Deleted.", doc_uploaded: "File uploaded.", doc_folder_created: "Folder created.", doc_save: "Save", doc_cancel: "Cancel", doc_loading: "Loading documents\u2026", doc_back: "Back", doc_view: "View", doc_prev: "Prev", doc_next: "Next", doc_page: "Page", doc_of: "of", doc_loading_pdf: "Loading PDF\u2026", doc_pdf_fail: "Could not open this PDF. Try Download.", doc_no_preview: "No in-app preview for this file type. Use Download or Share.", doc_close: "Close", form_h: "Forms", form_note: "AB Bank\u2019s own forms \u2014 tap Download to get the PDF.", form_search: "Search forms\u2026", form_all: "All", form_acc: "Account", form_oth: "Others", form_isl: "Islamic", form_dl: "Download", form_count: "forms", form_none: "No form found.", form_downloading: "Downloading\u2026", form_loading: "Loading forms\u2026",
 nav_calc: "Salary calculator", nav_all: "All categories",
 cat_1: "Government / Semi-Govt", cat_2: "Armed Forces", cat_3: "Police", cat_4: "Banker & NBFI",
 cat_5: "Doctor (BMDC registration)", cat_6: "Doctor (Medical college)", cat_7: "Teacher",
@@ -972,7 +981,7 @@ err_code: "এই ডিভাইসের জন্য কোডটি সঠ�
 tap_confirm: "নিশ্চিত করতে আবার চাপ দিন", copied: "কপি হয়েছে", photo_err: "ছবিটি পড়া যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
 sw_limit: "লিমিট ফাইন্ডার", sw_dbr: "ডিবিআর", sw_comm: "কমিশন", sw_age: "বয়স", sw_emi: "ইএমআই",
 sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ", sw_cards: "কার্ড",
-cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত", cd_offers: "অফার", cd_of_all: "সব", cd_of_disc: "ডিসকাউন্ট", cd_of_emi: "০% EMI", cd_of_view: "এই কার্ডের অফার দেখুন", cd_of_more: "আরও দেখুন", cd_of_count: "টি অফার", cd_of_search: "মার্চেন্ট, জোন, অফার খুঁজুন\u2026", doc_h: "ডকুমেন্টস", doc_home: "ডকুমেন্টস", doc_new_folder: "নতুন ফোল্ডার", doc_upload: "ফাইল আপলোড", doc_edit: "এডিট", doc_del: "ডিলিট", doc_confirm: "নিশ্চিত?", doc_dl: "ডাউনলোড", doc_share: "শেয়ার", doc_empty: "এই ফোল্ডারটি খালি।", doc_dup: "এই নামে একটি ফোল্ডার আছে।", doc_big: "ফাইলটি অনেক বড় (সর্বোচ্চ ৫ MB)।", doc_renamed: "নাম পরিবর্তন হয়েছে।", doc_deleted: "মুছে ফেলা হয়েছে।", doc_uploaded: "ফাইল আপলোড হয়েছে।", doc_folder_created: "ফোল্ডার তৈরি হয়েছে।", doc_save: "সংরক্ষণ", doc_cancel: "বাতিল", doc_loading: "ডকুমেন্টস লোড হচ্ছে\u2026", doc_back: "পেছনে", doc_view: "দেখুন", doc_prev: "আগের", doc_next: "পরের", doc_page: "পাতা", doc_of: "/", doc_loading_pdf: "PDF খুলছে\u2026", doc_pdf_fail: "এই PDF খোলা যায়নি। ডাউনলোড করে দেখুন।", doc_no_preview: "এই ফাইলের সরাসরি প্রিভিউ নেই। ডাউনলোড বা শেয়ার করুন।", doc_close: "বন্ধ করুন",
+cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত", cd_offers: "অফার", cd_of_all: "সব", cd_of_disc: "ডিসকাউন্ট", cd_of_emi: "০% EMI", cd_of_view: "এই কার্ডের অফার দেখুন", cd_of_more: "আরও দেখুন", cd_of_count: "টি অফার", cd_of_search: "মার্চেন্ট, জোন, অফার খুঁজুন\u2026", doc_h: "ডকুমেন্টস", doc_home: "ডকুমেন্টস", doc_new_folder: "নতুন ফোল্ডার", doc_upload: "ফাইল আপলোড", doc_edit: "এডিট", doc_del: "ডিলিট", doc_confirm: "নিশ্চিত?", doc_dl: "ডাউনলোড", doc_share: "শেয়ার", doc_empty: "এই ফোল্ডারটি খালি।", doc_dup: "এই নামে একটি ফোল্ডার আছে।", doc_big: "ফাইলটি অনেক বড় (সর্বোচ্চ ৫ MB)।", doc_renamed: "নাম পরিবর্তন হয়েছে।", doc_deleted: "মুছে ফেলা হয়েছে।", doc_uploaded: "ফাইল আপলোড হয়েছে।", doc_folder_created: "ফোল্ডার তৈরি হয়েছে।", doc_save: "সংরক্ষণ", doc_cancel: "বাতিল", doc_loading: "ডকুমেন্টস লোড হচ্ছে\u2026", doc_back: "পেছনে", doc_view: "দেখুন", doc_prev: "আগের", doc_next: "পরের", doc_page: "পাতা", doc_of: "/", doc_loading_pdf: "PDF খুলছে\u2026", doc_pdf_fail: "এই PDF খোলা যায়নি। ডাউনলোড করে দেখুন।", doc_no_preview: "এই ফাইলের সরাসরি প্রিভিউ নেই। ডাউনলোড বা শেয়ার করুন।", doc_close: "বন্ধ করুন", form_h: "ফর্ম", form_note: "এবি ব্যাংকের নিজস্ব ফর্ম — ডাউনলোডে ট্যাপ করলে PDF পাবেন।", form_search: "ফর্ম খুঁজুন…", form_all: "সব", form_acc: "অ্যাকাউন্ট", form_oth: "অন্যান্য", form_isl: "ইসলামিক", form_dl: "ডাউনলোড", form_count: "টি ফর্ম", form_none: "কোনো ফর্ম পাওয়া যায়নি।", form_downloading: "ডাউনলোড হচ্ছে…", form_loading: "ফর্ম লোড হচ্ছে…",
 nav_calc: "বেতন ক্যালকুলেটর", nav_all: "সব ক্যাটাগরি",
 cat_1: "সরকারি / আধা-সরকারি", cat_2: "সশস্ত্র বাহিনী", cat_3: "পুলিশ", cat_4: "ব্যাংকার ও এনবিএফআই",
 cat_5: "ডাক্তার (বিএমডিসি রেজিস্ট্রেশন)", cat_6: "ডাক্তার (মেডিকেল কলেজ)", cat_7: "শিক্ষক",
@@ -1085,9 +1094,12 @@ function dseApplyLang() {
   tx("#sbmChk", "chk_btn");
   tx("#cdH", "cd_h");
   tx("#docH", "doc_h");
+  tx("#formH", "form_h");
+  tx("#formNote", "form_note");
   tx("#cdNote", "cd_note");
   tx("#lvPillTx", "sw_live");
   if (window.DSE_CARDS_REFRESH) window.DSE_CARDS_REFRESH();
+  if (window.DSE_FORMS_REFRESH) window.DSE_FORMS_REFRESH();
   if (window.DSE_REFRESH_VER) window.DSE_REFRESH_VER();
   tx("#ntfTitle", "ntf_title");
   document.querySelectorAll(".fb-btn.sm[data-blk]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
@@ -1140,7 +1152,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.5";
+  var CURRENT = "2.1.6";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1335,6 +1347,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <button type="button" class="sbm-row" id="sbmSearch"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><span class="sbm-t" style="color:#9db4de">Search…</span></button>
   <div class="sbm-lbl"><span>DOCUMENTS</span></div>
   <button type="button" class="sbm-row" id="sbmDocs"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span class="sbm-t">Documents</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
+  <button type="button" class="sbm-row" id="sbmForms"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><span class="sbm-t">Forms</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
   <div class="sbm-menu" id="sbmMenu"><div class="sbm-sl" id="sbmSl"></div></div>
   <div class="sbm-hr"></div><div class="sbm-lbl"><span>CATEGORIES</span></div>
   <div class="sbm-cats" id="sbmCats"></div>
@@ -1344,7 +1357,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.5</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.6</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1372,17 +1385,19 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <div class="wrap">
  <section class="card">
   <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Applicant Information</h2>
+  <div class="mode" role="group" aria-label="DBR mode"><button type="button" id="dbr-loan" aria-pressed="false">Loan</button><button type="button" id="dbr-card" aria-pressed="true">Card</button></div>
   <div class="field"><label for="salary">Monthly Salary (BDT)</label><div class="inp" id="w-salary"><span>৳</span><input id="salary" inputmode="numeric" autocomplete="off" placeholder="e.g. 50,000"></div><div class="msg" id="e-salary" role="alert"></div><div class="slab" id="slab"></div></div>
-  <div class="field"><div class="toggle"><div><b>Property Owner</b><small>Adds 5% to the allowed DBR</small></div><button type="button" class="sw" id="prop" role="switch" aria-checked="false" aria-label="Property owner"></button></div></div>
+  <div class="field" id="f-prop"><div class="toggle"><div><b>Property Owner</b><small>Adds 5% to the allowed DBR</small></div><button type="button" class="sw" id="prop" role="switch" aria-checked="false" aria-label="Property owner"></button></div></div>
   <div class="field"><label for="loan">Existing Loan EMI (BDT)</label><div class="inp" id="w-loan"><span>৳</span><input id="loan" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-loan" role="alert"></div></div>
-  <div class="field"><label for="exc">Existing Credit Card Limit (BDT)</label><div class="inp" id="w-exc"><span>৳</span><input id="exc" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-exc" role="alert"></div></div>
-  <div class="field"><label for="prc">Proposed Credit Card Limit (BDT)</label><div class="inp" id="w-prc"><span>৳</span><input id="prc" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-prc" role="alert"></div></div>
+  <div class="field" id="f-exc"><label for="exc">Existing Credit Card Limit (BDT)</label><div class="inp" id="w-exc"><span>৳</span><input id="exc" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-exc" role="alert"></div></div>
+  <div class="field" id="f-prc"><label for="prc">Proposed Credit Card Limit (BDT)</label><div class="inp" id="w-prc"><span>৳</span><input id="prc" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-prc" role="alert"></div></div>
+  <div class="field" id="f-ploan" style="display:none"><label for="ploan">Proposed Loan EMI (BDT)</label><div class="inp" id="w-ploan"><span>৳</span><input id="ploan" inputmode="numeric" autocomplete="off" placeholder="0"></div><div class="msg" id="e-ploan" role="alert"></div></div>
  </section>
  <section class="card" aria-live="polite">
   <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Live Liability Preview</h2>
   <div class="row"><span>Existing Loan EMI</span><b id="p-loan">BDT 0</b></div>
-  <div class="row"><span>Existing Card EMI (3%)</span><b id="p-exc">BDT 0</b></div>
-  <div class="row"><span>Proposed Card EMI (3%)</span><b id="p-prc">BDT 0</b></div>
+  <div class="row"><span id="p-exc-l">Existing Card EMI (3%)</span><b id="p-exc">BDT 0</b></div>
+  <div class="row" id="p-prc-row"><span id="p-prc-l">Proposed Card EMI (3%)</span><b id="p-prc">BDT 0</b></div>
   <div class="row tot"><span>Total Monthly Liability</span><b id="p-tot">BDT 0</b></div>
  </section>
  <div class="btns" style="margin-bottom:12px"><button class="btn s" type="button" id="reset">Reset</button><button class="btn p" type="button" id="calc">Calculate DBR</button></div>
@@ -1472,7 +1487,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.5 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.6 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 
@@ -1481,7 +1496,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <p class="lv-note" id="cdNote">Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.</p>
   <div class="pick" id="cdPills"></div>
   <div id="cdDetail"></div>
-  <p class="lv-ver">DSE Helper v2.1.5 • Card data from abbl.com • Helpline 16207</p>
+  <p class="lv-ver">DSE Helper v2.1.6 • Card data from abbl.com • Helpline 16207</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1526,6 +1541,16 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <div id="docVwNav" hidden style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px"><button type="button" class="chip" id="docVwPrev">Prev</button><span id="docVwPage" style="font-size:13px;font-weight:700">Page 1 of 1</span><button type="button" class="chip" id="docVwNext">Next</button></div>
    <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="chip" id="docVwDl" style="flex:1">Download</button><button type="button" class="chip" id="docVwSh" style="flex:1">Share</button></div>
   </section></div></section>
+</div></div>
+<div id="forms"><div class="ag-wrap">
+ <section class="ag-card"><h2 id="formH">📄 Forms</h2>
+  <p class="help" id="formNote"></p>
+  <input class="tf" id="formQ" type="search" placeholder="Search forms\u2026">
+  <div class="chips" id="formChips" style="margin-top:8px"></div>
+  <p class="help" id="formCount"></p>
+  <p class="help" id="formMsg"></p>
+  <div id="formList"><div class="doc-empty">Loading forms\u2026</div></div>
+ </section>
 </div></div>
 <div id="age"><div class="ag-wrap">
  <section class="ag-card"><h2>🎂 Age Calculator</h2>
@@ -2233,7 +2258,8 @@ function render(keep) {
   document.body.classList.toggle("cards-mode", sel === "cards");
   document.body.classList.toggle("offers-mode", sel === "offers");
   document.body.classList.toggle("docs-mode", sel === "docs");
-  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards", "docs"].includes(sel);
+  document.body.classList.toggle("forms-mode", sel === "forms");
+  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards", "docs", "forms"].includes(sel);
   document.body.classList.toggle("app-mode", ap);
   if (!ap) lastLimit = sel;
   document.querySelectorAll(".sw-b").forEach((b) => b.classList.toggle("on", b.dataset.app === (ap ? sel : "limit")));
@@ -2297,6 +2323,8 @@ render();
 (function() {
   "use strict";
   var SLABS = [{ min: 25e3, max: 39999, dbr: 40 }, { min: 4e4, max: 49999, dbr: 45 }, { min: 5e4, max: 69999, dbr: 55 }, { min: 7e4, max: 99999, dbr: 60 }, { min: 1e5, max: Infinity, dbr: 65 }];
+  var LOAN_SLABS = [{ min: 3e4, max: 49999, dbr: 30 }, { min: 5e4, max: 99999, dbr: 35 }, { min: 1e5, max: 249999, dbr: 50 }, { min: 25e4, max: Infinity, dbr: 55 }];
+  var DBR_MODE = "card";
   var CARD_RATE = 3, PROP_BONUS = 5, MIN_SALARY = SLABS[0].min;
   function $(id) {
     return document.getElementById(id);
@@ -2319,27 +2347,33 @@ render();
     return d ? parseInt(d, 10) : 0;
   }
   function slabFor(salary) {
-    for (var i = 0; i < SLABS.length; i++) {
-      if (salary >= SLABS[i].min && salary <= SLABS[i].max) return SLABS[i];
+    var S = DBR_MODE === "loan" ? LOAN_SLABS : SLABS;
+    for (var i = 0; i < S.length; i++) {
+      if (salary >= S[i].min && salary <= S[i].max) return S[i];
     }
     return null;
   }
   function compute(v) {
-    var slab = slabFor(v.salary), exEmi = v.exCard * CARD_RATE / 100, prEmi = v.prCard * CARD_RATE / 100;
-    var total = v.loan + exEmi + prEmi;
-    var total100 = v.loan * 100 + CARD_RATE * (v.exCard + v.prCard);
+    var slab = slabFor(v.salary), exEmi, prEmi, total, total100;
+    if (DBR_MODE === "loan") {
+      exEmi = 0; prEmi = v.ploan; total = v.loan + v.ploan; total100 = total * 100;
+    } else {
+      exEmi = v.exCard * CARD_RATE / 100; prEmi = v.prCard * CARD_RATE / 100;
+      total = v.loan + exEmi + prEmi;
+      total100 = v.loan * 100 + CARD_RATE * (v.exCard + v.prCard);
+    }
     var res = { exEmi, prEmi, total, slab };
     if (slab && v.salary > 0) {
-      res.allowed = slab.dbr + (v.prop ? PROP_BONUS : 0);
+      res.allowed = slab.dbr + (DBR_MODE === "card" && v.prop ? PROP_BONUS : 0);
       res.current = total100 / v.salary;
       res.available = res.allowed - res.current;
       res.within = total100 <= v.salary * res.allowed;
     }
     return res;
   }
-  var ids = ["salary", "loan", "exc", "prc"], state = { prop: false };
+  var ids = ["salary", "loan", "exc", "prc", "ploan"], state = { prop: false };
   function values() {
-    return { salary: toInt($("salary").value), loan: toInt($("loan").value), exCard: toInt($("exc").value), prCard: toInt($("prc").value), prop: state.prop };
+    return { salary: toInt($("salary").value), loan: toInt($("loan").value), exCard: toInt($("exc").value), prCard: toInt($("prc").value), ploan: toInt($("ploan").value), prop: state.prop };
   }
   function fmtInput(el) {
     var raw = el.value, pos = el.selectionStart == null ? raw.length : el.selectionStart;
@@ -2363,7 +2397,7 @@ render();
   }
   function renderSlabs(salary) {
     var h = "";
-    SLABS.forEach(function(s) {
+    (DBR_MODE === "loan" ? LOAN_SLABS : SLABS).forEach(function(s) {
       var hit = salary >= s.min && salary <= s.max;
       h += "<tr" + (hit ? ' class="hit"' : "") + "><td>" + group(String(s.min)) + (s.max === Infinity ? "+" : "&ndash;" + group(String(s.max))) + "</td><td>" + s.dbr + "%</td></tr>";
     });
@@ -2372,11 +2406,19 @@ render();
   function preview() {
     var v = values(), r = compute(v);
     $("p-loan").textContent = money(v.loan);
-    $("p-exc").textContent = money(r.exEmi);
-    $("p-prc").textContent = money(r.prEmi);
+    if (DBR_MODE === "loan") {
+      $("p-exc-l").textContent = "Proposed Loan EMI";
+      $("p-exc").textContent = money(v.ploan);
+      $("p-prc-row").style.display = "none";
+    } else {
+      $("p-exc-l").textContent = "Existing Card EMI (3%)";
+      $("p-exc").textContent = money(r.exEmi);
+      $("p-prc-row").style.display = "";
+      $("p-prc").textContent = money(r.prEmi);
+    }
     $("p-tot").textContent = money(r.total);
     var s = r.slab;
-    $("slab").textContent = s ? "Allowed DBR: " + (s.dbr + (v.prop ? PROP_BONUS : 0)) + "%" + (v.prop ? " (" + s.dbr + "% + " + PROP_BONUS + "% property)" : "") : "";
+    $("slab").textContent = s ? "Allowed DBR: " + (s.dbr + (DBR_MODE === "card" && v.prop ? PROP_BONUS : 0)) + "%" + (DBR_MODE === "card" && v.prop ? " (" + s.dbr + "% + " + PROP_BONUS + "% property)" : "") : "";
     renderSlabs(v.salary);
   }
   function validate() {
@@ -2390,11 +2432,11 @@ render();
     } else if (v.salary <= 0) {
       setErr("salary", "Monthly salary must be greater than zero.");
       ok = false;
-    } else if (v.salary < MIN_SALARY) {
-      setErr("salary", "Salary below BDT " + group(String(MIN_SALARY)) + " has no DBR slab, so DBR cannot be assessed.");
+    } else if (v.salary < (DBR_MODE === "loan" ? LOAN_SLABS[0].min : MIN_SALARY)) {
+      setErr("salary", "Salary below BDT " + group(String(DBR_MODE === "loan" ? LOAN_SLABS[0].min : MIN_SALARY)) + " has no DBR slab, so DBR cannot be assessed.");
       ok = false;
     }
-    [["loan", "Existing Loan EMI"], ["exc", "Existing Credit Card Limit"], ["prc", "Proposed Credit Card Limit"]].forEach(function(f) {
+    (DBR_MODE === "loan" ? [["loan", "Existing Loan EMI"], ["ploan", "Proposed Loan EMI"]] : [["loan", "Existing Loan EMI"], ["exc", "Existing Credit Card Limit"], ["prc", "Proposed Credit Card Limit"]]).forEach(function(f) {
       var t = $(f[0]).value;
       if (t && /[^\d,]/.test(t)) {
         setErr(f[0], f[1] + " must be a valid number.");
@@ -2414,7 +2456,7 @@ render();
       return;
     }
     var v = values(), r = compute(v), ok = r.within;
-    var h = row("Monthly Salary", money(v.salary)) + row("Allowed DBR", pct(r.allowed) + (v.prop ? " <small>(" + r.slab.dbr + "% + " + PROP_BONUS + "%)</small>" : "")) + row("Total Monthly Liability", money(r.total)) + row("Current DBR", pct(r.current)) + row("Available DBR", pct(r.available), r.available < 0 ? "neg" : "pos") + '<div class="stat ' + (ok ? "ok" : "bad") + '">' + (ok ? "&#10003; Within Allowed DBR Limit" : "&#9888; Exceeds Allowed DBR Limit") + "<small>Current DBR " + pct(r.current) + (ok ? " is within " : " exceeds ") + pct(r.allowed) + "</small></div>";
+    var h = row("Monthly Salary", money(v.salary)) + row("Allowed DBR", pct(r.allowed) + (DBR_MODE === "card" && v.prop ? " <small>(" + r.slab.dbr + "% + " + PROP_BONUS + "%)</small>" : "")) + row("Total Monthly Liability", money(r.total)) + row("Current DBR", pct(r.current)) + row("Available DBR", pct(r.available), r.available < 0 ? "neg" : "pos") + '<div class="stat ' + (ok ? "ok" : "bad") + '">' + (ok ? "&#10003; Within Allowed DBR Limit" : "&#9888; Exceeds Allowed DBR Limit") + "<small>Current DBR " + pct(r.current) + (ok ? " is within " : " exceeds ") + pct(r.allowed) + "</small></div>";
     $("rb").innerHTML = h;
     lastFocus = document.activeElement;
     $("ov").classList.add("show");
@@ -2475,6 +2517,23 @@ render();
     this.setAttribute("aria-checked", state.prop ? "true" : "false");
     preview();
   });
+  function setMode(m) {
+    DBR_MODE = m;
+    $("dbr-loan").setAttribute("aria-pressed", m === "loan" ? "true" : "false");
+    $("dbr-card").setAttribute("aria-pressed", m === "card" ? "true" : "false");
+    $("f-prop").style.display = m === "loan" ? "none" : "";
+    $("f-exc").style.display = m === "loan" ? "none" : "";
+    $("f-prc").style.display = m === "loan" ? "none" : "";
+    $("f-ploan").style.display = m === "loan" ? "" : "none";
+    if (m === "loan") {
+      state.prop = false;
+      $("prop").setAttribute("aria-checked", "false");
+    }
+    setErr("salary", "");
+    preview();
+  }
+  $("dbr-loan").addEventListener("click", function() { setMode("loan"); });
+  $("dbr-card").addEventListener("click", function() { setMode("card"); });
   $("calc").addEventListener("click", showResult);
   $("reset").addEventListener("click", resetAll);
   $("close").addEventListener("click", closeResult);
@@ -3269,6 +3328,13 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     var cc = $("cur"); if (cc) { try { cc.textContent = t("doc_h"); } catch (e) {} }
     close();
   };
+  var sf = $("sbmForms");
+  if (sf) sf.onclick = function() {
+    if (window.DSE_GO) window.DSE_GO("forms");
+    if (window.DSE_FORMS_OPEN) window.DSE_FORMS_OPEN();
+    var cc = $("cur"); if (cc) { try { cc.textContent = t("form_h"); } catch (e) {} }
+    close();
+  };
   $("sbmCats").onclick = function(e) {
     var b = e.target.closest(".sbm-row"); if (!b) return;
     var t = document.querySelector('#nav button[data-id="' + b.dataset.id + '"]');
@@ -3310,7 +3376,6 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     p.innerHTML = ORDER.map(function (id) {
       return '<button type="button" class="chip' + (cur === id ? ' on' : '') + '" data-cd="' + id + '">' + esc(CD[id].name) + '</button>';
     }).join("") + '<button type="button" class="chip' + (cur === "offers" ? ' on' : '') + '" data-cd="offers">' + esc(t("cd_offers")) + '</button>';
-    p.querySelectorAll("[data-cd]").forEach(function (b) { b.onclick = function () { show(b.getAttribute("data-cd")); }; });
   }
   function renderHome() {
     cur = null; openSlot = -1;
@@ -3332,12 +3397,6 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
       + '<a class="cd-web" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(t("cd_web")) + '</a></div>';
     h += '<button type="button" class="cd-of-btn" id="cdOfBtn">' + esc(t("cd_of_view")) + '</button>';
     d.innerHTML = h;
-    d.querySelectorAll("[data-slot]").forEach(function (b) {
-      b.onclick = function () { var i = +b.getAttribute("data-slot"); openSlot = (openSlot === i ? -1 : i); renderDetail(id); };
-    });
-    var sh = $("cdShare"); if (sh) sh.onclick = function () { try { abShare(c.share); } catch (e) {} };
-    var cp = $("cdCopy"); if (cp) cp.onclick = function () { try { abCopy(c.share); } catch (e) {} };
-    var ob = $("cdOfBtn"); if (ob) ob.onclick = function () { OF.f = "all"; OF.lim = 10; renderOffers(); };
   }
 
   function ofTxt(kind, i) {
@@ -3377,9 +3436,6 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     if (items.length > OF.lim) h += '<button class="chip" id="cdOfMore" type="button">' + esc(t("cd_of_more")) + '</button>';
     if (!items.length) h += '<div class="empty">No partner found</div>';
     d.innerHTML = h;
-    d.querySelectorAll("[data-of]").forEach(function (b) { b.onclick = function () { OF.f = b.getAttribute("data-of"); OF.lim = 10; renderOffers(); }; });
-    d.querySelectorAll("[data-ok]").forEach(function (b) { b.onclick = function () { try { abShare(ofTxt(b.getAttribute("data-ok"), +b.getAttribute("data-oi")) + "\n\n\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u099C\u09BE\u09A8\u09C1\u09A8: https://abbl.com/offers/\n\u2014 Share Via DSE Helper"); } catch (e) {} }; });
-    var m = $("cdOfMore"); if (m) m.onclick = function () { OF.lim += 20; renderOffers(); };
     var q = $("cdOfQ");
     if (q) {
       q.oninput = function () {
@@ -3412,7 +3468,132 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     if (window.DSE_GO) window.DSE_GO("live");
     var cc = $("cur"); if (cc) { try { cc.textContent = t("sw_live"); } catch (e) {} }
   };
+  /* Delegated Cards taps (v2.1.6): the pill/slot/offer buttons are re-created
+     by innerHTML, and per-button onclick did not fire on the test phone.
+     One listener on each static container (#cdPills, #cdDetail) handles every
+     tap. Click covers mouse/desktop; touchend is a fallback for taps that do
+     not produce a click. lastTap stops one tap from acting twice. */
+  var lastTap = 0;
+  function tapBtn(e, attr) {
+    var b = e.target && e.target.closest ? e.target.closest("[" + attr + "]") : null;
+    return b;
+  }
+  function detailTap(e) {
+    var b = tapBtn(e, "data-slot");
+    if (b && cur && cur !== "offers") {
+      var i = +b.getAttribute("data-slot");
+      openSlot = (openSlot === i ? -1 : i);
+      renderDetail(cur);
+      return true;
+    }
+    b = tapBtn(e, "data-of");
+    if (b) { OF.f = b.getAttribute("data-of"); OF.lim = 10; renderOffers(); return true; }
+    b = tapBtn(e, "data-ok");
+    if (b) { try { abShare(ofTxt(b.getAttribute("data-ok"), +b.getAttribute("data-oi")) + "\n\n\u09AC\u09BF\u09B8\u09CD\u09A4\u09BE\u09B0\u09BF\u09A4 \u099C\u09BE\u09A8\u09C1\u09A8: https://abbl.com/offers/\n\u2014 Share Via DSE Helper"); } catch (err) {} return true; }
+    var t = e.target && e.target.closest ? e.target.closest("#cdOfMore,#cdShare,#cdCopy,#cdOfBtn") : null;
+    if (!t) return false;
+    if (t.id === "cdOfMore") { OF.lim += 20; renderOffers(); return true; }
+    if (t.id === "cdOfBtn") { OF.f = "all"; OF.lim = 10; renderOffers(); return true; }
+    if ((t.id === "cdShare" || t.id === "cdCopy") && cur && CD[cur]) {
+      try { if (t.id === "cdShare") abShare(CD[cur].share); else abCopy(CD[cur].share); } catch (err) {}
+      return true;
+    }
+    return false;
+  }
+  var pillsEl = $("cdPills");
+  if (pillsEl) {
+    pillsEl.addEventListener("click", function (e) {
+      if (Date.now() - lastTap < 600) return;
+      var b = tapBtn(e, "data-cd");
+      if (b) show(b.getAttribute("data-cd"));
+    });
+    pillsEl.addEventListener("touchend", function (e) {
+      var b = tapBtn(e, "data-cd");
+      if (!b) return;
+      lastTap = Date.now();
+      show(b.getAttribute("data-cd"));
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+  }
+  var detailEl = $("cdDetail");
+  if (detailEl) {
+    detailEl.addEventListener("click", function (e) {
+      if (Date.now() - lastTap < 600) return;
+      detailTap(e);
+    });
+    detailEl.addEventListener("touchend", function (e) {
+      if (!detailTap(e)) return;
+      lastTap = Date.now();
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+  }
   renderHome();
+})();
+
+
+
+/* ===== Forms — AB Bank forms (v2.1.6) ===== */
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var FORMS = [{"n": "Account Opening Form for Individual (Savings)", "d": "ব্যকতিগত সেভিংস অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/download/ab-bank-account-opening-form-individual-savings.pdf"}, {"n": "Account Opening Form for Individual (Current)", "d": "ব্যকতিগত কারেন্ট অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/download/ab-bank-account-opening-form-individual-current.pdf"}, {"n": "Account Opening Form for Corporate", "d": "কর্পোরেট অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/download/ab-bank-account-opening-form-corporate.pdf"}, {"n": "Account Opening Form for NITA", "d": "NITA অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/download/ab-bank-account-opening-form-individual-nita.pdf"}, {"n": "Account Opening Form for FC", "d": "ফরেন কারেন্সি অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/download/ab-bank-account-opening-form-individual-fc.pdf"}, {"n": "Account Opening Form – Organizational", "d": "প্রতিষ্ঠানের অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/wp-content/uploads/2020/08/Account-Opening-Form-Organizational.pdf"}, {"n": "Account Opening Form – Individual (1 June 2021)", "d": "ব্যকতিগত অ্যকাউন্ট", "c": "acc", "u": "https://abbl.com/wp-content/uploads/2021/06/Account-Opening-Form-individual-1June-2021.pdf"}, {"n": "Fixed Deposit Form Individual (Nov 24)", "d": "ফিক্সড ডিপোজিট", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/11/1.-Fixed-Deposit-Form-Individual-Nov-24.pdf"}, {"n": "Personal Information Form (PIF Fixed Deposit)", "d": "ফিক্সড ডিপোজিটের ব্যকতিগত তথ্য", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2021/06/Personal-Information-Form-PIF-Fixed-Deposit.pdf"}, {"n": "Nominee Information Form Individual (Nov 24)", "d": "নমিনির তথ্য", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/11/3.-Nominee-Information-Form-Individual-Nov-24.pdf"}, {"n": "Additional Nominee Information Form (09-20)", "d": "অতিরিক্ত নমিনির তথ্য", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/09/Additional-Nominee-Information-Form-09-20.pdf"}, {"n": "Supplementary Credit Card Application Form", "d": "সাপ্লিমেন্টারি ক্রেডিট কার্ড", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/12/Supplementary-Credit-Card-Application-Form.pdf"}, {"n": "Credit Card Limit Enhancement Form", "d": "লিমিট বাড়ানো — শুধু ব্যাংকের স্টাফদের জন্য", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/12/Credit-Card-limit-Enhancement-Form.pdf"}, {"n": "Deposit Scheme Form (Organizational)", "d": "ডিপোজিট স্কিম — প্রতিষ্ঠান", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2020/10/Deposit-Scheme-Form-Organizational.pdf"}, {"n": "Application Form to update mobile number and email", "d": "মোবাইল নম্বর ও ইমেইল আপডেট", "c": "oth", "u": "https://abbl.com/wp-content/uploads/2022/07/Application-Form-to-update-mobile-number-and-email.pdf"}, {"n": "Account Opening Form (Organizational) Islamic Banking", "d": "ইসলামিক ব্যাংকিং — প্রতিষ্ঠান", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/1-Account-Opening-Form-OrganizationalIslamic-Banking.pdf"}, {"n": "Account Opening Form (Individual) Islamic Banking", "d": "ইসলামিক ব্যাংকিং — ব্যকতিগত", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/1-Account-Opening-Form-IndividualIslamic-Banking.pdf"}, {"n": "Account Opening Form Govt/Semi-Govt Islamic Banking", "d": "ইসলামিক ব্যাংকিং — সরকারি/আধা-সরকারি", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/1.-Account-Opening-Form-Isamic-Banking-Govt-Semi-Govt.pdf"}, {"n": "Additional Personal Information Form (Organizational) Islamic Banking", "d": "ইসলামিক ব্যাংকিং — প্রতিষ্ঠানের অতিরিক্ত তথ্য", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/2-Additional-Personal-Information-Form-OrganizationalIslamic-Banking.pdf"}, {"n": "Additional Personal Information Form (Individual) Islamic Banking", "d": "ইসলামিক ব্যাংকিং — ব্যকতিগত অতিরিক্ত তথ্য", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/2-Additional-Personal-Information-Form-IndividualIslamic-Banking.pdf"}, {"n": "Additional Nominee Information Form (Individual) Islamic Banking", "d": "ইসলামিক ব্যাংকিং — নমিনির তথ্য", "c": "isl", "u": "https://abbl.com/wp-content/uploads/2020/11/3-Additional-Nominee-Information-Form-IndividualIslamic-Banking.pdf"}];
+  var F = { q: "", cat: "all" };
+  function fname(u) { var p = u.split("/").pop().split("?")[0]; return p || "ab-form.pdf"; }
+  function dl(f) {
+    var name = fname(f.u);
+    var msg = $("formMsg");
+    try {
+      if (window.DSEShare && DSEShare.downloadUrl) {
+        DSEShare.downloadUrl(f.u, name);
+        if (msg) msg.textContent = t("form_downloading");
+        return;
+      }
+    } catch (e) {}
+    window.open(f.u, "_blank");
+  }
+  function render() {
+    var q = (F.q || "").toLowerCase();
+    var rows = [];
+    FORMS.forEach(function (f, i) {
+      if (F.cat !== "all" && f.c !== F.cat) return;
+      if (q && f.n.toLowerCase().indexOf(q) < 0 && f.d.indexOf(q) < 0) return;
+      rows.push({ f: f, i: i });
+    });
+    var list = $("formList");
+    if (list) {
+      list.innerHTML = rows.map(function (r) {
+        return '<div class="form-row"><span class="form-badge">PDF</span><span class="form-tx"><b>' + r.f.n + '</b><span>' + r.f.d + '</span></span><button type="button" class="chip" data-fdl="' + r.i + '">' + t("form_dl") + '</button></div>';
+      }).join("") || '<div class="doc-empty">' + t("form_none") + '</div>';
+    }
+    var cnt = $("formCount");
+    if (cnt) cnt.textContent = rows.length + " " + t("form_count");
+    var chips = $("formChips");
+    if (chips) {
+      chips.innerHTML = [["all", "form_all"], ["acc", "form_acc"], ["oth", "form_oth"], ["isl", "form_isl"]].map(function (c) {
+        return '<button type="button" class="chip' + (F.cat === c[0] ? " on" : "") + '" data-fcat="' + c[0] + '">' + t(c[1]) + '</button>';
+      }).join("");
+    }
+    var qi = $("formQ");
+    if (qi) qi.placeholder = t("form_search");
+  }
+  var qi = $("formQ");
+  if (qi) qi.oninput = function () { F.q = qi.value; render(); };
+  var list = $("formList");
+  if (list) list.onclick = function (e) {
+    var b = e.target.closest ? e.target.closest("[data-fdl]") : null;
+    if (!b) return;
+    var f = FORMS[+b.getAttribute("data-fdl")];
+    if (f) dl(f);
+  };
+  var chips = $("formChips");
+  if (chips) chips.onclick = function (e) {
+    var b = e.target.closest ? e.target.closest("[data-fcat]") : null;
+    if (!b) return;
+    F.cat = b.getAttribute("data-fcat");
+    render();
+  };
+  window.DSE_FORMS_OPEN = function () { render(); };
+  window.DSE_FORMS_REFRESH = function () { render(); };
+  render();
 })();
 
 
