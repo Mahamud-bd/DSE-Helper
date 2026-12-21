@@ -33,6 +33,8 @@ public class MainActivity extends Activity {
         setContentView(webView);
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
+        // Homepage animation video autoplays (muted, local asset).
+        s.setMediaPlaybackRequiresUserGesture(false);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
@@ -402,6 +404,34 @@ public class MainActivity extends Activity {
                     });
                 }
             }).start();
+        }
+
+        // Customer Form in a Chrome Custom Tab (v2.1.7): the form opens
+        // inside the app (in-app browser overlay) with the phone's
+        // signed-in Google account, so submissions are recorded with
+        // that Gmail silently - no account switcher, no leaving the app.
+        // A WebView cannot sign in to Google at all (Google blocks it),
+        // which is why the form must not stay in an iframe.
+        @JavascriptInterface
+        public void openCustomTab(final String url) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        androidx.browser.customtabs.CustomTabsIntent.Builder b =
+                                new androidx.browser.customtabs.CustomTabsIntent.Builder();
+                        b.setToolbarColor(0xFF0E5C52);
+                        b.setShowTitle(true);
+                        androidx.browser.customtabs.CustomTabsIntent t = b.build();
+                        t.launchUrl(MainActivity.this, android.net.Uri.parse(url));
+                    } catch (Exception e) {
+                        try {
+                            Intent intent = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                            startActivity(intent);
+                        } catch (Exception e2) {}
+                    }
+                }
+            });
         }
     }
 

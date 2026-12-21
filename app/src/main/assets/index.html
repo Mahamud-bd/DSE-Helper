@@ -381,6 +381,7 @@ html[data-skin="white"]{--bg:#f4f4f5;--surface:#fff;--ink:#111;--muted:#666;--li
 button,.sw-b,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #out .card{content-visibility:auto;contain-intrinsic-size:auto 220px}
 .switcher{overflow-x:auto;scrollbar-width:none}.switcher::-webkit-scrollbar{display:none}
+@media(max-width:860px){.switcher{display:none}}
 .sw-b{flex:1 0 auto;min-width:64px;padding:6px 8px}
 .app-mode .head,.app-mode .search,.app-mode .hint,.app-mode .bar-row,.app-mode #out,.app-mode main>footer{display:none}
 #emi,#pct{display:none}.emi-mode #emi,.pct-mode #pct{display:block}
@@ -417,8 +418,8 @@ html[data-skin="white"]{--bg:#f4f4f5;--surface:#fff;--ink:#111;--muted:#666;--li
 
 /* ===== GLASS THEME (transparent glass override layer) ===== */
 html:root:root{color-scheme:light;--g1:#dfe9ff;--g2:#f3e4ff;--gb1:#7aa7ff;--gb2:#ff9fd0;--gs:rgba(255,255,255,.42);--gs2:rgba(255,255,255,.62);--gl:rgba(255,255,255,.75);--gi:#14203a;--gm:#4f5f7b;--gp:#2b5fd9;--gg:#8a6414;--gok:#0d7a47;--gbad:#c42b2b;--gpop:rgba(255,255,255,.9);--gsh:0 8px 28px rgba(40,60,120,.18);--gon:#fff;--gside:rgba(18,36,84,.8)}
-html[data-theme="dark"]:root{color-scheme:dark;--g1:#070d1f;--g2:#1a0f33;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gi:#eaf0ff;--gm:#a3b2d1;--gp:#7fb0ff;--gg:#e6bd62;--gok:#5fe3a6;--gbad:#ff8b8b;--gpop:rgba(22,34,66,.92);--gsh:0 8px 28px rgba(0,0,0,.45);--gon:#08142e;--gside:rgba(6,14,36,.6)}
-@media(prefers-color-scheme:dark){html:root:root:not([data-theme="light"]){color-scheme:dark;--g1:#070d1f;--g2:#1a0f33;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gi:#eaf0ff;--gm:#a3b2d1;--gp:#7fb0ff;--gg:#e6bd62;--gok:#5fe3a6;--gbad:#ff8b8b;--gpop:rgba(22,34,66,.92);--gsh:0 8px 28px rgba(0,0,0,.45);--gon:#08142e;--gside:rgba(6,14,36,.6)}}
+html[data-theme="dark"]:root{color-scheme:dark;--g1:#0a1030;--g2:#141a3d;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gi:#eaf0ff;--gm:#a3b2d1;--gp:#7fb0ff;--gg:#e6bd62;--gok:#5fe3a6;--gbad:#ff8b8b;--gpop:rgba(22,34,66,.92);--gsh:0 8px 28px rgba(0,0,0,.45);--gon:#08142e;--gside:rgba(6,14,36,.6)}
+@media(prefers-color-scheme:dark){html:root:root:not([data-theme="light"]){color-scheme:dark;--g1:#0a1030;--g2:#141a3d;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gi:#eaf0ff;--gm:#a3b2d1;--gp:#7fb0ff;--gg:#e6bd62;--gok:#5fe3a6;--gbad:#ff8b8b;--gpop:rgba(22,34,66,.92);--gsh:0 8px 28px rgba(0,0,0,.45);--gon:#08142e;--gside:rgba(6,14,36,.6)}}
 html:root:root{--bg:transparent;--surface:var(--gs);--ink:var(--gi);--muted:var(--gm);--line:var(--gl);--pri:var(--gp);--pri-soft:var(--gs2);--brass:#e0b45a;--side:var(--gside);--side-ink:#dce8ff;--warn-bg:var(--gs);--warn-line:rgba(236,200,120,.7);--warn-ink:var(--gi);--row:var(--gs2)}
 html:root:root #dbr{--bg:transparent;--card:var(--gs);--ink:var(--gi);--muted:var(--gm);--line:var(--gl);--field:var(--gs2);--pri:var(--gp);--ok:var(--gok);--ok-bg:var(--gs2);--bad:var(--gbad);--bad-bg:var(--gs2);--shadow:var(--gsh)}
 html:root:root #comm{--surf:var(--gs);--surf2:var(--gs2);--line:var(--gl);--ink:var(--gi);--muted:var(--gm);--gold:var(--gg);--gold2:var(--gg);--ok:var(--gok);--bad:var(--gbad)}
@@ -499,7 +500,7 @@ html:root .search{position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);
 .of-o{white-space:pre-line}
 
 /* ===== realistic water drops + pressed button colour ===== */
-body{background:linear-gradient(160deg,var(--g1),var(--g2));background-attachment:fixed}
+body{background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.55) 0 2px,transparent 3px),radial-gradient(circle at 82% 14%,rgba(255,255,255,.45) 0 3px,transparent 4px),radial-gradient(circle at 70% 58%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 12% 78%,rgba(255,255,255,.45) 0 3px,transparent 4px),radial-gradient(circle at 90% 88%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 45% 40%,rgba(255,255,255,.4) 0 2px,transparent 3px),linear-gradient(160deg,var(--g1),var(--g2));background-attachment:fixed}
 body::before,body::after{z-index:-2}
 .card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,#dbr .card,#comm .sec,#comm .hero{background:radial-gradient(130% 70% at 0% 0%,var(--gs2),transparent 55%),linear-gradient(160deg,var(--gs2),transparent 45%,var(--gs)),var(--gs)}
 .chip.on,.chips .chip.on{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),var(--gp);color:var(--gon)!important;border-color:var(--gp);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 16px rgba(40,80,200,.35)}
@@ -507,8 +508,8 @@ body::before,body::after{z-index:-2}
 
 /* ===== consistent glass (white + black) + neon embossed buttons ===== */
 html:root:root{--g1:#9dbcff;--g2:#e0b0ff;--gb1:#3f7bff;--gb2:#ff6fb5;--gs:rgba(255,255,255,.34);--gs2:rgba(255,255,255,.55);--gl:rgba(255,255,255,.85);--gsh:0 10px 30px rgba(30,60,140,.28);--nn:#0b6bff;--nn2:#8a2bff;--ng:rgba(30,110,255,.5);--nt:#fff}
-html[data-theme="dark"]:root{--g1:#070d1f;--g2:#1a0f33;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gsh:0 8px 28px rgba(0,0,0,.45);--nn:#00f0ff;--nn2:#b14dff;--ng:rgba(0,240,255,.5);--nt:#04101f}
-@media(prefers-color-scheme:dark){html:root:root:not([data-theme="light"]){--g1:#070d1f;--g2:#1a0f33;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gsh:0 8px 28px rgba(0,0,0,.45);--nn:#00f0ff;--nn2:#b14dff;--ng:rgba(0,240,255,.5);--nt:#04101f}}
+html[data-theme="dark"]:root{--g1:#0a1030;--g2:#141a3d;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gsh:0 8px 28px rgba(0,0,0,.45);--nn:#00f0ff;--nn2:#b14dff;--ng:rgba(0,240,255,.5);--nt:#04101f}
+@media(prefers-color-scheme:dark){html:root:root:not([data-theme="light"]){--g1:#0a1030;--g2:#141a3d;--gb1:#2a5bd7;--gb2:#a2318f;--gs:rgba(255,255,255,.08);--gs2:rgba(255,255,255,.14);--gl:rgba(255,255,255,.18);--gsh:0 8px 28px rgba(0,0,0,.45);--nn:#00f0ff;--nn2:#b14dff;--ng:rgba(0,240,255,.5);--nt:#04101f}}
 body::before,body::after{opacity:.85}
 html:root .sw-b,html:root .sw-t,html:root .chip,html:root .ag-btns button,html:root #dbr .btn,html:root #comm .btn,html:root .theme,html:root .clear,html:root .acct button,html:root .gbtn,html:root nav button,html:root .menu-btn{background:linear-gradient(145deg,var(--gs2),var(--gs))!important;color:var(--gi)!important;border:1px solid var(--nn)!important;border-radius:14px!important;box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(10,20,60,.28),0 0 8px var(--ng),0 5px 12px rgba(10,20,60,.25)!important;transition:box-shadow .15s,transform .1s}
 html:root nav button,html:root .menu-btn{color:#eaf2ff!important;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important}
@@ -594,6 +595,27 @@ body.open .sbm{transform:none;visibility:visible;transition:transform .22s ease-
 /* v2.1.5: sidebar is always full width; no expand step */
 .sbm-in{box-sizing:border-box;height:100%;overflow-x:hidden;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
 .sbm-in::-webkit-scrollbar{display:none}
+/* v2.1.7f glass panel + All Categories folder (v2.1.7g: floating pill removed) */
+.sbm-catsview{box-sizing:border-box;height:100%;overflow-x:hidden;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.sbm-catsview::-webkit-scrollbar{display:none}
+.sbm{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+/* ===== v2.1.7j: popup menu — centered glass popup for the tool tabs +
+   All Categories. v2.1.7m: the popup LITERALLY reuses the drawer's own
+   declarations (var(--gs2)/var(--gs)/var(--gpop)/var(--nn)/var(--ng)/
+   var(--gl)/var(--gi)/var(--gm)) — same as .sbm/.sbm-row, so it matches
+   the drawer in BOTH app themes. Never var(--bg)/var(--surface). ===== */
+.dse-pop-wrap{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,10,30,.55)}
+.dse-pop-wrap.open{display:flex}
+.dse-pop{width:100%;max-width:340px;max-height:82vh;overflow:auto;border-radius:18px;background:linear-gradient(160deg,var(--gs2),transparent 60%),var(--gpop);color:var(--gi);border:1px solid var(--nn);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 18px var(--ng),inset 0 1px 0 var(--gl);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.dse-pop-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:700;font-size:16px;color:var(--gi)}
+.dse-pop-x{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--gs2);border:1px solid var(--nn);color:var(--gi);font-size:17px;display:grid;place-items:center;flex:none}
+.dse-pop-list{padding:4px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.dse-pop-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:22px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(10,20,60,.28),0 0 8px var(--ng),0 5px 12px rgba(10,20,60,.2);color:var(--gi);font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.dse-pop-row:active{box-shadow:0 0 18px rgba(120,180,255,.45)}
+.dse-pop-ib{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;font-size:18px}
+.dse-pop-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dse-pop-n{flex:none;font-size:11px;color:var(--gm)}
+
 
 .sbm-strip{display:none}
 .sbm-strip i{width:28px;height:28px;border-radius:9px;background:#2b8cff;display:grid;place-items:center;font-style:normal;flex:none}
@@ -745,6 +767,34 @@ body.upd-checking .app{visibility:hidden}
 #cards{display:none}.cards-mode #cards{display:block}
 #docs{display:none}.docs-mode #docs{display:block}
 #forms{display:none}.forms-mode #forms{display:block}
+#cust{display:none}.cust-mode #cust{display:block}
+.app-mode #cust{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
+.cust-sample{font-size:12px;color:var(--gm);margin:2px 0 8px}
+.cust-date{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:22px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(10,20,60,.28),0 0 8px var(--ng),0 5px 12px rgba(10,20,60,.2);color:var(--gi);font-weight:700;font-size:14px;cursor:pointer;text-align:left;margin-bottom:8px}
+.cust-rows{display:flex;flex-direction:column;gap:8px;margin:0 0 10px 14px}
+.cust-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:22px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(10,20,60,.28),0 0 8px var(--ng),0 5px 12px rgba(10,20,60,.2);color:var(--gi);font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.cust-row:active{box-shadow:0 0 18px rgba(120,180,255,.45)}
+.cust-t{flex:1;min-width:0}.cust-t small{display:block;font-weight:500;font-size:12px;color:var(--gm);margin-top:1px}
+.cust-time{flex:none;font-size:11px;color:var(--gm)}
+.cust-add{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:11px;border-radius:22px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(10,20,60,.28),0 0 8px var(--ng),0 5px 12px rgba(10,20,60,.2);color:var(--gi);font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px}
+.cust-det{font-size:13px;line-height:1.75;color:var(--gi);padding:2px 4px 0}
+.cust-det b{font-size:15px}
+.cust-note{width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border-radius:12px;border:1px solid var(--nn);background:var(--gs);color:var(--gi);font-size:13px;min-height:56px;outline:none;font-family:inherit}
+.cust-btns{display:flex;gap:6px;margin-top:12px}
+.cust-btns button{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:9px;border-radius:20px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:0 0 8px var(--ng);color:var(--gi);font-size:12px;font-weight:700;cursor:pointer}
+.cust-msg{font-size:11px;color:var(--gm);margin-left:6px}
+.cust-del{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:9px;border-radius:20px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid #ff8a8a;box-shadow:0 0 8px rgba(255,90,90,.35);color:#ffb3b3;font-size:12px;font-weight:700;cursor:pointer;margin-top:8px}
+.cust-del.arm{background:rgba(255,90,90,.28);border-color:#ff5a5a;color:#fff;box-shadow:0 0 12px rgba(255,90,90,.6)}
+.cust-q{margin-bottom:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:0 0 8px var(--ng)}
+.cust-q.err{border-color:#ff5a5a;box-shadow:0 0 10px rgba(255,90,90,.55)}
+.cust-q label{display:block;font-size:13px;font-weight:700;color:var(--gi);margin-bottom:6px;line-height:1.45}
+.cust-q .req{color:#ff7b7b}
+.cust-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--nn);background:var(--gs);color:var(--gi);font-size:15px;outline:none;font-family:inherit}
+.cust-in option{color:#12201f}
+.cust-radio{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--gi);padding:4px 0}
+.cust-old{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;padding:9px;border-radius:20px;border:1px solid var(--gl);color:var(--gm);font-size:12px;font-weight:600;cursor:pointer;margin-top:8px}
+.cust-err{display:none;background:rgba(255,90,90,.14);color:#ffb3b3;border:1px solid rgba(255,90,90,.6);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin-bottom:10px}
+
 .form-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dbe4e2;border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .form-badge{flex:0 0 38px;height:38px;border-radius:10px;background:#e1f0ed;color:#0e5c52;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
 .form-tx{flex:1;min-width:0}.form-tx b{display:block;font-size:13.5px;line-height:1.35}.form-tx span{display:block;font-size:12px;color:#5d6e6c;margin-top:1px}
@@ -876,6 +926,140 @@ html[data-theme="dark"] .ntf-meta,html[data-theme="dark"] .ntf-empty{color:#93a8
 .fb-blk-t{color:#b3261e}
 .fb-you{font-size:12px;color:var(--muted,#5d6e6c)}
 #abAdm .gcard{max-height:88vh;overflow-y:auto}
+
+/* ===== v2.1.7h: compact fit — every tool page fits one phone screen =====
+   Mahamud (Test chat, 2026-12-08): DBR/Commission/etc. need scrolling; fit
+   them on one screen WITHOUT changing anything else. DBR stays stacked,
+   Commission stays two-column, no layout/order/wording change — only
+   paddings/margins/heights shrunk ~10-15% on phone widths. Desktop untouched. */
+@media(max-width:860px){
+html:root main{padding:8px 10px 12px}
+.ag-card,#dbr .card,#comm .sec{padding:8px 10px}
+.ag-wrap{padding:2px 2px 8px}
+.card{margin-bottom:8px}
+.card-h{padding:6px 10px}
+.calc{padding:7px 10px;margin-bottom:8px}
+.calc input{padding:5px 8px}
+#dbr .field{margin-bottom:6px}
+#dbr .inp input{padding:6px 0}
+#dbr .row,#comm .row{padding:4px 0}
+#dbr .card h2,#comm .sec h2{margin-bottom:4px}
+#dbr .btn,#comm .btn{padding:8px}
+#dbr .slabs th,#dbr .slabs td{padding:3px 4px}
+#comm .hero{padding:10px 12px}
+#comm .hero .big{margin:0 0 6px}
+#comm .kpi{padding:7px 9px}
+#comm .step button,#comm .step input{height:30px}
+#comm .tiers li{padding:4px 7px}
+#comm .btns{margin-bottom:10px}
+#comm .cwrap{padding:6px 6px}
+.ag-card h2{margin:0 0 6px}
+.ag-card label{margin:6px 0 2px}
+.ag-card .help{margin:1px 0 0}
+.ag-big{margin-bottom:4px}
+.ag-row{padding:5px 0}
+.ag-grid{margin-bottom:6px}
+.ag-grid div{padding:6px}
+.ag-btns{margin-top:10px}
+.ag-btns button{padding:8px}
+.chips{margin-top:6px}
+#emi .tf,#dps .tf,#pct .tf{padding:7px 9px}
+#basic .bc-keys{gap:6px;margin-top:8px}
+#basic .bc-key{padding:11px 6px}
+#basic .bc-out{font-size:clamp(24px,7vw,32px)}
+}
+/* ===== 2026-12-21 test: Eligibility Report + FDR + Customer Follow-up ===== */
+#report,#fdr{display:none}.report-mode #report,.fdr-mode #fdr{display:block}
+.app-mode #report,.app-mode #fdr{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:1000px;margin:0 auto}
+@media(max-width:860px){html:root .app-mode #report,html:root .app-mode #fdr{flex:none;height:auto;min-height:0;overflow:visible;max-width:none}}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.rp-grid .full{grid-column:1/-1}
+#report .ag-card,#fdr .ag-card{padding:10px 12px}
+#report label,#fdr label{margin:4px 0 2px;font-size:11.5px}
+#report .tf,#fdr .tf{padding:7px 9px;font-size:15px}
+.rp-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.rp-stat{border:1px solid var(--nn);border-radius:14px;padding:7px 10px;background:linear-gradient(145deg,var(--gs2),var(--gs));box-shadow:0 0 8px var(--ng)}
+.rp-stat span{display:block;font-size:10.5px;color:var(--gm);font-weight:600}
+.rp-stat b{font-size:16px;color:var(--gi);font-variant-numeric:tabular-nums}
+.rp-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rp-btns button{all:unset;box-sizing:border-box;flex:1;min-width:100px;text-align:center;padding:9px 6px;border-radius:20px;background:linear-gradient(145deg,var(--gs2),var(--gs));border:1px solid var(--nn);box-shadow:0 0 8px var(--ng);color:var(--gi);font-size:12.5px;font-weight:700;cursor:pointer}
+.rp-note{font-size:11px;color:var(--gm);margin:6px 0 0;line-height:1.5}
+.fd-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.fd-chips button{all:unset;box-sizing:border-box;padding:6px 12px;border-radius:999px;border:1px solid var(--nn);background:linear-gradient(145deg,var(--gs2),var(--gs));color:var(--gi);font-size:12px;font-weight:700;cursor:pointer}
+.fd-chips button.on{background:linear-gradient(145deg,var(--nn),var(--nn2));color:#062a33}
+.cust-tabs{display:flex;gap:6px;margin:0 0 8px}
+.cust-tabs button{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:9px 4px;border-radius:20px;border:1px solid var(--nn);background:linear-gradient(145deg,var(--gs2),var(--gs));color:var(--gi);font-size:12.5px;font-weight:700;cursor:pointer}
+.cust-tabs button.on{background:linear-gradient(145deg,var(--nn),var(--nn2));color:#062a33}
+.cust-counts{display:flex;gap:6px;margin:0 0 8px}
+.cust-counts div{flex:1;text-align:center;padding:7px 2px;border-radius:14px;border:1px solid var(--nn);background:linear-gradient(145deg,var(--gs2),var(--gs))}
+.cust-counts b{display:block;font-size:15px;color:var(--gi)}
+.cust-counts span{font-size:10px;color:var(--gm);font-weight:600}
+.cust-filters{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+.cust-filters button{all:unset;box-sizing:border-box;padding:6px 11px;border-radius:999px;border:1px solid var(--nn);background:linear-gradient(145deg,var(--gs2),var(--gs));color:var(--gi);font-size:11.5px;font-weight:700;cursor:pointer}
+.cust-filters button.on{background:linear-gradient(145deg,var(--nn),var(--nn2));color:#062a33}
+.cust-fu-meta{display:block;font-size:11px;color:var(--gm);font-weight:500;margin-top:2px;line-height:1.5}
+.cust-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid var(--nn);color:var(--gi)}
+.cust-badge.due{border-color:#ff8a8a;color:#ffb3b3}
+.cust-badge.ok{border-color:#2be58c;color:#2be58c}
+.cust-fu-box{border:1px solid var(--nn);border-radius:16px;padding:10px 12px;margin:2px 0 10px;background:#edf1f0;color:#12201f}
+.cust-fu-box label{display:block;font-size:12px;font-weight:700;margin:6px 0 3px;color:#12201f}
+.cust-fu-box label:first-child{margin-top:0}
+.cust-fu-box select,.cust-fu-box input[type=date]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:1px solid #b9c8c4;background:#fff;color:#12201f;font-size:14px;font-family:inherit}
+.cust-fu-box .cust-note{background:#fff;color:#12201f;border-color:#b9c8c4}
+.cust-fu-box .cust-msg{color:#5d6e6c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cust-fu-box{background:#000;color:#e4efed}:root:not([data-theme="light"]) .cust-fu-box label{color:#e4efed}:root:not([data-theme="light"]) .cust-fu-box select,:root:not([data-theme="light"]) .cust-fu-box input[type=date],:root:not([data-theme="light"]) .cust-fu-box .cust-note{background:#12211f;color:#e4efed;border-color:#2c4a44}:root:not([data-theme="light"]) .cust-fu-box .cust-msg{color:#93a8a5}}
+html[data-theme="dark"] .cust-fu-box{background:#000;color:#e4efed}
+html[data-theme="dark"] .cust-fu-box label{color:#e4efed}
+html[data-theme="dark"] .cust-fu-box select,html[data-theme="dark"] .cust-fu-box input[type=date],html[data-theme="dark"] .cust-fu-box .cust-note{background:#12211f;color:#e4efed;border-color:#2c4a44}
+html[data-theme="dark"] .cust-fu-box .cust-msg{color:#93a8a5}
+
+/* ===== HOME VIDEO SWAP (2026-12-21, main v2.1.8): clean homepage
+   with the no-names video; no menu/shortcuts on the homepage itself.
+   Former side-menu rows stay in the DOM (hidden) so the \u2630 popup can
+   reuse their exact handlers; the drawer shows the 11 tools. ===== */
+#homePage{display:none}
+body.home-mode #homePage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;min-height:0;width:100%;max-width:1000px;margin:0 auto;padding:18px 12px 28px;box-sizing:border-box}
+body.home-mode .switcher{display:none!important}
+.home-video-wrap{width:min(78vw,340px);aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#071633;border:1px solid rgba(139,233,255,.45);box-shadow:0 18px 44px rgba(0,0,0,.38);cursor:pointer}
+#homeVideo{width:100%;height:100%;display:block;object-fit:cover;background:#071633}
+.home-fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(145deg,#0b1d3a,#123f7d 68%,#2a1b5e);color:#fff;font-size:52px;font-weight:900;letter-spacing:.04em}
+body.home-video-failed #homeVideo{display:none}
+body.home-video-failed .home-fallback{display:flex}
+.home-title{font-size:30px;font-weight:800;margin-top:18px;color:var(--ink)}
+.home-welcome{font-size:15px;margin-top:6px;color:var(--muted)}
+.home-date{margin-top:15px;border:1px solid var(--line);background:var(--pri-soft);color:var(--pri);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700}
+@media(max-width:860px){body.home-mode #homePage{flex:none;min-height:calc(100dvh - 130px)}.home-video-wrap{width:min(82vw,340px)}}
+@media(min-width:861px){
+body.home-mode .topbar{display:flex;align-items:center;gap:12px;padding:10px 14px}
+body.open .sbm{display:block;position:fixed;z-index:60;left:10px;top:10px;bottom:10px;width:318px;border-radius:34px;overflow:hidden;transform:none;visibility:visible}
+body.open .scrim{display:block;position:fixed;inset:0;background:rgba(3,10,30,.45);z-index:59}
+}
+#sbmSearch,#sbmDocs,#sbmForms,#sbmCForm,#sbmCust,#sbmTheme,#sbmCatsFolder,#sbmNtf,#sbmShare,#sbmGh,#sbmDrv,#sbmMe,.sbm-in>.sbm-lbl,.sbm-in>.sbm-hr,.sbm-in>.sbm-ver{display:none!important}
+#sbmMenu{display:flex;flex-direction:column;gap:8px}
+.sbm-tool .sbm-ib{font-size:18px}
+
+/* ===== SLIDE POPUP FULLSCREEN (2026-12-21, main v2.1.8):
+   three-line menu items slide in a drawer, side-bar tools pop up,
+   homepage video fills the whole screen. ===== */
+body.home-mode{overflow:hidden}
+body.home-mode #homePage{display:block;position:fixed;inset:0;z-index:1;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden;background:#071633}
+.home-video-wrap{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+#homeVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-fallback{position:absolute;inset:0;width:100%;height:100%}
+.home-title,.home-welcome,.home-date{position:absolute;left:0;right:0;z-index:2;text-align:center;pointer-events:none;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.home-title{bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0;font-size:28px}
+.home-welcome{bottom:calc(50px + env(safe-area-inset-bottom,0px));margin:0;color:rgba(255,255,255,.92)}
+.home-date{bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:92vw;border:1px solid rgba(139,233,255,.5);background:rgba(7,22,51,.55);color:#dff7ff}
+body.home-mode .topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(180deg,rgba(4,12,34,.72),rgba(4,12,34,.18));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* Slide drawer (all widths): former side-menu rows visible again,
+   tool rows removed from the drawer (tools live in the popup now). */
+.sbm{display:block;position:fixed;z-index:60;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(318px,calc(100vw - 20px));border-radius:34px;overflow:hidden;transform:translateX(-130%);visibility:hidden;transition:transform .24s ease-out,visibility 0s .24s}
+body.open .sbm{transform:none;visibility:visible;transition:transform .24s ease-out}
+body.open .scrim{display:block;position:fixed;inset:0;background:rgba(3,10,30,.45);z-index:59}
+#sbmSearch,#sbmDocs,#sbmForms,#sbmCForm,#sbmCust,#sbmCatsFolder,#sbmNtf,#sbmShare,#sbmLang,#sbmTheme,#sbmMe{display:flex!important}
+.sbm-in>.sbm-ver{display:flex!important}
+#sbmMenu,.sbm-tool,#sbmGh,#sbmDrv,.sbm-in>.sbm-lbl,.sbm-in>.sbm-hr{display:none!important}
+@media(prefers-reduced-motion:reduce){.sbm{transition:none!important}}
 </style>
 </head>
 <body>
@@ -910,7 +1094,7 @@ err_code: "Invalid code for this device. Send your Device ID to the admin to get
 tap_confirm: "Tap again to confirm", copied: "Copied", photo_err: "Could not read that photo. Try another image.",
 sw_limit: "Limit Finder", sw_dbr: "DBR", sw_comm: "Commission", sw_age: "Age", sw_emi: "EMI",
 sw_dps: "DPS", sw_pct: "Percent", sw_basic: "Calculator", sw_offers: "Offers", sw_live: "Live", sw_cards: "Cards",
-cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details", cd_offers: "Offers", cd_of_all: "All", cd_of_disc: "Discount", cd_of_emi: "0% EMI", cd_of_view: "View this card's offers", cd_of_more: "Show more", cd_of_count: "offers", cd_of_search: "Search merchant, zone, offer\u2026", doc_h: "Documents", doc_home: "Documents", doc_new_folder: "New folder", doc_upload: "Upload file", doc_edit: "Edit", doc_del: "Delete", doc_confirm: "Confirm?", doc_dl: "Download", doc_share: "Share", doc_empty: "This folder is empty.", doc_dup: "A folder with this name already exists.", doc_big: "File is too large (max 5 MB).", doc_renamed: "Renamed.", doc_deleted: "Deleted.", doc_uploaded: "File uploaded.", doc_folder_created: "Folder created.", doc_save: "Save", doc_cancel: "Cancel", doc_loading: "Loading documents\u2026", doc_back: "Back", doc_view: "View", doc_prev: "Prev", doc_next: "Next", doc_page: "Page", doc_of: "of", doc_loading_pdf: "Loading PDF\u2026", doc_pdf_fail: "Could not open this PDF. Try Download.", doc_no_preview: "No in-app preview for this file type. Use Download or Share.", doc_close: "Close", form_h: "Forms", form_note: "AB Bank\u2019s own forms \u2014 tap Download to get the PDF.", form_search: "Search forms\u2026", form_all: "All", form_acc: "Account", form_oth: "Others", form_isl: "Islamic", form_dl: "Download", form_count: "forms", form_none: "No form found.", form_downloading: "Downloading\u2026", form_loading: "Loading forms\u2026",
+cd_h: "Cards — AB Bank", cd_note: "Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.", cd_share: "Share", cd_copy: "Copy", cd_web: "View on website", cd_hint: "Tap a card name above, and that card's sections will open below.", cd_open: "Details", cd_offers: "Offers", cd_of_all: "All", cd_of_disc: "Discount", cd_of_emi: "0% EMI", cd_of_view: "View this card's offers", cd_of_more: "Show more", cd_of_count: "offers", cd_of_search: "Search merchant, zone, offer\u2026", doc_h: "Documents", doc_home: "Documents", doc_new_folder: "New folder", doc_upload: "Upload file", doc_edit: "Edit", doc_del: "Delete", doc_confirm: "Confirm?", doc_dl: "Download", doc_share: "Share", doc_empty: "This folder is empty.", doc_dup: "A folder with this name already exists.", doc_big: "File is too large (max 5 MB).", doc_renamed: "Renamed.", doc_deleted: "Deleted.", doc_uploaded: "File uploaded.", doc_folder_created: "Folder created.", doc_save: "Save", doc_cancel: "Cancel", doc_loading: "Loading documents\u2026", doc_back: "Back", doc_view: "View", doc_prev: "Prev", doc_next: "Next", doc_page: "Page", doc_of: "of", doc_loading_pdf: "Loading PDF\u2026", doc_pdf_fail: "Could not open this PDF. Try Download.", doc_no_preview: "No in-app preview for this file type. Use Download or Share.", doc_close: "Close", form_h: "Forms", form_note: "AB Bank\u2019s own forms \u2014 tap Download to get the PDF.", form_search: "Search forms\u2026", form_all: "All", form_acc: "Account", form_oth: "Others", form_isl: "Islamic", form_dl: "Download", form_count: "forms", form_none: "No form found.", cform_h: "Customer Form", cform_note: "Fill in the customer details and submit — it saves straight to the Google Sheet. Internet is required.", form_downloading: "Downloading\u2026", form_loading: "Loading forms\u2026",
 nav_calc: "Salary calculator", nav_all: "All categories",
 cat_1: "Government / Semi-Govt", cat_2: "Armed Forces", cat_3: "Police", cat_4: "Banker & NBFI",
 cat_5: "Doctor (BMDC registration)", cat_6: "Doctor (Medical college)", cat_7: "Teacher",
@@ -981,7 +1165,7 @@ err_code: "এই ডিভাইসের জন্য কোডটি সঠ�
 tap_confirm: "নিশ্চিত করতে আবার চাপ দিন", copied: "কপি হয়েছে", photo_err: "ছবিটি পড়া যায়নি। অন্য একটি ছবি চেষ্টা করুন।",
 sw_limit: "লিমিট ফাইন্ডার", sw_dbr: "ডিবিআর", sw_comm: "কমিশন", sw_age: "বয়স", sw_emi: "ইএমআই",
 sw_dps: "ডিপিএস", sw_pct: "শতাংশ", sw_basic: "ক্যালকুলেটর", sw_offers: "অফার", sw_live: "লাইভ", sw_cards: "কার্ড",
-cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত", cd_offers: "অফার", cd_of_all: "সব", cd_of_disc: "ডিসকাউন্ট", cd_of_emi: "০% EMI", cd_of_view: "এই কার্ডের অফার দেখুন", cd_of_more: "আরও দেখুন", cd_of_count: "টি অফার", cd_of_search: "মার্চেন্ট, জোন, অফার খুঁজুন\u2026", doc_h: "ডকুমেন্টস", doc_home: "ডকুমেন্টস", doc_new_folder: "নতুন ফোল্ডার", doc_upload: "ফাইল আপলোড", doc_edit: "এডিট", doc_del: "ডিলিট", doc_confirm: "নিশ্চিত?", doc_dl: "ডাউনলোড", doc_share: "শেয়ার", doc_empty: "এই ফোল্ডারটি খালি।", doc_dup: "এই নামে একটি ফোল্ডার আছে।", doc_big: "ফাইলটি অনেক বড় (সর্বোচ্চ ৫ MB)।", doc_renamed: "নাম পরিবর্তন হয়েছে।", doc_deleted: "মুছে ফেলা হয়েছে।", doc_uploaded: "ফাইল আপলোড হয়েছে।", doc_folder_created: "ফোল্ডার তৈরি হয়েছে।", doc_save: "সংরক্ষণ", doc_cancel: "বাতিল", doc_loading: "ডকুমেন্টস লোড হচ্ছে\u2026", doc_back: "পেছনে", doc_view: "দেখুন", doc_prev: "আগের", doc_next: "পরের", doc_page: "পাতা", doc_of: "/", doc_loading_pdf: "PDF খুলছে\u2026", doc_pdf_fail: "এই PDF খোলা যায়নি। ডাউনলোড করে দেখুন।", doc_no_preview: "এই ফাইলের সরাসরি প্রিভিউ নেই। ডাউনলোড বা শেয়ার করুন।", doc_close: "বন্ধ করুন", form_h: "ফর্ম", form_note: "এবি ব্যাংকের নিজস্ব ফর্ম — ডাউনলোডে ট্যাপ করলে PDF পাবেন।", form_search: "ফর্ম খুঁজুন…", form_all: "সব", form_acc: "অ্যাকাউন্ট", form_oth: "অন্যান্য", form_isl: "ইসলামিক", form_dl: "ডাউনলোড", form_count: "টি ফর্ম", form_none: "কোনো ফর্ম পাওয়া যায়নি।", form_downloading: "ডাউনলোড হচ্ছে…", form_loading: "ফর্ম লোড হচ্ছে…",
+cd_h: "কার্ড — এবি ব্যাংক", cd_note: "কার্ডের তথ্য এবি ব্যাংকের ওয়েবসাইট (abbl.com) থেকে নেওয়া। কার্ডে ট্যাপ করলে বিস্তারিত দেখবেন, আর যেকোনো কার্ড বাংলায় কাস্টমারকে শেয়ার করতে পারবেন।", cd_share: "শেয়ার করুন", cd_copy: "কপি করুন", cd_web: "ওয়েবসাইটে দেখুন", cd_hint: "উপরে একটা কার্ডের নামে ট্যাপ করুন — সেই কার্ডের সেকশন নিচে খুলবে।", cd_open: "বিস্তারিত", cd_offers: "অফার", cd_of_all: "সব", cd_of_disc: "ডিসকাউন্ট", cd_of_emi: "০% EMI", cd_of_view: "এই কার্ডের অফার দেখুন", cd_of_more: "আরও দেখুন", cd_of_count: "টি অফার", cd_of_search: "মার্চেন্ট, জোন, অফার খুঁজুন\u2026", doc_h: "ডকুমেন্টস", doc_home: "ডকুমেন্টস", doc_new_folder: "নতুন ফোল্ডার", doc_upload: "ফাইল আপলোড", doc_edit: "এডিট", doc_del: "ডিলিট", doc_confirm: "নিশ্চিত?", doc_dl: "ডাউনলোড", doc_share: "শেয়ার", doc_empty: "এই ফোল্ডারটি খালি।", doc_dup: "এই নামে একটি ফোল্ডার আছে।", doc_big: "ফাইলটি অনেক বড় (সর্বোচ্চ ৫ MB)।", doc_renamed: "নাম পরিবর্তন হয়েছে।", doc_deleted: "মুছে ফেলা হয়েছে।", doc_uploaded: "ফাইল আপলোড হয়েছে।", doc_folder_created: "ফোল্ডার তৈরি হয়েছে।", doc_save: "সংরক্ষণ", doc_cancel: "বাতিল", doc_loading: "ডকুমেন্টস লোড হচ্ছে\u2026", doc_back: "পেছনে", doc_view: "দেখুন", doc_prev: "আগের", doc_next: "পরের", doc_page: "পাতা", doc_of: "/", doc_loading_pdf: "PDF খুলছে\u2026", doc_pdf_fail: "এই PDF খোলা যায়নি। ডাউনলোড করে দেখুন।", doc_no_preview: "এই ফাইলের সরাসরি প্রিভিউ নেই। ডাউনলোড বা শেয়ার করুন।", doc_close: "বন্ধ করুন", form_h: "ফর্ম", form_note: "এবি ব্যাংকের নিজস্ব ফর্ম — ডাউনলোডে ট্যাপ করলে PDF পাবেন।", form_search: "ফর্ম খুঁজুন…", form_all: "সব", form_acc: "অ্যাকাউন্ট", form_oth: "অন্যান্য", form_isl: "ইসলামিক", form_dl: "ডাউনলোড", form_count: "টি ফর্ম", form_none: "কোনো ফর্ম পাওয়া যায়নি।", cform_h: "কাস্টমার ফর্ম", cform_note: "কাস্টমারের তথ্য লিখে জমা দিন — সরাসরি Google Sheet-এ যাবে। ইন্টারনেট লাগবে।", form_downloading: "ডাউনলোড হচ্ছে…", form_loading: "ফর্ম লোড হচ্ছে…",
 nav_calc: "বেতন ক্যালকুলেটর", nav_all: "সব ক্যাটাগরি",
 cat_1: "সরকারি / আধা-সরকারি", cat_2: "সশস্ত্র বাহিনী", cat_3: "পুলিশ", cat_4: "ব্যাংকার ও এনবিএফআই",
 cat_5: "ডাক্তার (বিএমডিসি রেজিস্ট্রেশন)", cat_6: "ডাক্তার (মেডিকেল কলেজ)", cat_7: "শিক্ষক",
@@ -1100,6 +1284,7 @@ function dseApplyLang() {
   tx("#lvPillTx", "sw_live");
   if (window.DSE_CARDS_REFRESH) window.DSE_CARDS_REFRESH();
   if (window.DSE_FORMS_REFRESH) window.DSE_FORMS_REFRESH();
+  if (window.DSE_CFORM_REFRESH) window.DSE_CFORM_REFRESH();
   if (window.DSE_REFRESH_VER) window.DSE_REFRESH_VER();
   tx("#ntfTitle", "ntf_title");
   document.querySelectorAll(".fb-btn.sm[data-blk]").forEach(function (b) { b.textContent = b.getAttribute("data-blk") === "1" ? t("fb_block") : t("fb_unblock"); });
@@ -1152,7 +1337,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.6";
+  var CURRENT = "2.1.8";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1337,8 +1522,10 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 })();
 </script>
 
+
+
 <div class="app">
-<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open category menu">☰</button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="lv-pill" id="lvPill" type="button" aria-label="Live"><i></i><span id="lvPillTx">Live</span></button><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
+<div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open slide menu">☰</button><button class="menu-btn" id="menuSide" type="button" aria-label="Open tools popup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg></button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="lv-pill" id="lvPill" type="button" aria-label="Live"><i></i><span id="lvPillTx">Live</span></button><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
 <div class="scrim" id="scrim"></div>
 <div class="sbm" id="sbm" role="navigation" aria-label="Main menu">
  <div class="sbm-strip"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></i><span id="sbmVl">Home</span></div>
@@ -1348,19 +1535,51 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-lbl"><span>DOCUMENTS</span></div>
   <button type="button" class="sbm-row" id="sbmDocs"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span class="sbm-t">Documents</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
   <button type="button" class="sbm-row" id="sbmForms"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><span class="sbm-t">Forms</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
+  <button type="button" class="sbm-row" id="sbmCForm"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="sbm-t">কাস্টমার ফর্ম</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
+  <button type="button" class="sbm-row" id="sbmCust"><span class="sbm-ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span class="sbm-t">কাস্টমার ডিটেইলস</span><span class="sbm-n" style="background:#0e5c52;color:#fff">নতুন</span></button>
   <div class="sbm-menu" id="sbmMenu"><div class="sbm-sl" id="sbmSl"></div></div>
+  <button type="button" class="sbm-row" id="sbmTheme"><span class="sbm-ib" id="sbmThemeI">🌙</span><span class="sbm-t">Switch theme</span></button>
   <div class="sbm-hr"></div><div class="sbm-lbl"><span>CATEGORIES</span></div>
-  <div class="sbm-cats" id="sbmCats"></div>
+  <button type="button" class="sbm-row" id="sbmCatsFolder"><span class="sbm-ib">📁</span><span class="sbm-t">All Categories</span><span class="sbm-n" id="sbmCatsN"></span><span style="margin-left:4px;color:var(--gm)">›</span></button>
   <div style="flex:1;min-height:20px"></div>
   <button type="button" class="sbm-row" id="sbmNtf"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="sbm-t">Notifications</span></button>
   <button type="button" class="sbm-row" id="sbmShare"><span class="sbm-ib"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></span><span class="sbm-t">Share DSE Helper</span></button>
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.6</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.8</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
+</div>
+<div class="dse-pop-wrap" id="dsePopWrap">
+  <div class="dse-pop" id="dsePop" role="dialog" aria-modal="true">
+    <div class="dse-pop-head"><span id="dsePopTitle">Tools</span><button type="button" class="dse-pop-x" id="dsePopX" aria-label="Close">×</button></div>
+    <div class="dse-pop-list" id="dsePopList"></div>
+  </div>
+</div>
+<div class="dse-pop-wrap" id="custPopWrap">
+  <div class="dse-pop" id="custPop" role="dialog" aria-modal="true">
+    <div class="dse-pop-head"><span id="custPopTitle">কাস্টমার</span><button type="button" class="dse-pop-x" id="custPopX" aria-label="Close">×</button></div>
+    <div style="padding:4px 14px 14px">
+      <div class="cust-fu-box" id="custFuBox">
+        <label for="custStatus">Status</label>
+        <select id="custStatus"><option>New</option><option>Pending</option><option>Approved</option><option>Rejected</option></select>
+        <label for="custFuDate">পরবর্তী ফলো-আপের তারিখ</label>
+        <input type="date" id="custFuDate">
+        <label for="custNote">নোট</label>
+        <textarea class="cust-note" id="custNote" placeholder="এই কাস্টমার সম্পর্কে নোট লিখুন..."></textarea>
+        <button type="button" class="chip" id="custNoteSave" style="margin-top:6px">সেভ করুন</button><span class="cust-msg" id="custNoteMsg"></span>
+      </div>
+      <div class="cust-det" id="custPopBody"></div>
+      <div class="cust-btns">
+        <button type="button" id="custPrint">প্রিন্ট</button>
+        <button type="button" id="custPdf">PDF সেভ</button>
+        <button type="button" id="custShare">শেয়ার</button>
+      </div>
+      <button type="button" class="cust-del" id="custDelete">হিস্টোরি ডিলিট করুন</button><span class="cust-msg" id="custDelMsg"></span>
+    </div>
+  </div>
 </div>
 <aside>
  <div class="brand"><div class="mark">DE</div><div><b>DSE Helper</b><span>Limit • DBR • Commission • Offers</span></div></div>
@@ -1369,7 +1588,13 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
  <p class="side-note">Pick a category to see its full limit grid, or search across every category at once.</p>
 </aside>
 <main>
- <div class="switcher" role="group" aria-label="Apps"><button class="sw-b on" data-app="limit" type="button"><i>💳</i><span>Limit Finder</span></button><button class="sw-b" data-app="dbr" type="button"><i>📊</i><span>DBR</span></button><button class="sw-b" data-app="comm" type="button"><i>💰</i><span>Commission</span></button><button class="sw-b" data-app="age" type="button"><i>🎂</i><span>Age</span></button><button class="sw-b" data-app="cards" type="button"><i>🪪</i><span>Cards</span></button><button class="sw-b" data-app="emi" type="button"><i>🏦</i><span>EMI</span></button><button class="sw-b" data-app="dps" type="button"><i>📈</i><span>DPS</span></button><button class="sw-b" data-app="pct" type="button"><i>％</i><span>Percent</span></button><button class="sw-b" data-app="basic" type="button"><i>🧮</i><span>Calculator</span></button><button class="sw-b" data-app="offers" type="button"><i>🎁</i><span>Offers</span></button><button class="sw-t" id="swTheme" type="button" aria-label="Switch theme">🌙</button></div>
+ <div class="switcher" role="group" aria-label="Apps"><button class="sw-b on" data-app="limit" type="button"><i>💳</i><span>Limit Finder</span></button><button class="sw-b" data-app="dbr" type="button"><i>📊</i><span>DBR</span></button><button class="sw-b" data-app="comm" type="button"><i>💰</i><span>Commission</span></button><button class="sw-b" data-app="report" type="button"><i>📋</i><span>Eligibility Report</span></button><button class="sw-b" data-app="age" type="button"><i>🎂</i><span>Age</span></button><button class="sw-b" data-app="cards" type="button"><i>🪪</i><span>Cards</span></button><button class="sw-b" data-app="emi" type="button"><i>🏦</i><span>EMI</span></button><button class="sw-b" data-app="dps" type="button"><i>📈</i><span>DPS</span></button><button class="sw-b" data-app="fdr" type="button"><i>🏛️</i><span>FDR</span></button><button class="sw-b" data-app="pct" type="button"><i>％</i><span>Percent</span></button><button class="sw-b" data-app="basic" type="button"><i>🧮</i><span>Calculator</span></button><button class="sw-b" data-app="offers" type="button"><i>🎁</i><span>Offers</span></button><button class="sw-t" id="swTheme" type="button" aria-label="Switch theme">🌙</button></div>
+ <section id="homePage" aria-label="DSE Helper">
+  <div class="home-video-wrap" id="homeVideoWrap"><video id="homeVideo" src="homepage-animation.mp4" muted playsinline preload="auto" disablepictureinpicture aria-label="DSE Helper"></video><div class="home-fallback" aria-hidden="true">DSE</div></div>
+  <div class="home-title">DSE Helper</div>
+  <div class="home-welcome">স্বাগতম</div>
+  <div class="home-date" id="homeDate"></div>
+ </section>
  <div class="head"><div><h1>Maximum Credit Limit Finder</h1><p class="sub">Search any designation, grade, rank, profession or years of service and see the maximum credit limit.</p></div><button class="theme" id="theme" type="button">Switch theme</button></div>
  <div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Try: SP, Grade-3, 15 years, Professor, Dental, Army…" autocomplete="off" aria-label="Search"><button class="clear" id="clr" type="button" hidden>Clear</button></div>
  <p class="hint" id="hint"></p>
@@ -1449,6 +1674,29 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
  </section>
 </div>
 </div>
+<div id="report"><div class="ag-wrap">
+ <section class="ag-card"><h2>📋 Eligibility Report</h2>
+  <div class="rp-grid">
+   <div><label for="rp-name">Customer Name</label><input class="tf" id="rp-name" autocomplete="off" placeholder="নাম লিখুন"></div>
+   <div><label for="rp-cat">Category / Profession</label><input class="tf" id="rp-cat" autocomplete="off" placeholder="পেশা / ক্যাটাগরি"></div>
+   <div><label for="rp-sal">Monthly Salary (BDT)</label><input class="tf" id="rp-sal" inputmode="numeric" autocomplete="off" placeholder="e.g. 50,000"></div>
+   <div><label for="rp-ex">Existing EMI (BDT)</label><input class="tf" id="rp-ex" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+   <div><label for="rp-lim">Proposed Limit (BDT)</label><input class="tf" id="rp-lim" inputmode="numeric" autocomplete="off" placeholder="e.g. 2,50,000"></div>
+   <div><label for="rp-emi">Proposed EMI (BDT)</label><input class="tf" id="rp-emi" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+   <div><label for="rp-rate">Commission Rate (%)</label><input class="tf" id="rp-rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 2.5"></div>
+   <div><label>&nbsp;</label><button type="button" class="chip" id="rp-prefill" style="width:100%;padding:8px 4px">শেষ হিসাব থেকে বসান</button></div>
+  </div>
+  <div class="rp-stats" aria-live="polite">
+   <div class="rp-stat"><span>DBR</span><b id="rp-dbr">–</b></div>
+   <div class="rp-stat"><span>Remaining Income</span><b id="rp-rem">–</b></div>
+   <div class="rp-stat"><span>Total EMI</span><b id="rp-tot">BDT 0</b></div>
+   <div class="rp-stat"><span>Estimated Commission</span><b id="rp-comm">BDT 0</b></div>
+  </div>
+  <p class="rp-note" id="rp-sum"></p>
+  <div class="rp-btns"><button type="button" id="rp-share">Share Report</button><button type="button" id="rp-pdf">PDF / Print</button><button type="button" id="rp-reset">Reset</button></div>
+  <p class="rp-note">এটি শুধু একটি সারসংক্ষেপ (summary)। চূড়ান্ত সিদ্ধান্ত ব্যাংকের নীতি ও যাচাইয়ের ওপর নির্ভর করবে। “শেষ হিসাব থেকে বসান” চাপলে DBR টুলে বসানো বেতন, বিদ্যমান EMI, প্রস্তাবিত লিমিট ও প্রস্তাবিত EMI এখানে বসবে — পরে নিজে বদলে নেওয়া যাবে।</p>
+ </section>
+</div></div>
 <div id="emi"><div class="ag-wrap">
  <section class="ag-card"><h2>🏦 EMI Calculator</h2>
   <label for="em-p">Loan amount (BDT)</label><input class="tf" id="em-p" inputmode="numeric" placeholder="e.g. 500,000" autocomplete="off">
@@ -1471,6 +1719,30 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="meter" style="max-width:none;height:8px"><i id="dp-bar" style="width:0"></i></div><div class="help" style="margin:4px 0 8px">Brass = interest share of maturity value</div>
   <div class="ag-row"><span>Total deposited</span><b id="dp-dep">–</b></div><div class="ag-row"><span>Total interest</span><b id="dp-in">–</b></div><div class="ag-row"><span>Months</span><b id="dp-mo">–</b></div><p class="help">Estimate only — tax and excise duty are not included. Confirm the rate with your bank.</p></section>
 </div></div>
+<div id="fdr"><div class="ag-wrap">
+ <section class="ag-card"><h2>🏛️ FDR Calculator</h2>
+  <div class="rp-grid">
+   <div><label for="fd-p">Deposit Amount (BDT)</label><input class="tf" id="fd-p" inputmode="numeric" autocomplete="off" value="1,00,000"></div>
+   <div><label for="fd-r">Interest Rate (% per year)</label><input class="tf" id="fd-r" inputmode="decimal" autocomplete="off" value="10"></div>
+   <div><label for="fd-m">Tenure (months)</label><input class="tf" id="fd-m" inputmode="numeric" autocomplete="off" value="12"></div>
+   <div><label for="fd-start">Start Date</label><input class="tf" type="date" id="fd-start"></div>
+   <div><label for="fd-tax">Tax on Interest (%)</label><input class="tf" id="fd-tax" inputmode="decimal" autocomplete="off" value="0"></div>
+   <div><label>Tenure</label><div class="fd-chips" id="fd-tenure"><button type="button" data-m="3">3M</button><button type="button" data-m="6">6M</button><button type="button" data-m="12" class="on">1Y</button><button type="button" data-m="24">2Y</button><button type="button" data-m="36">3Y</button><button type="button" data-m="60">5Y</button></div></div>
+  </div>
+  <label>Mode</label>
+  <div class="fd-chips" id="fd-mode"><button type="button" data-mode="maturity" class="on">Maturity</button><button type="button" data-mode="quarterly">Quarterly Compound</button><button type="button" data-mode="monthly">Monthly Payout</button></div>
+  <div class="rp-stats" aria-live="polite">
+   <div class="rp-stat"><span>Gross Interest</span><b id="fd-gross">–</b></div>
+   <div class="rp-stat"><span>Tax</span><b id="fd-taxv">–</b></div>
+   <div class="rp-stat"><span>Net Interest</span><b id="fd-net">–</b></div>
+   <div class="rp-stat"><span id="fd-main-l">Maturity Amount</span><b id="fd-mat">–</b></div>
+   <div class="rp-stat"><span>Monthly Payout</span><b id="fd-monthly">–</b></div>
+   <div class="rp-stat"><span>Maturity Date</span><b id="fd-matdate">–</b></div>
+  </div>
+  <div class="rp-btns"><button type="button" id="fd-share">Share</button><button type="button" id="fd-reset">Reset</button></div>
+  <p class="rp-note">10% হারটি শুধু উদাহরণ — এটি কোনো ব্যাংকের হার নয়, নিজে হার বসান। হিসাবটি আনুমানিক; excise duty ও ব্যাংকের শর্ত এতে ধরা হয়নি।</p>
+ </section>
+</div></div>
 <div id="live"><div class="ag-wrap">
  <section class="ag-card"><h2>🌐 Live — AB Bank Retail Banking</h2>
   <p class="lv-note">Tap any category below — the bank's page opens inside the app with the latest information. Use your phone's Back button to return here.</p>
@@ -1487,7 +1759,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.6 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.8 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 
@@ -1496,7 +1768,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <p class="lv-note" id="cdNote">Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.</p>
   <div class="pick" id="cdPills"></div>
   <div id="cdDetail"></div>
-  <p class="lv-ver">DSE Helper v2.1.6 • Card data from abbl.com • Helpline 16207</p>
+  <p class="lv-ver">DSE Helper v2.1.8 • Card data from abbl.com • Helpline 16207</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -1550,6 +1822,26 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <p class="help" id="formCount"></p>
   <p class="help" id="formMsg"></p>
   <div id="formList"><div class="doc-empty">Loading forms\u2026</div></div>
+ </section>
+</div></div>
+<div id="cust"><div class="ag-wrap">
+ <section class="ag-card" id="custListWrap"><h2>📁 কাস্টমার ডিটেইলস</h2>
+  <p class="cust-sample">শুধু আপনার নিজের কাস্টমার দেখা যাবে। অন্য কোনো ব্যবহারকারী আপনার তথ্য দেখতে পারবে না।</p>
+  <button type="button" class="cust-add" id="custAdd">+ ফর্ম পূরণ করুন</button>
+   <div class="cust-tabs"><button type="button" id="custTabDate" class="on">তারিখ অনুযায়ী</button><button type="button" id="custTabFu">Follow-up</button></div>
+   <div class="cust-counts"><div><b id="custCntDue">০</b><span>আজ / বাকি</span></div><div><b id="custCntPend">০</b><span>Pending</span></div><div><b id="custCntAppr">০</b><span>Approved</span></div></div>
+   <div class="cust-filters" id="custFuFilters" style="display:none"><button type="button" data-fu="all" class="on">সব</button><button type="button" data-fu="due">আজ / বাকি</button><button type="button" data-fu="Pending">Pending</button><button type="button" data-fu="Approved">Approved</button><button type="button" data-fu="Rejected">Rejected</button></div>
+  <div id="custMsg" class="cust-sample" role="status"></div>
+  <div id="custList"></div>
+  <button type="button" class="cust-old" id="custOldForm" style="display:none">পুরনো Google ফর্ম খুলুন (Sheet)</button>
+ </section>
+ <section class="ag-card" id="custFormWrap" style="display:none"><h2>AB Bank Customer Details Form</h2>
+  <p class="cust-sample" id="custFormNote">সব তথ্য দিন। জমা দিলে তথ্য অ্যাপেই আপনার নিজের অ্যাকাউন্টে জমা হবে। ইন্টারনেট লাগবে।</p>
+  <div id="custFormErr" class="cust-err"></div>
+  <div id="custFields"></div>
+  <button type="button" class="cust-add" id="custSubmit">জমা দিন</button>
+  <button type="button" class="cust-old" id="custFormBack">কাস্টমার ডিটেইলসে ফিরুন</button>
+  <button type="button" class="cust-old" id="custOldForm2" style="display:none">পুরনো Google ফর্ম খুলুন (Sheet)</button>
  </section>
 </div></div>
 <div id="age"><div class="ag-wrap">
@@ -1842,7 +2134,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.5") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.8") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -2161,6 +2453,9 @@ SHORT.emi = "EMI Calculator";
 SHORT.pct = "Percentage";
 SHORT.dbr = "DBR Calculator";
 SHORT.comm = "Commission Calculator";
+SHORT.report = "Eligibility Report";
+SHORT.fdr = "FDR Calculator";
+SHORT.cust = "কাস্টমার ডিটেইলস";
 G1[11] = (r) => [r.designation, r.limit_rule];
 SHORT[11] = "General (2.5\xD7 \u2013 4.5\xD7)";
 DB.sections.push({ serial: 11, title: "GENERAL CATEGORY \u2013 SALARY MULTIPLIER 2.5\xD7 TO 4.5\xD7 (added by you; not part of the source document)", source_page: "Added by user", columns: ["Salary multiplier", "Maximum Credit Limit"], records: [2.5, 3, 3.5, 4, 4.5].map((m) => ({ designation: m + "\xD7 of salary", limit_rule: m + " times of your salary", salary_multiplier: m })) });
@@ -2199,6 +2494,7 @@ function buildNav() {
     if (window.dbrSync) window.dbrSync();
     document.body.classList.remove("open");
     window.scrollTo(0, 0);
+    if (window.DSE_HIST_PUSH && window.DSE_HIST_STATE) window.DSE_HIST_PUSH(window.DSE_HIST_STATE());
   });
 }
 function calc() {
@@ -2259,7 +2555,11 @@ function render(keep) {
   document.body.classList.toggle("offers-mode", sel === "offers");
   document.body.classList.toggle("docs-mode", sel === "docs");
   document.body.classList.toggle("forms-mode", sel === "forms");
-  const ap = ["dbr", "comm", "age", "emi", "dps", "pct", "basic", "offers", "live", "cards", "docs", "forms"].includes(sel);
+  document.body.classList.toggle("cust-mode", sel === "cust");
+  document.body.classList.toggle("report-mode", sel === "report");
+  document.body.classList.toggle("fdr-mode", sel === "fdr");
+  document.body.classList.toggle("home-mode", sel === "home");
+  const ap = ["home", "dbr", "comm", "report", "age", "emi", "dps", "fdr", "pct", "basic", "offers", "live", "cards", "docs", "forms", "cust"].includes(sel);
   document.body.classList.toggle("app-mode", ap);
   if (!ap) lastLimit = sel;
   document.querySelectorAll(".sw-b").forEach((b) => b.classList.toggle("on", b.dataset.app === (ap ? sel : "limit")));
@@ -2298,6 +2598,7 @@ function render(keep) {
     sel = "all";
     buildNav();
     render();
+    if (window.DSE_HIST_PUSH) window.DSE_HIST_PUSH("all");
   };
 }
 let QT;
@@ -2314,7 +2615,18 @@ $("theme").onclick = () => {
   const r = document.documentElement, d = r.dataset.theme === "dark" || !r.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches;
   r.dataset.theme = d ? "light" : "dark";
 };
-$("menu").onclick = () => document.body.classList.toggle("open");
+$("menu").onclick = () => { document.body.classList.add("open"); }; /* SLIDE POPUP FULLSCREEN: three-line menu slides */
+/* v2.1.7g: pull the 3-line menu open (drag right >= 40px); tap still toggles.
+   A click right after a drag is ignored so the drag-open is not toggled shut. */
+(function(){
+  var m = document.getElementById("menu");
+  if (!m) return;
+  var sx = 0, lastDrag = 0;
+  var orig = m.onclick;
+  m.onclick = function(){ if (Date.now() - lastDrag < 400) return; if (orig) orig(); };
+  m.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; }, { passive: true });
+  m.addEventListener("touchmove", function(e){ var dx = e.touches[0].clientX - sx; if (dx >= 40) { lastDrag = Date.now(); document.body.classList.add("open"); } }, { passive: true });
+})();
 $("scrim").onclick = () => document.body.classList.remove("open");
 buildNav();
 render();
@@ -2659,7 +2971,7 @@ render();
   var $ = function(i) {
     return document.getElementById(i);
   };
-  function go(a) {
+  function go(a, push) {
     if (a === "limit") sel = lastLimit || "calc";
     else sel = a;
     buildNav();
@@ -2673,8 +2985,58 @@ render();
     }
     var on = document.querySelector(".sw-b.on");
     if (on && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest" });
+    if (push !== false) dseHistPush(dseHistState());
   }
   window.DSE_GO = go;
+
+  /* ===== v2.1.7i: back-button history — each navigation is a back step =====
+     The app is one HTML page, so a tool/category tap used to add no history
+     entry and Android Back exited the app at once. Every navigation now
+     pushes a history entry (hash state; nothing else uses the hash)
+     and popstate restores the previous view without reloading. At the
+     first entry (home) Back still exits, via MainActivity's canGoBack(). */
+  function dseHistState() {
+    if (typeof sel === "number") return "cat:" + sel;
+    return String(sel);
+  }
+  function dseHistPush(st) {
+    try {
+      if (!window.history || !history.pushState) return;
+      var cur = null;
+      try { cur = history.state && history.state.app; } catch (e) {}
+      if (cur === st) return;
+      history.pushState({ app: st }, "", "#/" + st);
+    } catch (e) {}
+  }
+  function dseHistFromHash() {
+    try {
+      var h = location.hash || "";
+      if (h.indexOf("#/") === 0) return h.slice(2);
+    } catch (e) {}
+    return null;
+  }
+  function dseHistRestore(st) {
+    /* v2.1.7j: a popup entry is never re-opened from a popstate — step
+       past it to the view underneath (Back from a tab opened out of
+       the popup lands on the view before the popup, not the popup). */
+    if (st === "cats" || st === "drawer" || (st && st.indexOf("popup:") === 0)) { try { history.back(); } catch (e) {} return; }
+    if (document.body.classList.contains("open")) { document.body.classList.remove("open"); return; }
+    if (window.DSE_POPUP_CLOSE) window.DSE_POPUP_CLOSE(false);
+    var s2 = st.indexOf("cat:") === 0 ? +st.slice(4) : st;
+    sel = s2;
+    buildNav();
+    render();
+    if (window.dbrSync) window.dbrSync();
+    document.body.classList.remove("open");
+    window.scrollTo(0, 0);
+  }
+  window.DSE_HIST_STATE = dseHistState;
+  window.DSE_HIST_PUSH = dseHistPush;
+  window.addEventListener("popstate", function(e) {
+    var st = (e.state && e.state.app) || dseHistFromHash();
+    if (!st) return;
+    dseHistRestore(st);
+  });
   document.querySelectorAll(".sw-b").forEach(function(b) {
     b.onclick = function() {
       go(b.dataset.app);
@@ -2763,10 +3125,14 @@ render();
     clr();
   };
   try {
-    var sv = localStorage.getItem("app");
-    if (sv && sv !== "limit" && document.querySelector('.sw-b[data-app="' + sv + '"]')) go(sv);
+    go("home", false); /* HOME VIDEO SWAP: app opens on the homepage */
   } catch (e) {
   }
+  /* Tag the first history entry with the view the app opened on, so the
+     first Back from a pushed view returns here instead of to a blank state. */
+  try {
+    if (window.history && history.replaceState) history.replaceState({ app: dseHistState() }, "", "#/" + dseHistState());
+  } catch (e) {}
 })();
 
 ;
@@ -2904,6 +3270,7 @@ render();
     } catch (e) {
     }
     b.textContent = k === "black" ? "\u2600\uFE0F" : "\u{1F319}";
+    var d = document.getElementById("sbmThemeI"); if (d) d.textContent = k === "black" ? "\u2600\uFE0F" : "\u{1F319}";
     b.setAttribute("aria-label", k === "black" ? "Switch to white theme" : "Switch to black theme");
     if (window.dbrSync) window.dbrSync();
   }
@@ -3303,12 +3670,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   function build() {
     var cur = document.querySelector(".switcher .sw-b.on span");
     $("sbmVl").textContent = cur ? cur.textContent.trim() : "Menu";
-    var c = "", k = 0;
-    document.querySelectorAll("#nav button").forEach(function(b) {
-      var s = b.querySelector("span"), m = b.querySelector("small"), col = COL[k++ % COL.length];
-      c += '<button type="button" class="sbm-row sbm-pj' + (b.classList.contains("on") ? " on" : "") + '" data-id="' + esc(b.dataset.id) + '"><span class="sbm-ib"><i class="sbm-pr" style="background:' + col + ";box-shadow:0 0 8px " + col + '"></i></span><span class="sbm-t">' + esc((s || b).textContent) + "</span>" + (m ? '<span class="sbm-n">' + esc(m.textContent) + "</span>" : "") + "</button>";
-    });
-    $("sbmCats").innerHTML = c;
+    var cn = $("sbmCatsN"); if (cn) cn.textContent = (document.querySelectorAll("#nav button").length - 2) + "টি";
     var a = {}; try { a = JSON.parse(localStorage.getItem("acct") || "{}") || {}; } catch (e) {}
     var av = $("sbmAv");
     $("sbmName").textContent = window.AB_APP_NAME || "Menu";
@@ -3316,7 +3678,7 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     $("sbmUn").textContent = a.name || "Guest";
     $("sbmUr").textContent = a.role === "admin" ? "Admin \u2022 Account" : "Account";
     av.style.backgroundImage = a.photo ? "url(" + a.photo + ")" : "";
-    av.textContent = a.photo ? "" : (a.name ? a.name.split(/\s+/).slice(0, 2).map(function(w) { return w.charAt(0); }).join("").toUpperCase() : "?");
+      av.textContent = a.photo ? "" : (a.name ? a.name.split(/\s+/).slice(0, 2).map(function(w) { return w.charAt(0); }).join("").toUpperCase() : "?");
     place();
   }
   $("sbmTg").onclick = function() { close(); };
@@ -3335,12 +3697,22 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     var cc = $("cur"); if (cc) { try { cc.textContent = t("form_h"); } catch (e) {} }
     close();
   };
-  $("sbmCats").onclick = function(e) {
-    var b = e.target.closest(".sbm-row"); if (!b) return;
-    var t = document.querySelector('#nav button[data-id="' + b.dataset.id + '"]');
-    if (t) t.click();
+  var sc = $("sbmCForm");
+  if (sc) sc.onclick = function() {
+    var a = {}; try { a = JSON.parse(localStorage.getItem("acct") || "{}") || {}; } catch (e) {}
+    if (a.role === "admin") { if (window.DSE_CFORM_OPEN) window.DSE_CFORM_OPEN(); }
+    else if (window.DSE_CUST_FORM_OPEN) window.DSE_CUST_FORM_OPEN();
     close();
   };
+  var scu = $("sbmCust");
+  if (scu) scu.onclick = function() {
+    if (window.DSE_CUST_OPEN_ALL) window.DSE_CUST_OPEN_ALL();
+    close();
+  };
+  var stm = $("sbmTheme");
+  if (stm) stm.onclick = function() { var t = $("swTheme"); if (t) t.click(); close(); };
+  var cf = $("sbmCatsFolder");
+  if (cf) cf.onclick = function() { close(); if (window.DSE_POPUP_OPEN) window.DSE_POPUP_OPEN("cats"); };
   $("sbmSearch").onclick = function() {
     var l = document.querySelector('.switcher .sw-b[data-app="limit"]'); if (l) l.click();
     close(); setTimeout(function() { var i = document.querySelector(".search input"); if (i) i.focus(); }, 60);
@@ -3356,12 +3728,237 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     syncCur();
     var on = document.body.classList.contains("open");
     if (on && !was) { build(); sbm.classList.add("open"); setTimeout(place, 60); }
+    if (!on && was) { var mi = document.querySelector(".sbm-in"); if (mi) mi.style.display = ""; }
     was = on;
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("resize", place);
 })();
 
+/* ===== v2.1.7j: popup menu — ☰ tap opens a centered glass popup with the
+   9 tool tabs (they live ONLY here, not in the drawer); a sidebar button
+   in the topbar opens the drawer; All Categories opens as a popup too.
+   Opening a popup pushes a "popup:<kind>" history entry, so Android Back
+   closes the popup instead of exiting. Selecting a tab/category pushes
+   its view (go() / the nav button do that); Back from it steps past the
+   popup entry to the previous view (dseHistRestore skips popup states).
+   Closing via X / outside / Escape pops the popup entry so the next Back
+   is not wasted. Popup backgrounds are explicit solid colours (never
+   var(--bg)/var(--surface)), following the app theme (data-theme). ===== */
+(function() {
+  var $ = function(i) { return document.getElementById(i); };
+  var TOOLS = [
+    { app: "limit", icon: "\uD83D\uDCB3", name: "Limit Finder" },
+    { app: "dbr", icon: "\uD83D\uDCCA", name: "DBR" },
+    { app: "comm", icon: "\uD83D\uDCB0", name: "Commission" },
+    { app: "report", icon: "\uD83D\uDCCB", name: "Eligibility Report" },
+    { app: "age", icon: "\uD83C\uDF82", name: "Age" },
+    { app: "cards", icon: "\uD83E\uDEAA", name: "Cards" },
+    { app: "emi", icon: "\uD83C\uDFE6", name: "EMI" },
+    { app: "dps", icon: "\uD83D\uDCC8", name: "DPS" },
+    { app: "fdr", icon: "\uD83C\uDFDB\uFE0F", name: "FDR" },
+    { app: "pct", icon: "\uFF05", name: "Percent" },
+    { app: "basic", icon: "\uD83E\uDDEE", name: "Calculator" }
+  ];
+  var COL = ["#ffc24a", "#2be58c", "#ff4fb8", "#4fb4ff", "#b98aff"];
+  /* HOME VIDEO SWAP: former side-menu options, in order. Each row clicks
+     the original drawer row, so role behaviour is unchanged. */
+  var MENU = [
+    { id: "sbmSearch", icon: "\uD83D\uDD0D", name: "Search" },
+    { id: "sbmDocs", icon: "\uD83D\uDCC1", name: "Documents" },
+    { id: "sbmForms", icon: "\uD83D\uDCC4", name: "Forms" },
+    { id: "sbmCForm", icon: "\uD83D\uDCCB", name: "কাস্টমার ফর্ম" },
+    { id: "sbmCust", icon: "\uD83D\uDDC2\uFE0F", name: "কাস্টমার ডিটেইলস" },
+    { id: "sbmCatsFolder", icon: "\uD83D\uDCC2", name: "All Categories" },
+    { id: "sbmNtf", icon: "\uD83D\uDD14", name: "Notifications" },
+    { id: "sbmShare", icon: "\u2197\uFE0F", name: "Share" },
+    { id: "sbmTheme", icon: "\uD83C\uDF19", name: "Theme" },
+    { id: "sbmChk", icon: "\u2B06\uFE0F", name: "Version / Update" },
+    { id: "sbmMe", icon: "\uD83D\uDC64", name: "Account" }
+  ];
+  var wrap = $("dsePopWrap"), list = $("dsePopList"), title = $("dsePopTitle");
+  if (!wrap || !list) return;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function(c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function openPopup(kind, push) {
+    var rows = [], k = 0;
+    if (kind === "cats") {
+      if (title) title.textContent = "All Categories";
+      document.querySelectorAll("#nav button").forEach(function(b) {
+        if (b.dataset.id === "calc" || b.dataset.id === "all") return;
+        var sp = b.querySelector("span"), m = b.querySelector("small"), col = COL[k++ % COL.length];
+        rows.push({ id: b.dataset.id, html: '<button type="button" class="dse-pop-row" data-id="' + esc(b.dataset.id) + '"><span class="dse-pop-ib"><i class="sbm-pr" style="background:' + col + ";box-shadow:0 0 8px " + col + '"></i></span><span class="dse-pop-t">' + esc((sp || b).textContent) + "</span>" + (m ? '<span class="dse-pop-n">' + esc(m.textContent) + "</span>" : "") + '<span style="opacity:.6">›</span></button>' });
+      });
+    } else if (kind === "menu") {
+      if (title) title.textContent = "মেনু";
+      var items = MENU.slice();
+      items.forEach(function(t) { rows.push({ target: t.id, html: '<button type="button" class="dse-pop-row"><span class="dse-pop-ib">' + t.icon + '</span><span class="dse-pop-t">' + esc(t.name) + '</span><span style="opacity:.6">›</span></button>' }); });
+    } else {
+      kind = "tools";
+      if (title) title.textContent = "Tools";
+      TOOLS.forEach(function(t) { rows.push({ app: t.app, html: '<button type="button" class="dse-pop-row"><span class="dse-pop-ib">' + t.icon + '</span><span class="dse-pop-t">' + esc(t.name) + '</span><span style="opacity:.6">›</span></button>' }); });
+    }
+    list.innerHTML = rows.map(function(r) { return r.html; }).join("");
+    var btns = list.querySelectorAll(".dse-pop-row");
+    btns.forEach(function(b, idx) {
+      b.onclick = function() {
+        var r = rows[idx];
+        closePopup(false); // hide only; the navigation below pushes its own entry
+        if (kind === "cats") {
+          var t = document.querySelector('#nav button[data-id="' + r.id + '"]');
+          if (t) t.click();
+        } else if (kind === "menu") {
+          var m = $(r.target);
+          if (m) m.click();
+        } else if (window.DSE_GO) {
+          window.DSE_GO(r.app);
+        }
+      };
+    });
+    wrap.classList.add("open");
+    if (push !== false && window.DSE_HIST_PUSH) window.DSE_HIST_PUSH("popup:" + kind);
+  }
+  function closePopup(popEntry) {
+    if (!wrap) return;
+    wrap.classList.remove("open");
+    if (popEntry) {
+      var st = null; try { st = history.state && history.state.app; } catch (e) {}
+      if (st && st.indexOf("popup:") === 0) { try { history.back(); } catch (e) {} }
+    }
+  }
+  window.DSE_POPUP_OPEN = openPopup;
+  window.DSE_POPUP_CLOSE = closePopup;
+  var x = $("dsePopX");
+  if (x) x.onclick = function() { closePopup(true); };
+  wrap.addEventListener("click", function(e) { if (e.target === wrap) closePopup(true); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && wrap.classList.contains("open")) closePopup(true); });
+  var ms = $("menuSide");
+  if (ms) ms.onclick = function() { if (window.DSE_POPUP_OPEN) window.DSE_POPUP_OPEN("tools"); }; /* SLIDE POPUP FULLSCREEN: side bar pops up */
+})();
 
+
+
+
+
+/* ===== HOME VIDEO SWAP (2026-12-21, main v2.1.8): side-button drawer
+   lists the 11 tools; homepage video plays once to the final DSE logo,
+   restarts on return, menus stay usable while it plays. ===== */
+(function() {
+  var $ = function(i) { return document.getElementById(i); };
+  var TOOLS = [
+    ["limit", "\uD83D\uDCB3", "Limit Finder"], ["dbr", "\uD83D\uDCCA", "DBR"],
+    ["comm", "\uD83D\uDCB0", "Commission"], ["report", "\uD83D\uDCCB", "Eligibility Report"],
+    ["age", "\uD83C\uDF82", "Age"], ["cards", "\uD83E\uDEAA", "Cards"],
+    ["emi", "\uD83C\uDFE6", "EMI"], ["dps", "\uD83D\uDCC8", "DPS"],
+    ["fdr", "\uD83C\uDFDB\uFE0F", "FDR"], ["pct", "\uFF05", "Percent"],
+    ["basic", "\uD83E\uDDEE", "Calculator"]
+  ];
+  var menu = $("sbmMenu");
+  if (menu) {
+    TOOLS.forEach(function(t) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "sbm-row sbm-tool"; b.setAttribute("data-app", t[0]);
+      b.innerHTML = '<span class="sbm-ib">' + t[1] + '</span><span class="sbm-t">' + t[2] + '</span><span style="opacity:.6">›</span>';
+      b.onclick = function() {
+        document.body.classList.remove("open");
+        if (window.DSE_GO) window.DSE_GO(t[0]);
+      };
+      menu.appendChild(b);
+    });
+  }
+  function markTools() {
+    var vl = $("sbmVl"); if (vl) vl.textContent = "Menu";
+    var on = document.querySelector(".switcher .sw-b.on");
+    var app = document.body.classList.contains("home-mode") ? "" : (on ? on.getAttribute("data-app") : "");
+    document.querySelectorAll(".sbm-tool").forEach(function(b) {
+      b.classList.toggle("on", b.getAttribute("data-app") === app);
+    });
+  }
+  function setDate() {
+    var d = $("homeDate"); if (!d) return;
+    try { d.textContent = new Date().toLocaleDateString("bn-BD", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { d.textContent = new Date().toDateString(); }
+  }
+  var v = $("homeVideo"), wrap = $("homeVideoWrap");
+  var reduced = false;
+  try { reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  function gateShown() { var g = $("gate"); return !!(g && g.classList.contains("show")); }
+  function onHome() { return document.body.classList.contains("home-mode") && !gateShown(); }
+  function playFromStart() {
+    if (!v) return;
+    setDate();
+    try {
+      v.muted = true;
+      if (reduced) {
+        var seekEnd = function() { try { v.currentTime = Math.max(0, (v.duration || 48) - 0.1); v.pause(); } catch (e) {} };
+        if (v.readyState >= 1) seekEnd(); else v.addEventListener("loadedmetadata", seekEnd, { once: true });
+        return;
+      }
+      v.currentTime = 0;
+      var p = v.play();
+      if (p && p.catch) p.catch(function() { /* tap the video to play */ });
+    } catch (e) {}
+  }
+  if (v) {
+    v.muted = true;
+    v.addEventListener("error", function() { document.body.classList.add("home-video-failed"); }, true);
+    v.addEventListener("ended", function() { try { v.pause(); } catch (e) {} });
+    if (wrap) wrap.addEventListener("click", function() {
+      try {
+        if (v.paused || v.ended) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function() {}); }
+        else v.pause();
+      } catch (e) {}
+    });
+  }
+  var wasOpen = document.body.classList.contains("open");
+  var wasHome = onHome();
+  new MutationObserver(function() {
+    var open = document.body.classList.contains("open");
+    if (open && !wasOpen) {
+      markTools();
+      var st = null; try { st = history.state && history.state.app; } catch (e) {}
+      if (st !== "drawer" && window.DSE_HIST_PUSH) window.DSE_HIST_PUSH("drawer");
+    }
+    wasOpen = open;
+    var home = onHome();
+    if (home && !wasHome) playFromStart();
+    if (!home && wasHome && v) { try { v.pause(); } catch (e) {} }
+    wasHome = home;
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  var gate = $("gate");
+  if (gate) new MutationObserver(function() {
+    var home = onHome();
+    if (home && !wasHome) playFromStart();
+    if (!home && wasHome && v) { try { v.pause(); } catch (e) {} }
+    wasHome = home;
+  }).observe(gate, { attributes: true, attributeFilter: ["class"] });
+  setDate();
+  if (wasHome) playFromStart();
+})();
+
+
+/* ===== SLIDE POPUP FULLSCREEN (2026-12-21, main v2.1.8): the slide
+   drawer holds the former side-menu options in order (language row kept
+   in the drawer, after Share); tools were removed from the drawer and
+   live in the side-button popup. ===== */
+(function() {
+  var $ = function(i) { return document.getElementById(i); };
+  document.querySelectorAll(".sbm-tool").forEach(function(b) { b.remove(); });
+  var inner = document.querySelector(".sbm-in");
+  if (inner) {
+    var order = ["sbmTg", "sbmSearch", "sbmDocs", "sbmForms", "sbmCForm",
+      "sbmCust", "sbmCatsFolder", "sbmNtf", "sbmShare", "sbmLang",
+      "sbmTheme"];
+    order.forEach(function(id) { var el = $(id); if (el) inner.appendChild(el); });
+    var ver = inner.querySelector(".sbm-ver"); if (ver) inner.appendChild(ver);
+    ["sbmMe"].forEach(function(id) { var el = $(id); if (el) inner.appendChild(el); });
+  }
+  function roleRow() {
+    var vl = $("sbmVl"); if (vl) vl.textContent = "Menu";
+  }
+  roleRow();
+  new MutationObserver(roleRow).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  var gate = $("gate");
+  if (gate) new MutationObserver(roleRow).observe(gate, { attributes: true, attributeFilter: ["class"] });
+})();
 
 /* ===== Cards — AB Bank credit & debit cards (v2.1.5) ===== */
 (function () {
@@ -3532,6 +4129,18 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
 
 
 
+/* ===== Customer Form — Chrome Custom Tab in-app (v2.1.7) ===== */
+(function () {
+  var URL = "https://docs.google.com/forms/d/1LBFvtjKMT0cq8AkoILecusTJnUNR_sVVJ-pJdM6k_yw/viewform";
+  function open() {
+    try {
+      if (window.DSEShare && DSEShare.openCustomTab) { DSEShare.openCustomTab(URL); return; }
+    } catch (e) {}
+    try { window.open(URL, "_blank"); } catch (e2) {}
+  }
+  window.DSE_CFORM_OPEN = open;
+  window.DSE_CFORM_REFRESH = function () {};
+})();
 /* ===== Forms — AB Bank forms (v2.1.6) ===== */
 (function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -4143,6 +4752,718 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   var v = document.getElementById("ntfView");
   if (v) v.addEventListener("click", function (e) { if (e.target === v) ntfClose(); });
   fbNtfBadge();
+})();
+</script>
+<script>
+/* ===== Customer Form (native) + Customer Details folder (test build) =====
+   No sample customers. The old Google Form / Sheet path stays for ADMIN
+   only; general users get everything inside the app (no Sheet button,
+   no Sheet wording). Role comes from localStorage "acct". The 39 questions below are
+   reproduced EXACTLY (order, wording, options) from his AB Bank
+   Customer Details Form. Submissions are stored in Firebase under a
+   TEST-ONLY path cust_test/<accountKey>/<pushId>; the list reads only
+   the current account's path, so every account (admin included) sees
+   only its own customers. Account identity comes from localStorage
+   "acct" (name/role/email), never a global from another IIFE. */
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var QUESTIONS = [{"label": "Customer's Name:", "kind": 0, "options": []}, {"label": "Marital Status:", "kind": 4, "options": ["Married", "Single"]}, {"label": "Customer's Email:", "kind": 0, "options": []}, {"label": "Customer's Phone :", "kind": 0, "options": []}, {"label": "Father's Phone:", "kind": 0, "options": []}, {"label": "Your Father's Last Occupation:", "kind": 4, "options": ["Business", "Service", "Others"]}, {"label": "Mother'S Phone:", "kind": 0, "options": []}, {"label": "Mother'S Occupation", "kind": 0, "options": []}, {"label": "Your Education:", "kind": 4, "options": ["HSC", "Honours", "Master's"]}, {"label": "Last Educational Institution:", "kind": 0, "options": []}, {"label": "Spouse Name:", "kind": 0, "options": []}, {"label": "Spouse Mobile:", "kind": 0, "options": []}, {"label": "Spouse profession:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address:", "kind": 0, "options": []}, {"label": "Duration in Present Address:", "kind": 0, "options": []}, {"label": "Loan Details: Type Bank Name and EMI Amount only.", "kind": 1, "options": []}, {"label": "Card Details: Type Bank Name and Card Limit.", "kind": 1, "options": []}, {"label": "Your Bank Account Number", "kind": 0, "options": []}, {"label": "Reference:1,", "kind": 2, "options": ["আপনার রিলেটিভ থেকে একজনকে রেফারেন্স দিবেন"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}, {"label": "Reference: 2,", "kind": 2, "options": ["আপনার যে কোন একজন কলিগ"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}];
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function acct() { try { return JSON.parse(localStorage.getItem("acct") || "{}") || {}; } catch (e) { return {}; } }
+  function isAdminCust() { return acct().role === "admin"; }
+  function refreshSheetButtons() {
+    var adm = isAdminCust();
+    ["custOldForm", "custOldForm2"].forEach(function (id) {
+      var b = $(id); if (b) b.style.display = adm ? "" : "none";
+    });
+    var note = $("custFormNote");
+    if (note) note.textContent = adm
+      ? "সব তথ্য দিন। জমা দিলে তথ্য অ্যাপেই আপনার নিজের অ্যাকাউন্টে জমা হবে, Google Sheet-এ যাবে না। Sheet-এ পাঠাতে হলে নিচের পুরনো Google ফর্ম ব্যবহার করুন। ইন্টারনেট লাগবে।"
+      : "সব তথ্য দিন। জমা দিলে তথ্য অ্যাপেই আপনার নিজের অ্যাকাউন্টে জমা হবে। ইন্টারনেট লাগবে।";
+  }
+  function hashStr(str) {
+    if (typeof window !== "undefined" && window.abHash) return window.abHash(str);
+    var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+    return String(h >>> 0);
+  }
+  function accountKey() {
+    var a = acct();
+    var email = String(a.email || "").trim().toLowerCase();
+    if (email) return "u_" + hashStr("CUSTTEST|" + email);
+    var name = String(a.name || "").trim().toLowerCase();
+    var dev = ""; try { dev = localStorage.getItem("dev_id") || ""; } catch (e) {}
+    if (name && dev) return "u_" + hashStr("CUSTTEST|" + name + "|" + dev);
+    return "";
+  }
+  function bnNum(x) { var bn = "০১২৩৪৫৬৭৮৯"; return String(x).split("").map(function (c) { return bn[+c] || c; }).join(""); }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return bnNum(String(d.getDate()).padStart(2, "0")) + "/" + bnNum(String(d.getMonth() + 1).padStart(2, "0")) + "/" + bnNum(d.getFullYear());
+  }
+  function fmtTime(ts) {
+    var d = new Date(ts), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    var per = h < 5 ? "রাত" : h < 12 ? "সকাল" : h < 16 ? "দুপুর" : h < 19 ? "বিকাল" : "রাত";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return per + " " + bnNum(h12) + ":" + bnNum(m);
+  }
+  var rows = [], cur = null, openDates = {}, formBuilt = false, delArmId = null, fuView = false, fuFilter = "all";
+  function fbReady() {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var to = setTimeout(function () { if (!done) { done = true; reject(new Error("timeout")); } }, 10000);
+      function ok() { if (!done) { done = true; clearTimeout(to); resolve(); } }
+      function bad(e) { if (!done) { done = true; clearTimeout(to); reject(e || new Error("firebase")); } }
+      try {
+        if (typeof fbInit !== "function" || !fbInit()) return bad(new Error("firebase-unavailable"));
+        var p = (typeof FB_AUTH_P !== "undefined") ? FB_AUTH_P : null;
+        if (p && p.then) p.then(ok, bad); else ok();
+      } catch (e) { bad(e); }
+    });
+  }
+  function setMsg(t) { var m = $("custMsg"); if (m) m.textContent = t || ""; }
+  function load() {
+    var list = $("custList"); if (!list) return Promise.resolve();
+    var key = accountKey();
+    if (!key) {
+      rows = [];
+      list.innerHTML = '<div class="doc-empty">আগে নিজের অ্যাকাউন্টে লগইন করুন। লগইন ছাড়া কাস্টমারের তথ্য দেখা বা জমা দেওয়া যাবে না।</div>';
+      setMsg("");
+      return Promise.resolve();
+    }
+    list.innerHTML = '<div class="doc-empty">লোড হচ্ছে…</div>';
+    setMsg("");
+    return fbReady().then(function () {
+      return fbRef("cust_test/" + key).once("value");
+    }).then(function (snap) {
+      var val = snap ? snap.val() : null, out = [];
+      if (val) Object.keys(val).forEach(function (id) {
+        var r = val[id] || {};
+        var rec = { id: id, at: +r.at || 0, answers: Array.isArray(r.answers) ? r.answers : [], note: r.note || "", status: r.status || "New", followUpDate: r.followUpDate || "" };
+        var loc = fuLocal(id); if (loc) { rec.status = loc.status || rec.status; rec.followUpDate = loc.followUpDate || ""; if (loc.note != null) rec.note = loc.note; }
+        out.push(rec);
+      });
+      out.sort(function (a, b) { return a.at - b.at; });
+      rows = out;
+      render();
+    }).catch(function () {
+      rows = [];
+      list.innerHTML = '<div class="doc-empty">ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না, তাই কাস্টমারের তথ্য লোড করা যায়নি। ইন্টারনেট চালু করে আবার এই ফোল্ডারে আসুন।</div>';
+    });
+  }
+  function fuStatus(c) { var v = c && c.status; return ["New", "Pending", "Approved", "Rejected"].indexOf(v) >= 0 ? v : "New"; }
+  function fuDate(c) { var v = c && c.followUpDate; return /^\d{4}-\d{2}-\d{2}$/.test(v || "") ? v : ""; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fuActive(c) { var st = fuStatus(c); return st === "New" || st === "Pending"; }
+  function fuDue(c, today) { return fuActive(c) && !!fuDate(c) && fuDate(c) <= (today || todayISO()); }
+  function fuLabel(c, today) {
+    today = today || todayISO(); var d = fuDate(c);
+    if (!d) return "তারিখ নেই";
+    if (fuActive(c) && d < today) return "বাকি আছে";
+    if (fuActive(c) && d === today) return "আজ ফলো-আপ";
+    return "পরবর্তী ফলো-আপ";
+  }
+  function fuCounts(list, today) {
+    today = today || todayISO(); var due = 0, pend = 0, appr = 0;
+    (list || rows).forEach(function (c) { if (fuDue(c, today)) due++; if (fuStatus(c) === "Pending") pend++; if (fuStatus(c) === "Approved") appr++; });
+    return { due: due, pending: pend, approved: appr };
+  }
+  function fuSort(list) {
+    return list.slice().sort(function (a, b) {
+      var aa = fuActive(a) ? 0 : 1, bb = fuActive(b) ? 0 : 1;
+      if (aa !== bb) return aa - bb;
+      var da = fuDate(a), db = fuDate(b);
+      if (aa === 0) { if (!!da !== !!db) return da ? -1 : 1; if (da !== db) return da < db ? -1 : 1; }
+      return (a.at || 0) - (b.at || 0);
+    });
+  }
+  function fuFilterRows(list, f, today) {
+    today = today || todayISO();
+    var out = (list || rows).filter(function (c) {
+      if (f === "due") return fuDue(c, today);
+      if (f === "Pending" || f === "Approved" || f === "Rejected") return fuStatus(c) === f;
+      return true;
+    });
+    return fuSort(out);
+  }
+  function fuLocal(id) { try { return JSON.parse(localStorage.getItem("cust_fu_" + id) || "null"); } catch (e) { return null; } }
+  function custName(c) { return (c.answers && c.answers[0]) || "কাস্টমার"; }
+  function custPhone(c) { return (c.answers && c.answers[3]) || ""; }
+  function renderCounts() {
+    var c = fuCounts(rows);
+    var d = $("custCntDue"), p = $("custCntPend"), a = $("custCntAppr");
+    if (d) d.textContent = bnNum(c.due); if (p) p.textContent = bnNum(c.pending); if (a) a.textContent = bnNum(c.approved);
+    var td = $("custTabDate"), tf = $("custTabFu"), fl = $("custFuFilters");
+    if (td) td.classList.toggle("on", !fuView); if (tf) tf.classList.toggle("on", fuView);
+    if (fl) fl.style.display = fuView ? "" : "none";
+    if (fl) fl.querySelectorAll("[data-fu]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-fu") === fuFilter); });
+  }
+  function renderFu(list) {
+    var items = fuFilterRows(rows, fuFilter);
+    if (!items.length) { list.innerHTML = '<div class="doc-empty">এই তালিকায় কোনো কাস্টমার নেই।</div>'; return; }
+    var today = todayISO();
+    list.innerHTML = '<div class="cust-rows" style="margin-left:0">' + items.map(function (c) {
+      var st = fuStatus(c), d = fuDate(c), note = c.note || "";
+      if (!note) { try { note = localStorage.getItem("cust_note_" + c.id) || ""; } catch (e) {} }
+      var badge = st === "Approved" ? " ok" : (fuDue(c, today) ? " due" : "");
+      return '<button type="button" class="cust-row" data-cust="' + esc(c.id) + '"><span class="cust-t">📁 ' + esc(custName(c)) +
+        '<span class="cust-fu-meta">' + esc(custPhone(c)) + (custPhone(c) ? " • " : "") + esc(fmtDate(c.at)) + ", " + esc(fmtTime(c.at)) + '</span>' +
+        '<span class="cust-fu-meta"><span class="cust-badge' + badge + '">' + esc(st) + '</span> ' + esc(fuLabel(c, today)) + (d ? " — " + esc(d) : "") + '</span>' +
+        (note ? '<span class="cust-fu-meta">নোট: ' + esc(note) + '</span>' : "") +
+        '</span></button>';
+    }).join("") + '</div>';
+    list.querySelectorAll("[data-cust]").forEach(function (el) {
+      el.onclick = function () { var id = el.getAttribute("data-cust"); var c = rows.filter(function (x) { return x.id === id; })[0]; if (c) openDetail(c); };
+    });
+  }
+  function render() {
+    var list = $("custList"); if (!list) return;
+    renderCounts();
+    if (fuView) { if (!rows.length) { list.innerHTML = '<div class="doc-empty">এখনো কোনো কাস্টমার জমা হয়নি। উপরের বোতামে চেপে ফর্ম পূরণ করুন।</div>'; return; } renderFu(list); return; }
+    if (!rows.length) {
+      list.innerHTML = '<div class="doc-empty">এখনো কোনো কাস্টমার জমা হয়নি। উপরের বোতামে চেপে ফর্ম পূরণ করুন।</div>';
+      return;
+    }
+    var groups = [], seen = {};
+    rows.forEach(function (c) {
+      var d = new Date(c.at);
+      var k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      if (!seen[k]) { seen[k] = { key: k, label: fmtDate(c.at), items: [] }; groups.push(seen[k]); }
+      seen[k].items.push(c);
+    });
+    groups.sort(function (a, b) { return b.items[0].at - a.items[0].at; });
+    list.innerHTML = groups.map(function (g, gi) {
+      var open = openDates[g.key] !== false;
+      var h = '<button type="button" class="cust-date" data-date="' + esc(g.key) + '"><span style="flex:1">📁 ' + esc(g.label) + '</span><span class="cust-time">' + bnNum(g.items.length) + ' জন ' + (open ? "▾" : "▸") + '</span></button>';
+      if (open) {
+        h += '<div class="cust-rows">' + g.items.map(function (c) {
+          return '<button type="button" class="cust-row" data-cust="' + esc(c.id) + '"><span class="cust-t">📁 ' + esc(custName(c)) + '<small>' + esc(custPhone(c)) + '</small></span><span class="cust-time">' + esc(fmtTime(c.at)) + '</span></button>';
+        }).join("") + '</div>';
+      }
+      return h;
+    }).join("");
+    list.querySelectorAll("[data-date]").forEach(function (el) {
+      el.onclick = function () { var k = el.getAttribute("data-date"); openDates[k] = openDates[k] === false; render(); };
+    });
+    list.querySelectorAll("[data-cust]").forEach(function (el) {
+      el.onclick = function () {
+        var id = el.getAttribute("data-cust");
+        var c = rows.filter(function (x) { return x.id === id; })[0];
+        if (c) openDetail(c);
+      };
+    });
+  }
+  function detailLines(c) {
+    var lines = ["তারিখ: " + fmtDate(c.at) + ", " + fmtTime(c.at), "Status: " + fuStatus(c) + (fuDate(c) ? " • পরবর্তী ফলো-আপ: " + fuDate(c) : "")];
+    QUESTIONS.forEach(function (q, i) { lines.push(q.label + " " + ((c.answers && c.answers[i]) || "—")); });
+    return lines;
+  }
+  function detailText(c) {
+    var note = c.note || "";
+    if (!note) { try { note = localStorage.getItem("cust_note_" + c.id) || ""; } catch (e) {} }
+    return "কাস্টমার ডিটেইলস\n" + detailLines(c).join("\n") + (note ? "\nনোট: " + note : "") + "\n— DSE Helper";
+  }
+  function resetDelete() {
+    delArmId = null;
+    var b = $("custDelete");
+    if (b) { b.disabled = false; b.classList.remove("arm"); b.textContent = "হিস্টোরি ডিলিট করুন"; }
+    var m = $("custDelMsg"); if (m) m.textContent = "";
+  }
+  function openDetail(c) {
+    cur = c;
+    resetDelete();
+    $("custPopTitle").textContent = custName(c);
+    $("custPopBody").innerHTML = detailLines(c).map(function (ln, i) {
+      return i === 0 ? "<b>" + esc(ln) + "</b>" : esc(ln);
+    }).join("<br>");
+    var note = c.note || "";
+    if (!note) { try { note = localStorage.getItem("cust_note_" + c.id) || ""; } catch (e) {} }
+    $("custNote").value = note;
+    var stEl = $("custStatus"); if (stEl) stEl.value = fuStatus(c);
+    var fdEl = $("custFuDate"); if (fdEl) fdEl.value = fuDate(c);
+    $("custNoteMsg").textContent = "";
+    $("custPopWrap").classList.add("open");
+    if (window.DSE_HIST_PUSH) window.DSE_HIST_PUSH("popup:cust");
+  }
+  function closeDetail(popEntry) {
+    delArmId = null;
+    var w = $("custPopWrap"); if (!w) return;
+    w.classList.remove("open");
+    if (popEntry) {
+      var st = null; try { st = history.state && history.state.app; } catch (e) {}
+      if (st === "popup:cust") { try { history.back(); } catch (e) {} }
+    }
+  }
+  /* A4 page: 210 x 297 mm = 595.28 x 841.89 pt. Canvas 794 x 1123 px
+     is A4 at 96 dpi; margin 54 px = about 40 pt on every side. */
+  var PDF_PAGE_W = 595.28, PDF_PAGE_H = 841.89;
+  function makePdf(c) {
+    var raw = detailText(c).split("\n"), lines = [];
+    var cv0 = document.createElement("canvas"), x0 = cv0.getContext("2d");
+    x0.font = "20px sans-serif";
+    raw.forEach(function (ln) {
+      var words = String(ln).split(" "), line = "";
+      words.forEach(function (w) {
+        var t = line ? line + " " + w : w;
+        if (x0.measureText(t).width > 686 && line) { lines.push(line); line = w; } else line = t;
+      });
+      lines.push(line);
+    });
+    var perPage = 26, pages = [];
+    for (var i = 0; i < lines.length; i += perPage) pages.push(lines.slice(i, i + perPage));
+    if (!pages.length) pages.push([]);
+    var images = pages.map(function (pageLines, pi) {
+      var cv = document.createElement("canvas"); cv.width = 794; cv.height = 1123;
+      var x = cv.getContext("2d");
+      x.fillStyle = "#ffffff"; x.fillRect(0, 0, 794, 1123);
+      x.fillStyle = "#12201f";
+      var y = 76;
+      if (pi === 0) {
+        x.font = "bold 30px sans-serif"; x.fillText("Customer Details", 54, y); y += 42;
+        x.font = "18px sans-serif"; x.fillText(custName(c) + "  |  " + fmtDate(c.at) + ", " + fmtTime(c.at), 54, y); y += 40;
+      }
+      x.font = "20px sans-serif";
+      pageLines.forEach(function (ln) { x.fillText(ln, 54, y); y += 34; });
+      x.font = "16px sans-serif"; x.fillStyle = "#5d6e6c";
+      var pn = "Page " + (pi + 1) + " of " + pages.length;
+      x.fillText(pn, (794 - x.measureText(pn).width) / 2, 1082);
+      var jpg = cv.toDataURL("image/jpeg", 0.92);
+      return atob(jpg.split(",")[1]);
+    });
+    var n = images.length, objs = {}, next = 3, pageIds = [], imgIds = [];
+    images.forEach(function () { pageIds.push(next++); imgIds.push(next++); });
+    var contentId = next++;
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [" + pageIds.map(function (id) { return id + " 0 R"; }).join(" ") + "] /Count " + n + " >>";
+    pageIds.forEach(function (pid, i) {
+      objs[pid] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PDF_PAGE_W + " " + PDF_PAGE_H + "] /Resources << /XObject << /Im0 " + imgIds[i] + " 0 R >> >> /Contents " + contentId + " 0 R >>";
+    });
+    var pdf = "%PDF-1.4\n", offsets = {};
+    function addObj(id, body) { offsets[id] = pdf.length; pdf += id + " 0 obj\n" + body + "\nendobj\n"; }
+    addObj(1, objs[1]); addObj(2, objs[2]);
+    pageIds.forEach(function (pid, i) {
+      addObj(pid, objs[pid]);
+      var bin = images[i];
+      offsets[imgIds[i]] = pdf.length;
+      pdf += imgIds[i] + " 0 obj\n<< /Type /XObject /Subtype /Image /Width 794 /Height 1123 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bin.length + " >>\nstream\n" + bin + "\nendstream\nendobj\n";
+    });
+    var content = "q " + PDF_PAGE_W + " 0 0 " + PDF_PAGE_H + " 0 0 cm /Im0 Do Q";
+    /* one content stream per page would be ideal; reuse Im0 name per page via separate contents */
+    addObj(contentId, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    var total = contentId, xref = pdf.length;
+    pdf += "xref\n0 " + (total + 1) + "\n0000000000 65535 f \n";
+    for (var i = 1; i <= total; i++) pdf += String(offsets[i] || 0).padStart(10, "0") + " 00000 n \n";
+    pdf += "trailer\n<< /Size " + (total + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    var b64 = "", CH = 8190; /* multiple of 3: chunked btoa stays valid base64 */
+    for (var j = 0; j < pdf.length; j += CH) b64 += btoa(pdf.slice(j, j + CH));
+    return "data:application/pdf;base64," + b64;
+  }
+  function buildForm() {
+    if (formBuilt) return;
+    formBuilt = true;
+    var wrap = $("custFields");
+    wrap.innerHTML = QUESTIONS.map(function (q, i) {
+      var field = "";
+      if (q.kind === 4) {
+        field = '<select class="cust-in" id="cq' + i + '"><option value="">বেছে নিন</option>' +
+          q.options.map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + "</select>";
+      } else if (q.kind === 1) {
+        field = '<textarea class="cust-in" id="cq' + i + '" rows="2" placeholder="উত্তর লিখুন"></textarea>';
+      } else if (q.kind === 2) {
+        field = q.options.map(function (o) {
+          return '<label class="cust-radio"><input type="radio" name="cq' + i + '" value="' + esc(o) + '"><span>' + esc(o) + "</span></label>";
+        }).join("");
+      } else {
+        field = '<input class="cust-in" id="cq' + i + '" type="text" placeholder="উত্তর লিখুন">';
+      }
+      return '<div class="cust-q" data-q="' + i + '"><label>' + esc(q.label) + ' <span class="req">*</span></label>' + field + "</div>";
+    }).join("");
+  }
+  function fieldValue(i) {
+    var q = QUESTIONS[i];
+    if (q.kind === 2) {
+      var r = document.querySelector('input[name="cq' + i + '"]:checked');
+      return r ? r.value : "";
+    }
+    var el = $("cq" + i);
+    return el ? String(el.value || "").trim() : "";
+  }
+  function clearForm() {
+    QUESTIONS.forEach(function (q, i) {
+      if (q.kind === 2) {
+        document.querySelectorAll('input[name="cq' + i + '"]').forEach(function (r) { r.checked = false; });
+      } else { var el = $("cq" + i); if (el) el.value = ""; }
+      var box = document.querySelector('.cust-q[data-q="' + i + '"]');
+      if (box) box.classList.remove("err");
+    });
+    var err = $("custFormErr"); if (err) err.style.display = "none";
+  }
+  function showList() {
+    refreshSheetButtons();
+    var lw = $("custListWrap"), fw = $("custFormWrap");
+    if (lw) lw.style.display = "";
+    if (fw) fw.style.display = "none";
+  }
+  function showForm(push) {
+    buildForm();
+    refreshSheetButtons();
+    var lw = $("custListWrap"), fw = $("custFormWrap");
+    if (lw) lw.style.display = "none";
+    if (fw) fw.style.display = "";
+    window.scrollTo(0, 0);
+    if (push !== false && window.DSE_HIST_PUSH) window.DSE_HIST_PUSH("popup:custform");
+  }
+  function goCust(form) {
+    document.body.classList.remove("open");
+    if (window.DSE_GO) window.DSE_GO("cust");
+    var cc = $("cur"); if (cc) cc.textContent = "কাস্টমার ডিটেইলস";
+    if (form) showForm(true); else { showList(); load(); }
+  }
+  function submit() {
+    var answers = [], missing = [];
+    QUESTIONS.forEach(function (q, i) {
+      var v = fieldValue(i);
+      answers.push(v);
+      var box = document.querySelector('.cust-q[data-q="' + i + '"]');
+      if (box) box.classList.toggle("err", !v);
+      if (!v) missing.push(i);
+    });
+    var err = $("custFormErr");
+    if (missing.length) {
+      err.style.display = "block";
+      err.textContent = "এই তথ্যগুলো বাকি আছে (" + bnNum(missing.length) + "টি): " +
+        missing.slice(0, 3).map(function (i) { return QUESTIONS[i].label; }).join(", ") + (missing.length > 3 ? "…" : "");
+      var first = document.querySelector('.cust-q[data-q="' + missing[0] + '"]');
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return Promise.resolve(false);
+    }
+    err.style.display = "none";
+    var key = accountKey();
+    if (!key) {
+      err.style.display = "block";
+      err.textContent = "আগে নিজের অ্যাকাউন্টে লগইন করুন। লগইন ছাড়া তথ্য জমা দেওয়া যাবে না।";
+      return Promise.resolve(false);
+    }
+    var btn = $("custSubmit");
+    if (btn) { btn.disabled = true; btn.textContent = "জমা হচ্ছে…"; }
+    var a = acct();
+    var payload = {
+      at: Date.now(), answers: answers, note: "", status: "New", followUpDate: "",
+      byName: a.name || "", byRole: a.role || ""
+    };
+    return fbReady().then(function () {
+      return fbRef("cust_test/" + key).push(payload);
+    }).then(function () {
+      clearForm();
+      showList();
+      setMsg("জমা হয়েছে ✓ আপনার কাস্টমার ডিটেইলসে যোগ হয়েছে।");
+      return load().then(function () { return true; });
+    }).catch(function () {
+      err.style.display = "block";
+      err.textContent = "জমা দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনার লেখা তথ্য ফর্মেই আছে, হারায়নি।";
+      return false;
+    }).then(function (ok) {
+      if (btn) { btn.disabled = false; btn.textContent = "জমা দিন"; }
+      return ok;
+    });
+  }
+  function wire() {
+    buildForm();
+    refreshSheetButtons();
+    /* Live-design entry: the original side-menu row
+       (#sbmCust, under #sbmCForm) opens this view via
+       DSE_CUST_OPEN_ALL; general users tapping #sbmCForm open the
+       in-app form via DSE_CUST_FORM_OPEN. */
+    var add = $("custAdd");
+    if (add) add.onclick = function () { showForm(true); };
+    var back = $("custFormBack");
+    if (back) back.onclick = function () {
+      var st = null; try { st = history.state && history.state.app; } catch (e) {}
+      if (st === "popup:custform") { try { history.back(); return; } catch (e) {} }
+      showList(); load();
+    };
+    ["custOldForm", "custOldForm2"].forEach(function (id) {
+      var b = $(id);
+      if (b) b.onclick = function () { if (!isAdminCust()) return; if (window.DSE_CFORM_OPEN) window.DSE_CFORM_OPEN(); };
+    });
+    var sub = $("custSubmit");
+    if (sub) sub.onclick = function () { submit(); };
+    var x = $("custPopX");
+    if (x) x.onclick = function () { closeDetail(true); };
+    var w = $("custPopWrap");
+    if (w) w.addEventListener("click", function (e) { if (e.target === w) closeDetail(true); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && w && w.classList.contains("open")) closeDetail(true); });
+    window.addEventListener("popstate", function (e) {
+      var st = (e.state && e.state.app) || "";
+      if (st !== "popup:cust") closeDetail(false);
+      if (st === "cust") { showList(); load(); }
+    });
+    var sv = $("custNoteSave");
+    if (sv) sv.onclick = function () {
+      if (!cur) return;
+      var note = $("custNote").value;
+      var stEl = $("custStatus"), fdEl = $("custFuDate");
+      var status = stEl ? stEl.value : fuStatus(cur);
+      var followUpDate = fdEl ? fdEl.value : fuDate(cur);
+      var key = accountKey();
+      function apply() { cur.note = note; cur.status = status; cur.followUpDate = followUpDate; render(); }
+      function localSave(msg) {
+        try { localStorage.setItem("cust_note_" + cur.id, note); localStorage.setItem("cust_fu_" + cur.id, JSON.stringify({ status: status, followUpDate: followUpDate, note: note })); } catch (e) {}
+        apply(); $("custNoteMsg").textContent = msg;
+      }
+      if (!key) { localSave("এই ফোনে সেভ হয়েছে ✓"); return; }
+      fbReady().then(function () {
+        return fbRef("cust_test/" + key + "/" + cur.id).update({ note: note, status: status, followUpDate: followUpDate });
+      }).then(function () {
+        try { localStorage.removeItem("cust_note_" + cur.id); localStorage.removeItem("cust_fu_" + cur.id); } catch (e) {}
+        apply(); $("custNoteMsg").textContent = "সেভ হয়েছে ✓";
+      }).catch(function () { localSave("ইন্টারনেট নেই — এই ফোনে সেভ হয়েছে ✓"); });
+    };
+    var tabD = $("custTabDate"); if (tabD) tabD.onclick = function () { fuView = false; render(); };
+    var tabF = $("custTabFu"); if (tabF) tabF.onclick = function () { fuView = true; render(); };
+    var flt = $("custFuFilters");
+    if (flt) flt.querySelectorAll("[data-fu]").forEach(function (b) { b.onclick = function () { fuFilter = b.getAttribute("data-fu"); fuView = true; render(); }; });
+    var sh = $("custShare");
+    if (sh) sh.onclick = function () {
+      if (!cur) return;
+      var url = makePdf(cur), name = "customer-" + cur.id + ".pdf";
+      if (window.DSEShare && DSEShare.shareFile) DSEShare.shareFile(custName(cur), name, "application/pdf", url);
+      else if (window.DSEShare && DSEShare.downloadFile) DSEShare.downloadFile(name, "application/pdf", url);
+    };
+    var del = $("custDelete");
+    if (del) del.onclick = function () {
+      if (!cur) return;
+      if (delArmId !== cur.id) {
+        delArmId = cur.id;
+        del.classList.add("arm");
+        del.textContent = "নিশ্চিত? আবার চাপলে হিস্টোরি ডিলিট হবে";
+        return;
+      }
+      var key = accountKey(), id = cur.id;
+      if (!key) { var m0 = $("custDelMsg"); if (m0) m0.textContent = "আগে নিজের অ্যাকাউন্টে লগইন করুন।"; resetDelete(); return; }
+      del.disabled = true;
+      del.textContent = "ডিলিট হচ্ছে…";
+      fbReady().then(function () {
+        return fbRef("cust_test/" + key + "/" + id).remove();
+      }).then(function () {
+        try { localStorage.removeItem("cust_note_" + id); localStorage.removeItem("cust_fu_" + id); } catch (e) {}
+        rows = rows.filter(function (x) { return x.id !== id; });
+        cur = null;
+        closeDetail(true);
+        render();
+        setMsg("হিস্টোরি ডিলিট হয়েছে ✓");
+      }).catch(function () {
+        resetDelete();
+        var m = $("custDelMsg");
+        if (m) m.textContent = "ডিলিট করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।";
+      });
+    };
+    var pdf = $("custPdf");
+    if (pdf) pdf.onclick = function () {
+      if (!cur) return;
+      var url = makePdf(cur), name = "customer-" + cur.id + ".pdf";
+      if (window.DSEShare && DSEShare.downloadFile) DSEShare.downloadFile(name, "application/pdf", url);
+      else if (window.DSEShare && DSEShare.shareFile) DSEShare.shareFile(custName(cur), name, "application/pdf", url);
+    };
+    var pr = $("custPrint");
+    if (pr) pr.onclick = function () {
+      if (!cur) return;
+      var url = makePdf(cur), name = "customer-" + cur.id + ".pdf";
+      if (window.DSEShare && DSEShare.shareFile) DSEShare.shareFile(custName(cur), name, "application/pdf", url);
+      else if (window.DSEShare && DSEShare.downloadFile) DSEShare.downloadFile(name, "application/pdf", url);
+    };
+  }
+  window.DSE_CUST_OPEN = function () { showList(); load(); };
+  window.DSE_CUST_OPEN_ALL = function () { goCust(false); };
+  window.DSE_CUST_FORM_OPEN = function () { goCust(true); };
+  window.DSE_CUST_VISIBLE = function () { return rows.slice(); };
+  window.DSE_CUST_QUESTIONS = QUESTIONS;
+  window.DSE_CUST_LOAD = load;
+  window.DSE_CUST_SUBMIT = submit;
+  window.DSE_CUST_KEY = accountKey;
+  window.DSE_CUST_IS_ADMIN = isAdminCust;
+  window.DSE_CUST_REFRESH_SHEET = refreshSheetButtons;
+  window.DSE_CUST_MAKE_PDF = makePdf;
+  window.DSE_CUST_FU = { status: fuStatus, date: fuDate, active: fuActive, due: fuDue, label: fuLabel, counts: fuCounts, sort: fuSort, filter: fuFilterRows, today: todayISO, setView: function (v, f) { fuView = !!v; if (f) fuFilter = f; render(); }, render: render, openDetail: openDetail };
+  window.DSE_CUST_PDF_PAGE = { width: PDF_PAGE_W, height: PDF_PAGE_H };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+})();
+</script>
+
+<script>
+/* ===== 2026-12-21 test: Eligibility Report + FDR Calculator ===== */
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function nf(n) { return new Intl.NumberFormat("en-IN").format(Math.round(n)); }
+  function num(id) { var el = $(id); return el ? (parseFloat(String(el.value).replace(/,/g, "")) || 0) : 0; }
+  function commas(el) { var v = el.value.replace(/[^\d]/g, ""); el.value = v ? nf(+v) : ""; }
+  function shareText(t) {
+    if (window.DSEShare && window.DSEShare.shareLong && typeof abShareBridge === "function") { abShareBridge(t); return; }
+    if (typeof abShare === "function") abShare(t);
+  }
+  function onePagePdf(title, lines) {
+    var cv = document.createElement("canvas"); cv.width = 794; cv.height = 1123;
+    var x = cv.getContext("2d");
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, 794, 1123);
+    x.fillStyle = "#12201f"; var y = 76;
+    x.font = "bold 30px sans-serif"; x.fillText(title, 54, y); y += 48;
+    x.font = "20px sans-serif";
+    lines.forEach(function (ln) {
+      var words = String(ln).split(" "), line = "";
+      words.forEach(function (w) { var t = line ? line + " " + w : w; if (x.measureText(t).width > 686 && line) { x.fillText(line, 54, y); y += 34; line = w; } else line = t; });
+      x.fillText(line, 54, y); y += 34;
+    });
+    x.font = "16px sans-serif"; x.fillStyle = "#5d6e6c";
+    x.fillText("Page 1 of 1", (794 - x.measureText("Page 1 of 1").width) / 2, 1082);
+    var bin = atob(cv.toDataURL("image/jpeg", 0.92).split(",")[1]);
+    var W = 595.28, H = 841.89, pdf = "%PDF-1.4\n", off = {};
+    function add(id, body) { off[id] = pdf.length; pdf += id + " 0 obj\n" + body + "\nendobj\n"; }
+    add(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    add(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    add(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+    off[4] = pdf.length;
+    pdf += "4 0 obj\n<< /Type /XObject /Subtype /Image /Width 794 /Height 1123 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bin.length + " >>\nstream\n" + bin + "\nendstream\nendobj\n";
+    var content = "q " + W + " 0 0 " + H + " 0 0 cm /Im0 Do Q";
+    add(5, "<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream");
+    var xref = pdf.length;
+    pdf += "xref\n0 6\n0000000000 65535 f \n";
+    for (var i = 1; i <= 5; i++) pdf += String(off[i] || 0).padStart(10, "0") + " 00000 n \n";
+    pdf += "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    var b64 = ""; for (var j = 0; j < pdf.length; j += 8190) b64 += btoa(pdf.slice(j, j + 8190));
+    return "data:application/pdf;base64," + b64;
+  }
+  function savePdf(name, url) {
+    if (window.DSEShare && DSEShare.shareFile) DSEShare.shareFile(name, name, "application/pdf", url);
+    else if (window.DSEShare && DSEShare.downloadFile) DSEShare.downloadFile(name, "application/pdf", url);
+    else { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+  }
+
+  /* ---- Eligibility Report ---- */
+  function rpCalc(v) {
+    var total = v.existing + v.proposedEmi;
+    return { total: total, dbr: v.salary ? total / v.salary * 100 : null,
+      remaining: v.salary - total, commission: v.limit * v.rate / 100 };
+  }
+  function rpVals() {
+    return { name: $("rp-name").value.trim(), cat: $("rp-cat").value.trim(),
+      salary: num("rp-sal"), existing: num("rp-ex"), limit: num("rp-lim"),
+      proposedEmi: num("rp-emi"), rate: num("rp-rate") };
+  }
+  function rpRender() {
+    var v = rpVals(), r = rpCalc(v);
+    $("rp-dbr").textContent = r.dbr == null ? "–" : (Math.round(r.dbr * 100) / 100) + "%";
+    $("rp-rem").textContent = v.salary ? "BDT " + nf(r.remaining) : "–";
+    $("rp-tot").textContent = "BDT " + nf(r.total);
+    $("rp-comm").textContent = "BDT " + nf(r.commission);
+    $("rp-sum").textContent = "Proposed Limit BDT " + nf(v.limit) + " • Proposed EMI BDT " + nf(v.proposedEmi) + " • Existing EMI BDT " + nf(v.existing);
+    return { v: v, r: r };
+  }
+  function rpLines() {
+    var o = rpRender(), v = o.v, r = o.r;
+    return ["Eligibility Report — DSE Helper",
+      "Customer: " + (v.name || "—"), "Category / Profession: " + (v.cat || "—"),
+      "Monthly Salary: BDT " + nf(v.salary), "Existing EMI: BDT " + nf(v.existing),
+      "Proposed Limit: BDT " + nf(v.limit), "Proposed EMI: BDT " + nf(v.proposedEmi),
+      "Total EMI: BDT " + nf(r.total),
+      "DBR: " + (r.dbr == null ? "—" : (Math.round(r.dbr * 100) / 100) + "%"),
+      "Remaining Income: BDT " + nf(r.remaining),
+      "Commission Rate: " + v.rate + "%", "Estimated Commission: BDT " + nf(r.commission),
+      "এটি শুধু একটি সারসংক্ষেপ (summary)। চূড়ান্ত সিদ্ধান্ত ব্যাংকের নীতি ও যাচাইয়ের ওপর নির্ভর করবে।",
+      "— DSE Helper"];
+  }
+  ["rp-name", "rp-cat", "rp-rate"].forEach(function (id) { $(id).addEventListener("input", rpRender); });
+  ["rp-sal", "rp-ex", "rp-lim", "rp-emi"].forEach(function (id) {
+    $(id).addEventListener("input", function () { commas(this); rpRender(); });
+  });
+  $("rp-prefill").onclick = function () {
+    /* Unambiguous DBR-tool values only; fills only when source > 0,
+       everything stays manually editable afterwards. */
+    var loanMode = $("f-ploan") && $("f-ploan").style.display !== "none";
+    var salary = num("salary") || num("sal");
+    var existing = num("loan") + (loanMode ? 0 : Math.round(num("exc") * 0.03));
+    var limit = num("prc");
+    var pEmi = loanMode ? num("ploan") : Math.round(limit * 0.03);
+    if (salary > 0) $("rp-sal").value = nf(salary);
+    if (existing > 0) $("rp-ex").value = nf(existing);
+    if (limit > 0) $("rp-lim").value = nf(limit);
+    if (pEmi > 0) $("rp-emi").value = nf(pEmi);
+    rpRender();
+  };
+  $("rp-share").onclick = function () { shareText(rpLines().join("\n")); };
+  $("rp-pdf").onclick = function () { savePdf("eligibility-report.pdf", onePagePdf("Eligibility Report", rpLines().slice(1))); };
+  $("rp-reset").onclick = function () {
+    ["rp-name", "rp-cat", "rp-sal", "rp-ex", "rp-lim", "rp-emi", "rp-rate"].forEach(function (id) { $(id).value = ""; });
+    rpRender();
+  };
+  rpRender();
+
+  /* ---- FDR Calculator ---- */
+  var fdMode = "maturity";
+  function fdCalc(v) {
+    var r = v.rate / 100, gross;
+    if (v.mode === "quarterly") gross = v.deposit * (Math.pow(1 + r / 4, v.months / 3) - 1);
+    else gross = v.deposit * r * v.months / 12;
+    var tax = gross * v.tax / 100, net = gross - tax;
+    return { gross: gross, tax: tax, net: net, maturity: v.deposit + net,
+      monthly: v.months ? net / v.months : 0 };
+  }
+  function addMonths(iso, months) {
+    var p = String(iso || "").split("-").map(Number);
+    if (p.length !== 3 || !p[0]) return "";
+    var total = (p[0] * 12 + (p[1] - 1)) + months;
+    var y = Math.floor(total / 12), m = total % 12;
+    var last = new Date(y, m + 1, 0).getDate();
+    var d = Math.min(p[2], last);
+    return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+  function fdVals() {
+    return { deposit: num("fd-p"), rate: num("fd-r"), months: Math.round(num("fd-m")),
+      tax: num("fd-tax"), mode: fdMode, start: $("fd-start").value };
+  }
+  function fdRender() {
+    var v = fdVals(), r = fdCalc(v);
+    $("fd-gross").textContent = "BDT " + nf(r.gross);
+    $("fd-taxv").textContent = "BDT " + nf(r.tax);
+    $("fd-net").textContent = "BDT " + nf(r.net);
+    $("fd-main-l").textContent = fdMode === "monthly" ? "Deposit + Net Interest" : "Maturity Amount";
+    $("fd-mat").textContent = "BDT " + nf(r.maturity);
+    $("fd-monthly").textContent = "BDT " + nf(r.monthly);
+    $("fd-matdate").textContent = addMonths(v.start, v.months) || "–";
+    document.querySelectorAll("#fd-tenure button").forEach(function (b) {
+      b.classList.toggle("on", +b.getAttribute("data-m") === v.months);
+    });
+    document.querySelectorAll("#fd-mode button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-mode") === fdMode);
+    });
+    return { v: v, r: r };
+  }
+  function fdToday() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  $("fd-start").value = fdToday();
+  $("fd-p").addEventListener("input", function () { commas(this); fdRender(); });
+  ["fd-r", "fd-m", "fd-tax", "fd-start"].forEach(function (id) { $(id).addEventListener("input", fdRender); });
+  document.querySelectorAll("#fd-tenure button").forEach(function (b) {
+    b.onclick = function () { $("fd-m").value = b.getAttribute("data-m"); fdRender(); };
+  });
+  document.querySelectorAll("#fd-mode button").forEach(function (b) {
+    b.onclick = function () { fdMode = b.getAttribute("data-mode"); fdRender(); };
+  });
+  $("fd-reset").onclick = function () {
+    $("fd-p").value = nf(100000); $("fd-r").value = "10"; $("fd-m").value = "12";
+    $("fd-tax").value = "0"; $("fd-start").value = fdToday(); fdMode = "maturity"; fdRender();
+  };
+  $("fd-share").onclick = function () {
+    var o = fdRender(), v = o.v, r = o.r;
+    var modeName = fdMode === "quarterly" ? "Quarterly Compound" : fdMode === "monthly" ? "Monthly Payout" : "Maturity";
+    shareText(["FDR Calculator — DSE Helper", "Deposit: BDT " + nf(v.deposit),
+      "Rate: " + v.rate + "% per year", "Tenure: " + v.months + " months", "Mode: " + modeName,
+      "Start Date: " + (v.start || "—"), "Maturity Date: " + (addMonths(v.start, v.months) || "—"),
+      "Gross Interest: BDT " + nf(r.gross), "Tax (" + v.tax + "%): BDT " + nf(r.tax),
+      "Net Interest: BDT " + nf(r.net), "Maturity Amount: BDT " + nf(r.maturity),
+      "Monthly Payout: BDT " + nf(r.monthly),
+      "হিসাবটি আনুমানিক; excise duty ও ব্যাংকের শর্ত এতে ধরা হয়নি।", "— DSE Helper"].join("\n"));
+  };
+  fdRender();
+  window.DSE_REPORT = { calc: rpCalc, render: rpRender, lines: rpLines, pdf: function () { return onePagePdf("Eligibility Report", rpLines().slice(1)); } };
+  window.DSE_FDR = { calc: fdCalc, render: fdRender, addMonths: addMonths, setMode: function (m) { fdMode = m; fdRender(); } };
 })();
 </script>
 </body>
