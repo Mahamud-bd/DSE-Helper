@@ -1060,6 +1060,27 @@ body.open .scrim{display:block;position:fixed;inset:0;background:rgba(3,10,30,.4
 .sbm-in>.sbm-ver{display:flex!important}
 #sbmMenu,.sbm-tool,#sbmGh,#sbmDrv,.sbm-in>.sbm-lbl,.sbm-in>.sbm-hr{display:none!important}
 @media(prefers-reduced-motion:reduce){.sbm{transition:none!important}}
+
+/* ===== LOGO MOVE + TRUE FULLSCREEN MERGED VIDEO (2026-12-22 main v2.1.10) ===== */
+.topbar .tlogo{display:none!important}
+html:root .topbar{gap:8px}
+html:root #menuSide{margin-left:-2px}
+html:has(body.home-mode){padding:0!important}
+html:root body.home-mode{margin:0;padding:0;overflow:hidden;height:100vh;height:100dvh;background:#071633}
+html:root body.home-mode #homePage{display:block;position:fixed;inset:0;z-index:0;width:100vw;height:100vh;height:100dvh;max-width:none;min-height:0;margin:0;padding:0;overflow:hidden;background:#071633}
+html:root body.home-mode .home-video-wrap{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none;margin:0;padding:0;overflow:hidden;background:#071633}
+html:root body.home-mode #homeVideo{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-width:100vw;min-height:100dvh;display:block;object-fit:cover;object-position:center center;background:#071633;transform:scale(1.03)}
+html:root body.home-mode .home-fallback{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
+html:root body.home-mode .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.home-logo{position:absolute;left:50%;bottom:calc(122px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;width:58px;height:58px;pointer-events:none;animation:homeLogoFloat 2.6s ease-in-out infinite}
+.home-logo img{width:58px;height:58px;border-radius:16px;display:block;border:2px solid rgba(34,211,238,.85);box-shadow:0 0 18px rgba(34,211,238,.55),0 10px 26px rgba(0,0,0,.45);animation:homeLogoPulse 2.6s ease-in-out infinite}
+.home-logo-ring{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(34,211,238,.95) 76%,rgba(123,47,247,.95) 88%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:homeLogoSpin 3.2s linear infinite}
+@keyframes homeLogoFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-7px)}}
+@keyframes homeLogoPulse{0%,100%{box-shadow:0 0 14px rgba(34,211,238,.45),0 10px 26px rgba(0,0,0,.45)}50%{box-shadow:0 0 30px rgba(34,211,238,.9),0 12px 30px rgba(0,0,0,.5)}}
+@keyframes homeLogoSpin{to{transform:rotate(360deg)}}
+html:root body.home-mode .home-title{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html:root body.home-mode .home-welcome{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){.home-logo,.home-logo img,.home-logo-ring{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1337,7 +1358,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.9";
+  var CURRENT = "2.1.10";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1547,7 +1568,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.9</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.10</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1590,7 +1611,8 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <main>
  <div class="switcher" role="group" aria-label="Apps"><button class="sw-b on" data-app="limit" type="button"><i>💳</i><span>Limit Finder</span></button><button class="sw-b" data-app="dbr" type="button"><i>📊</i><span>DBR</span></button><button class="sw-b" data-app="comm" type="button"><i>💰</i><span>Commission</span></button><button class="sw-b" data-app="report" type="button"><i>📋</i><span>Eligibility Report</span></button><button class="sw-b" data-app="age" type="button"><i>🎂</i><span>Age</span></button><button class="sw-b" data-app="cards" type="button"><i>🪪</i><span>Cards</span></button><button class="sw-b" data-app="emi" type="button"><i>🏦</i><span>EMI</span></button><button class="sw-b" data-app="dps" type="button"><i>📈</i><span>DPS</span></button><button class="sw-b" data-app="fdr" type="button"><i>🏛️</i><span>FDR</span></button><button class="sw-b" data-app="pct" type="button"><i>％</i><span>Percent</span></button><button class="sw-b" data-app="basic" type="button"><i>🧮</i><span>Calculator</span></button><button class="sw-b" data-app="offers" type="button"><i>🎁</i><span>Offers</span></button><button class="sw-t" id="swTheme" type="button" aria-label="Switch theme">🌙</button></div>
  <section id="homePage" aria-label="DSE Helper">
-  <div class="home-video-wrap" id="homeVideoWrap"><video id="homeVideo" src="homepage-animation.mp4" muted playsinline preload="auto" disablepictureinpicture aria-label="DSE Helper"></video><div class="home-fallback" aria-hidden="true">DSE</div></div>
+  <div class="home-video-wrap" id="homeVideoWrap"><video id="homeVideo" src="homepage-animation.mp4" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="DSE Helper"></video><div class="home-fallback" aria-hidden="true">DSE</div></div>
+  <div class="home-logo" id="homeLogo" aria-hidden="true"><span class="home-logo-ring"></span><img id="homeLogoImg" alt=""></div>
   <div class="home-title">DSE Helper</div>
   <div class="home-welcome">স্বাগতম</div>
   <div class="home-date" id="homeDate"></div>
@@ -1759,7 +1781,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <a class="lv-it" href="https://abbl.com/retail-banking/ab-jonmobhumi/" target="_blank" rel="noopener"><b>🌍 AB জন্মভূমি</b><span>AB Jonmobhumi (NRB)</span><i>Open ↗</i></a>
    <a class="lv-it" href="https://abbl.com/offers/" target="_blank" rel="noopener"><b>🎁 Offers</b><span>Latest offers &amp; discounts</span><i>Open ↗</i></a>
   </div>
-  <p class="lv-ver">DSE Helper v2.1.9 • Live data comes from abbl.com</p>
+  <p class="lv-ver">DSE Helper v2.1.10 • Live data comes from abbl.com</p>
  </section>
 </div></div>
 
@@ -1768,7 +1790,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <p class="lv-note" id="cdNote">Card information is from AB Bank's website (abbl.com). Tap a card to see its details, and share any card with your customers in Bangla.</p>
   <div class="pick" id="cdPills"></div>
   <div id="cdDetail"></div>
-  <p class="lv-ver">DSE Helper v2.1.9 • Card data from abbl.com • Helpline 16207</p>
+  <p class="lv-ver">DSE Helper v2.1.10 • Card data from abbl.com • Helpline 16207</p>
  </section>
 </div></div>
 <div id="pct"><div class="ag-wrap">
@@ -2089,6 +2111,7 @@ function fbNtfStart() {
         fbNtfBadge();
         var v = document.getElementById("ntfView");
         if (v && v.classList.contains("show")) fbNtfRender();
+        else if (window.DSE_HOME_NTF_CHECK) window.DSE_HOME_NTF_CHECK(isNew);
         else if (isNew) ntfToast(t("ntf_new"));
       } catch (e) {}
     });
@@ -2134,7 +2157,7 @@ function fbStartSession(a) {
     var ref = fbRef("users/" + dev);
     var setup = function () {
       try {
-        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.9") });
+        ref.update({ name: a.name || "", email: a.email || "", deviceId: dev, device: abFmt(dev), lastSeen: Date.now(), online: true, appVersion: (window.DSE_APP_VERSION || "2.1.10") });
         ref.child("blocked").on("value", function (s) { if (s && s.val() === true) fbShowBlocked(); else fbHideBlocked(); });
         try { ref.onDisconnect().update({ online: false, lastSeen: firebase.database.ServerValue.TIMESTAMP }); } catch (e) {}
         if (window._fbHb) clearInterval(window._fbHb);
@@ -3646,8 +3669,9 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   var b = document.querySelector(".brand b"); if (b) b.textContent = n;
   var s = document.querySelector(".brand span"); if (s) s.textContent = AB_APP_TAG;
   var m = document.querySelector(".mark"); if (m) m.innerHTML = '<img src="' + AB_LOGO + '" alt="' + n + '">';
-  var tb = document.querySelector(".topbar"), mb = tb && tb.querySelector(".menu-btn");
-  if (mb) { var im = document.createElement("img"); im.className = "tlogo"; im.alt = ""; im.src = AB_LOGO; mb.insertAdjacentElement("afterend", im); }
+  /* LOGO MOVE 2026-12-22: no logo between topbar buttons; animated
+     logo on homepage bottom + drawer header. */
+  var hl = document.getElementById("homeLogoImg"); if (hl) hl.src = AB_LOGO;
   var ic = document.querySelector('link[rel="icon"]'); if (!ic) { ic = document.createElement("link"); ic.rel = "icon"; document.head.appendChild(ic); } ic.href = AB_LOGO;
 })();
 
@@ -3904,8 +3928,12 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   }
   if (v) {
     v.muted = true;
+    v.loop = true; /* MERGED LOOP 2026-12-22: homepage video keeps running */
     v.addEventListener("error", function() { document.body.classList.add("home-video-failed"); }, true);
-    v.addEventListener("ended", function() { try { v.pause(); } catch (e) {} });
+    v.addEventListener("ended", function() {
+      if (reduced || !onHome()) return;
+      try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function() {}); } catch (e) {}
+    });
     if (wrap) wrap.addEventListener("click", function() {
       try {
         if (v.paused || v.ended) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function() {}); }
@@ -5469,6 +5497,106 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   fdRender();
   window.DSE_REPORT = { calc: rpCalc, render: rpRender, lines: rpLines, pdf: function () { return onePagePdf("Eligibility Report", rpLines().slice(1)); } };
   window.DSE_FDR = { calc: fdCalc, render: fdRender, addMonths: addMonths, setMode: function (m) { fdMode = m; fdRender(); } };
+})();
+</script>
+
+<style>
+/* ===== HOME NOTIFICATION SMALL POPUP (2026-12-22 main): automatic popup
+   over looping homepage video; Open/Close/x. Explicit solid colours. ===== */
+#homeNtfDim{position:fixed;inset:0;z-index:39;background:rgba(3,10,25,.38);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+#homeNtfDim.on{opacity:1;visibility:visible;transition:opacity .25s}
+#homeNtf{position:fixed;left:50%;top:50%;z-index:40;width:min(84vw,340px);background:#ffffff;color:#12201f;border:1.5px solid #22d3ee;border-radius:22px;padding:18px;text-align:center;box-shadow:0 22px 55px rgba(0,0,0,.55),0 0 26px rgba(34,211,238,.4);transform:translate(-50%,-50%) scale(.75);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.25,1.25),opacity .25s,visibility 0s .32s}
+#homeNtf.on{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.25,1.25),opacity .25s}
+.hn-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid #dbe4e2;background:#eef3f2;color:#12201f;font-size:17px;cursor:pointer;line-height:1}
+.hn-icon{width:56px;height:56px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(135deg,#0b3d91,#1d7be0 58%,#7b2ff7);display:grid;place-items:center;font-size:27px;box-shadow:0 0 20px rgba(34,211,238,.55)}
+.hn-title{font-weight:800;font-size:17px;line-height:1.35;word-break:break-word}
+.hn-time{color:#5d6e6c;font-size:12px;margin-top:3px}
+.hn-img{width:100%;max-height:170px;object-fit:cover;border-radius:12px;display:block;margin-top:10px}
+.hn-body{color:#33413f;line-height:1.55;margin:10px 2px 4px;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.hn-more{color:#0e5c52;font-size:12.5px;font-weight:700;margin:4px 2px 0}
+.hn-actions{display:flex;gap:9px;margin-top:14px}
+.hn-btn{flex:1;border:0;border-radius:13px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
+.hn-open{background:linear-gradient(135deg,#0b3d91,#1d7be0);color:#fff}
+.hn-close{background:#eef3f2;color:#12201f;border:1px solid #dbe4e2}
+@keyframes hnBellShake{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-6deg)}}
+.ntf-bell.hn-shake{animation:hnBellShake .7s ease}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #homeNtf{background:#0d1f3a;color:#e4efed}:root:not([data-theme="light"]) .hn-time{color:#93a8a5}:root:not([data-theme="light"]) .hn-body{color:#d7e6e2}:root:not([data-theme="light"]) .hn-more{color:#5fc2b2}:root:not([data-theme="light"]) .hn-close,:root:not([data-theme="light"]) .hn-x{background:rgba(255,255,255,.10);color:#e4efed;border-color:rgba(255,255,255,.22)}}
+html[data-theme="dark"] #homeNtf{background:#0d1f3a;color:#e4efed}
+html[data-theme="dark"] .hn-time{color:#93a8a5}
+html[data-theme="dark"] .hn-body{color:#d7e6e2}
+html[data-theme="dark"] .hn-more{color:#5fc2b2}
+html[data-theme="dark"] .hn-close,html[data-theme="dark"] .hn-x{background:rgba(255,255,255,.10);color:#e4efed;border-color:rgba(255,255,255,.22)}
+@media(prefers-reduced-motion:reduce){#homeNtf,#homeNtfDim{transition:none}.ntf-bell.hn-shake{animation:none}}
+</style>
+<script>
+/* HOME NOTIFICATION POPUP: auto-shows once per new notification on
+   homepage; video keeps playing. Close/x dismiss (badge stays);
+   Open uses existing notifications view (marks read). */
+(function () {
+  var card=null, dim=null, curKey="";
+  function onHome(){var g=document.getElementById("gate");
+    return document.body.classList.contains("home-mode") && !(g&&g.classList.contains("show"));}
+  function shownKey(){try{return localStorage.getItem("ntf_home_shown")||"";}catch(e){return "";}}
+  function markShown(k){try{localStorage.setItem("ntf_home_shown",k);}catch(e){}}
+  function unseen(){var seen=(typeof fbNtfSeen==="function")?fbNtfSeen():0;
+    return (window._ntfCache||[]).filter(function(n){return (+n.at||0)>seen;});}
+  function build(){
+    if(card) return card;
+    dim=document.createElement("div"); dim.id="homeNtfDim";
+    dim.onclick=function(){hide();};
+    document.body.appendChild(dim);
+    card=document.createElement("div"); card.id="homeNtf";
+    card.setAttribute("role","alertdialog");
+    document.body.appendChild(card);
+    return card;
+  }
+  function hide(){if(card)card.classList.remove("on"); if(dim)dim.classList.remove("on");}
+  function shakeBell(){var b=document.getElementById("ntfBell"); if(!b)return;
+    b.classList.remove("hn-shake"); void b.offsetWidth; b.classList.add("hn-shake");}
+  function show(n,count){
+    var c=build();
+    var title=n.title||((typeof t==="function")?t("fb_nt_dflt"):"DSE Helper");
+    var when=(typeof fbAgo==="function")?fbAgo(+n.at||0):"";
+    c.innerHTML=
+      '<button type="button" class="hn-x" aria-label="Close">\u00D7</button>'+
+      '<div class="hn-icon">\uD83D\uDD14</div>'+
+      '<div class="hn-title"></div><div class="hn-time"></div>'+
+      (n.img?'<img class="hn-img" alt="">':'')+
+      '<div class="hn-body"></div>'+
+      (count>1?'<div class="hn-more"></div>':'')+
+      '<div class="hn-actions"><button type="button" class="hn-btn hn-open">Open</button>'+
+      '<button type="button" class="hn-btn hn-close">Close</button></div>';
+    c.querySelector(".hn-title").textContent=title;
+    c.querySelector(".hn-time").textContent=when?(when+" \u2022 DSE Helper"):"DSE Helper";
+    if(n.img)c.querySelector(".hn-img").src=n.img;
+    c.querySelector(".hn-body").textContent=n.body||"";
+    if(count>1)c.querySelector(".hn-more").textContent=
+      "\u0986\u09B0\u09CB "+(count-1)+"\u099F\u09BF \u09A8\u09CB\u099F\u09BF\u09AB\u09BF\u0995\u09C7\u09B6\u09A8 \u0986\u099B\u09C7";
+    c.querySelector(".hn-open").onclick=function(e){e.stopPropagation();openIt();};
+    c.querySelector(".hn-close").onclick=function(e){e.stopPropagation();hide();};
+    c.querySelector(".hn-x").onclick=function(e){e.stopPropagation();hide();};
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      dim.classList.add("on"); c.classList.add("on");});});
+    shakeBell();
+  }
+  function openIt(){hide(); if(typeof ntfOpen==="function")ntfOpen();}
+  function check(){
+    try{
+      var list=unseen();
+      if(!list.length){hide();return;}
+      var latest=list[0];
+      var key=String(latest._id||"")+"|"+String(+latest.at||0);
+      if(!onHome())return;
+      if(key===shownKey()||(key===curKey&&card&&card.classList.contains("on")))return;
+      curKey=key; markShown(key); show(latest,list.length);
+    }catch(e){}
+  }
+  window.DSE_HOME_NTF_CHECK=check;
+  new MutationObserver(function(){if(onHome())check();else hide();})
+    .observe(document.body,{attributes:true,attributeFilter:["class"]});
+  var gate=document.getElementById("gate");
+  if(gate)new MutationObserver(function(){if(onHome())check();})
+    .observe(gate,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
 </body>
