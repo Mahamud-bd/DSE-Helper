@@ -25,6 +25,11 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
+    // Drive-select save (test, 2026-12-23): pending file waiting for the
+    // system document picker result.
+    private static final int CREATE_DOC_REQUEST = 1002;
+    private byte[] pendingDriveBytes;
+    private String pendingDriveName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +38,7 @@ public class MainActivity extends Activity {
         setContentView(webView);
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
-        // Homepage animation video autoplays (muted, local asset).
+        // Test build only: homepage animation video autoplays (muted, local asset).
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
@@ -148,6 +153,64 @@ public class MainActivity extends Activity {
             filePathCallback.onReceiveValue(results);
             filePathCallback = null;
         }
+        if (requestCode == CREATE_DOC_REQUEST) {
+            byte[] bytes = pendingDriveBytes;
+            String name = pendingDriveName;
+            pendingDriveBytes = null;
+            pendingDriveName = null;
+            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
+                driveResult("cancel");
+                return;
+            }
+            if (bytes == null) {
+                driveResult("error");
+                return;
+            }
+            final Uri uri = data.getData();
+            final byte[] payload = bytes;
+            final String fname = name;
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    boolean ok = false;
+                    try {
+                        java.io.OutputStream os = getContentResolver().openOutputStream(uri, "w");
+                        if (os != null) {
+                            os.write(payload);
+                            os.flush();
+                            os.close();
+                            ok = true;
+                        }
+                    } catch (Exception e) { ok = false; }
+                    final boolean saved = ok;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            android.widget.Toast.makeText(MainActivity.this,
+                                    saved ? "Drive-\u09a4\u09c7 \u09b8\u09c7\u09ad \u09b9\u09af\u09bc\u09c7\u099b\u09c7 \u2713 " + (fname == null ? "" : fname)
+                                          : "\u09b8\u09c7\u09ad \u0995\u09b0\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964 \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09b0\u09c1\u09a8\u0964",
+                                    android.widget.Toast.LENGTH_LONG).show();
+                            driveResult(saved ? "ok" : "error");
+                        }
+                    });
+                }
+            }).start();
+        }
+    }
+
+    // Report the Drive picker outcome back to the page (Bengali message
+    // is shown by the page; a toast is also shown natively above).
+    private void driveResult(final String status) {
+        if (webView == null) return;
+        webView.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    webView.evaluateJavascript(
+                            "window.__dseDriveResult && window.__dseDriveResult('" + status + "')", null);
+                } catch (Exception ignored) {}
+            }
+        });
     }
 
     private void openExternal(Uri uri) {
@@ -404,6 +467,53 @@ public class MainActivity extends Activity {
                     });
                 }
             }).start();
+        }
+
+        // Drive-select save (test, 2026-12-23): the page sends the file as
+        // base64 in <=3000-char chunks (single bridge call truncates ~4KB),
+        // reassembled here; on the last chunk the Android system document
+        // picker (ACTION_CREATE_DOCUMENT) opens, where the user picks any
+        // Google account logged in on the phone + Drive folder + filename.
+        // No OAuth/API setup: Drive itself handles account and upload.
+        // The picker also offers local/other providers if Drive is absent.
+        private final StringBuilder driveBuf = new StringBuilder();
+        @JavascriptInterface
+        public void saveToDriveChunk(final String filename, final String mime,
+                                     final String chunk, final int index, final int total) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        if (index == 0) driveBuf.setLength(0);
+                        if (chunk != null) driveBuf.append(chunk);
+                        if (index < total - 1) return;
+                        String b64 = driveBuf.toString();
+                        driveBuf.setLength(0);
+                        pendingDriveBytes = Base64.decode(b64, Base64.DEFAULT);
+                        pendingDriveName = (filename == null || filename.isEmpty())
+                                ? "dse-file" : filename;
+                        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType((mime == null || mime.isEmpty())
+                                ? "application/octet-stream" : mime);
+                        intent.putExtra(Intent.EXTRA_TITLE, pendingDriveName);
+                        try {
+                            startActivityForResult(intent, CREATE_DOC_REQUEST);
+                        } catch (ActivityNotFoundException e) {
+                            pendingDriveBytes = null;
+                            pendingDriveName = null;
+                            android.widget.Toast.makeText(MainActivity.this,
+                                    "\u09b8\u09c7\u09ad \u0995\u09b0\u09be\u09b0 \u099c\u09be\u09af\u09bc\u0997\u09be \u09ac\u09be\u099b\u09be\u0987 \u0995\u09b0\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf\u0964",
+                                    android.widget.Toast.LENGTH_LONG).show();
+                            driveResult("error");
+                        }
+                    } catch (Exception e) {
+                        pendingDriveBytes = null;
+                        pendingDriveName = null;
+                        driveResult("error");
+                    }
+                }
+            });
         }
 
         // Customer Form in a Chrome Custom Tab (v2.1.7): the form opens
