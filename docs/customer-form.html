@@ -31,6 +31,12 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
 .done .tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:rgba(16,185,129,.18);border:2px solid #34d399;color:#6ee7b7;display:grid;place-items:center;font-size:38px;font-weight:900}
 .done h2{margin:0 0 8px;font-size:21px}
 .done p{color:#b9cbe4;line-height:1.65;margin:0}
+.up{margin:18px 0 14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(207,189,255,.35)}
+.up h2{margin:0 0 5px;font-size:16px}.up p{margin:0 0 10px;color:#cbc3d7;font-size:13px;line-height:1.6}
+.up-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:7px;border-radius:12px;border:1px solid rgba(207,189,255,.3)}
+.up-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.up-row button{border:1px solid rgba(207,189,255,.4);background:transparent;color:#fff;border-radius:999px;padding:5px 11px;cursor:pointer}
+.up-msg{font-size:12.5px;line-height:1.6;margin-top:8px;min-height:18px;color:#e6deff}
 .foot{text-align:center;color:#8fa8c8;font-size:12px;margin-top:16px;line-height:1.6}
 </style>
 </head>
@@ -44,6 +50,14 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
       <div class="errbox" id="errBox" role="alert"></div>
       <form id="custForm" novalidate>
         <div id="fields"></div>
+        <div class="up" id="upCard">
+          <h2>📎 প্রয়োজনীয় ডকুমেন্টস</h2>
+          <p>আপনার প্রয়োজনীয় ডকুমেন্ট (ছবি, PDF বা অন্য ফাইল) এখানে আপলোড করুন। প্রতিটি ফাইল সর্বোচ্চ ৫ MB। জমা দিলে ডকুমেন্টগুলো আপনার তথ্যের সাথেই যাবে।</p>
+          <input type="file" id="upInput" multiple style="display:none">
+          <button class="btn" type="button" id="upBtn">📂 ডকুমেন্ট আপলোড করুন</button>
+          <div id="upList" style="margin-top:10px"></div>
+          <div class="up-msg" id="upMsg" role="status"></div>
+        </div>
         <div class="hp" aria-hidden="true"><label>Website<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn" type="submit" id="submitBtn">জমা দিন</button>
       </form>
@@ -131,6 +145,59 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
       if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
+
+  var draftDocs = [];
+  var MAX_DOC_BYTES = 5 * 1024 * 1024;
+  function upMsg(t) { var m = $("upMsg"); if (m) m.textContent = t || ""; }
+  function fmtSize(n) {
+    if (!n) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return Math.round(n / 1024) + " KB";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+  function renderDraftDocs() {
+    var box = $("upList"); if (!box) return;
+    if (!draftDocs.length) { box.innerHTML = '<p style="margin:0">এখনো কোনো ডকুমেন্ট যোগ হয়নি।</p>'; return; }
+    box.innerHTML = draftDocs.map(function (d, i) {
+      return '<div class="up-row"><b>📄 ' + esc(d.name) + '</b><span>' + esc(fmtSize(d.size)) +
+        '</span><button type="button" data-up-del="' + i + '">সরান</button></div>';
+    }).join("");
+    box.querySelectorAll("[data-up-del]").forEach(function (b) {
+      b.onclick = function () { draftDocs.splice(+b.getAttribute("data-up-del"), 1); renderDraftDocs(); upMsg("ডকুমেন্ট সরানো হয়েছে।"); };
+    });
+  }
+  function addDraftFiles(files) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return Promise.resolve(0);
+    var added = 0, rejected = [];
+    return list.reduce(function (chain, f) {
+      return chain.then(function () {
+        if (f.size > MAX_DOC_BYTES) { rejected.push(f.name); return; }
+        return new Promise(function (resolve) {
+          var rd = new FileReader();
+          rd.onerror = function () { rejected.push(f.name); resolve(); };
+          rd.onload = function () {
+            draftDocs.push({ name: f.name, type: f.type || "", size: f.size, data: rd.result, at: Date.now() });
+            added++; resolve();
+          };
+          rd.readAsDataURL(f);
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      renderDraftDocs();
+      if (rejected.length) upMsg("এই ফাইলগুলো যোগ হয়নি (সর্বোচ্চ ৫ MB): " + rejected.join(", "));
+      else if (added) upMsg(added + "টি ডকুমেন্ট যোগ হয়েছে ✓ জমা দিলে তথ্যের সাথে যাবে।");
+      return added;
+    });
+  }
+  function firebasePushDocs(key, custId, docs) {
+    if (!docs || !docs.length) return Promise.resolve(0);
+    return docs.reduce(function (chain, d) {
+      return chain.then(function (n) {
+        return firebase.database().ref("custdocs_test/" + key + "/" + custId).push(d).then(function () { return n + 1; });
+      });
+    }, Promise.resolve(0));
+  }
   var authPromise = null;
   function firebasePush(key, payload) {
     if (typeof firebase === "undefined" || !firebase.apps) return Promise.reject(new Error("firebase-unavailable"));
@@ -138,6 +205,10 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
     if (!authPromise) authPromise = firebase.auth().signInAnonymously();
     return authPromise.then(function () {
       return firebase.database().ref("cust_test/" + key).push(payload);
+    }).then(function (ref) {
+      var custId = ref && ref.key ? ref.key : "";
+      payload.id = custId;
+      return firebasePushDocs(key, custId, draftDocs.slice()).then(function () { return ref; });
     });
   }
   function submitAnswers(answers, pushFn) {
@@ -193,6 +264,10 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
     });
   }
   buildFields();
+  renderDraftDocs();
+  var upBtn = $("upBtn"), upIn = $("upInput");
+  if (upBtn && upIn) upBtn.onclick = function () { upIn.click(); };
+  if (upIn) upIn.onchange = function () { addDraftFiles(upIn.files); upIn.value = ""; };
   if (!ownerKey()) {
     $("submitBtn").disabled = true;
     showError("এই ফর্ম লিংকটি ঠিক নয়। যিনি লিংক পাঠিয়েছেন, তার কাছ থেকে সঠিক লিংকটি আবার নিন।");
@@ -205,7 +280,9 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
     validateAnswers: validateAnswers,
     buildPayload: buildPayload,
     submitAnswers: submitAnswers,
-    onSubmit: onSubmit
+    onSubmit: onSubmit,
+    addDraftFiles: addDraftFiles,
+    draftDocs: function () { return draftDocs.slice(); }
   };
 })();
 </script>
