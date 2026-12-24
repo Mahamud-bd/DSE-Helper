@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB Bank Customer Details Form — DSE Helper</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf2ff;background:radial-gradient(circle at 88% 0,rgba(34,211,238,.30),transparent 38%),radial-gradient(circle at 0 100%,rgba(20,184,166,.22),transparent 40%),linear-gradient(160deg,#071a38,#0a2450 55%,#071a38);min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 42px}
+.top{display:flex;align-items:center;gap:11px;margin:4px 2px 14px}
+.logo{width:46px;height:46px;border-radius:13px;background:#0b1f42;border:1.5px solid #22d3ee;display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 0 16px rgba(34,211,238,.35)}
+.top b{font-size:18px}.top span{display:block;color:#9fb8d8;font-size:12.5px;margin-top:2px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(139,233,255,.28);border-radius:20px;padding:18px 16px;backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+h1{font-size:21px;margin:0 0 6px;line-height:1.35}
+.sub{color:#b9cbe4;font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.q{margin:0 0 14px}
+.q label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;line-height:1.45}
+.req{color:#fda4af}
+.q input[type=text],.q input[type=tel],.q input[type=email],.q select,.q textarea{width:100%;border:1px solid rgba(139,233,255,.35);background:rgba(255,255,255,.96);color:#12233f;border-radius:12px;padding:12px;font-size:15px;font-family:inherit}
+.q textarea{resize:vertical;min-height:64px}
+.q.err input,.q.err select,.q.err textarea{border-color:#fb7185;box-shadow:0 0 0 2px rgba(251,113,133,.35)}
+.section{margin:22px 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(11,61,145,.75),rgba(123,47,247,.55));border:1px solid rgba(139,233,255,.4)}
+.section h2{margin:0;font-size:16px}
+.section p{margin:4px 0 0;color:#dbeafe;font-size:13px;line-height:1.55}
+.hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+.errbox{display:none;background:rgba(244,63,94,.16);border:1px solid rgba(251,113,133,.6);color:#ffe4e6;border-radius:13px;padding:12px;font-size:13.5px;line-height:1.6;margin:0 0 14px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(135deg,#0b3d91,#1d7be0 58%,#7b2ff7);color:#fff;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 10px 26px rgba(29,123,224,.35)}
+.btn:disabled{opacity:.6;cursor:default}
+.done{display:none;text-align:center;padding:26px 8px}
+.done .tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:rgba(16,185,129,.18);border:2px solid #34d399;color:#6ee7b7;display:grid;place-items:center;font-size:38px;font-weight:900}
+.done h2{margin:0 0 8px;font-size:21px}
+.done p{color:#b9cbe4;line-height:1.65;margin:0}
+.up{margin:18px 0 14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(207,189,255,.35)}
+.up h2{margin:0 0 5px;font-size:16px}.up p{margin:0 0 10px;color:#cbc3d7;font-size:13px;line-height:1.6}
+.up-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:7px;border-radius:12px;border:1px solid rgba(207,189,255,.3)}
+.up-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.up-row button{border:1px solid rgba(207,189,255,.4);background:transparent;color:#fff;border-radius:999px;padding:5px 11px;cursor:pointer}
+.up-msg{font-size:12.5px;line-height:1.6;margin-top:8px;min-height:18px;color:#e6deff}
+.foot{text-align:center;color:#8fa8c8;font-size:12px;margin-top:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo">DSE</div><div><b>DSE Helper</b><span>কাস্টমার তথ্যের ফর্ম</span></div></div>
+  <div class="card">
+    <div id="formArea">
+      <h1>AB Bank Customer Details Form</h1>
+      <p class="sub">অনুগ্রহ করে সব তথ্য ঠিকভাবে পূরণ করে <b>জমা দিন</b> চাপুন। লাল <span class="req">*</span> চিহ্নের সব ঘর পূরণ করা বাধ্যতামূলক।</p>
+      <div class="errbox" id="errBox" role="alert"></div>
+      <form id="custForm" novalidate>
+        <div id="fields"></div>
+        <div class="up" id="upCard">
+          <h2>📎 প্রয়োজনীয় ডকুমেন্টস</h2>
+          <p>আপনার প্রয়োজনীয় ডকুমেন্ট (ছবি, PDF বা অন্য ফাইল) এখানে আপলোড করুন। প্রতিটি ফাইল সর্বোচ্চ ৫ MB। জমা দিলে ডকুমেন্টগুলো আপনার তথ্যের সাথেই যাবে।</p>
+          <input type="file" id="upInput" multiple style="display:none">
+          <button class="btn" type="button" id="upBtn">📂 ডকুমেন্ট আপলোড করুন</button>
+          <div id="upList" style="margin-top:10px"></div>
+          <div class="up-msg" id="upMsg" role="status"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" id="submitBtn">জমা দিন</button>
+      </form>
+    </div>
+    <div class="done" id="doneArea">
+      <div class="tick">✓</div>
+      <h2>ধন্যবাদ!</h2>
+      <p>আপনার তথ্য সফলভাবে জমা হয়েছে।<br>প্রয়োজনে আমাদের প্রতিনিধি আপনার সঙ্গে যোগাযোগ করবেন।</p>
+    </div>
+  </div>
+  <div class="foot">— DSE Helper-এর মাধ্যমে শেয়ার করা ফর্ম</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function () {
+  var QUESTIONS = [{"label": "Customer's Name:", "kind": 0, "options": []}, {"label": "Marital Status:", "kind": 4, "options": ["Married", "Single"]}, {"label": "Customer's Email:", "kind": 0, "options": []}, {"label": "Customer's Phone :", "kind": 0, "options": []}, {"label": "Father's Phone:", "kind": 0, "options": []}, {"label": "Your Father's Last Occupation:", "kind": 4, "options": ["Business", "Service", "Others"]}, {"label": "Mother'S Phone:", "kind": 0, "options": []}, {"label": "Mother'S Occupation", "kind": 0, "options": []}, {"label": "Your Education:", "kind": 4, "options": ["HSC", "Honours", "Master's"]}, {"label": "Last Educational Institution:", "kind": 0, "options": []}, {"label": "Spouse Name:", "kind": 0, "options": []}, {"label": "Spouse Mobile:", "kind": 0, "options": []}, {"label": "Spouse profession:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address:", "kind": 0, "options": []}, {"label": "Duration in Present Address:", "kind": 0, "options": []}, {"label": "Loan Details: Type Bank Name and EMI Amount only.", "kind": 1, "options": []}, {"label": "Card Details: Type Bank Name and Card Limit.", "kind": 1, "options": []}, {"label": "Your Bank Account Number", "kind": 0, "options": []}, {"label": "Reference:1,", "kind": 2, "options": ["আপনার রিলেটিভ থেকে একজনকে রেফারেন্স দিবেন"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}, {"label": "Reference: 2,", "kind": 2, "options": ["আপনার যে কোন একজন কলিগ"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}];
+  var FB_CFG = {"apiKey": "AIzaSyAKkzxsJsx2SORYrlp5F7xXyz1cM28amng", "authDomain": "dse-helper.firebaseapp.com", "databaseURL": "https://dse-helper-default-rtdb.firebaseio.com", "projectId": "dse-helper", "storageBucket": "dse-helper.firebasestorage.app", "messagingSenderId": "142635744951", "appId": "1:142635744951:web:b10408dafe4801fba4d732"};
+  function $(i) { return document.getElementById(i); }
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ownerKey() {
+    try {
+      var u = new URLSearchParams(window.location.search).get("u") || "";
+      return /^u_[a-z0-9]+$/i.test(u) ? u : "";
+    } catch (e) { return ""; }
+  }
+  function maxLen(q) { return q.kind === 1 ? 1000 : 300; }
+  function buildFields() {
+    $("fields").innerHTML = QUESTIONS.map(function (q, i) {
+      if (q.kind === 2) {
+        return '<div class="section"><h2>' + esc(q.label) + "</h2>" +
+          (q.options && q.options[0] ? "<p>" + esc(q.options[0]) + "</p>" : "") + "</div>";
+      }
+      var field;
+      if (q.kind === 4) {
+        field = '<select id="q' + i + '"><option value="">বেছে নিন</option>' +
+          q.options.map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + "</select>";
+      } else if (q.kind === 1) {
+        field = '<textarea id="q' + i + '" rows="2" maxlength="' + maxLen(q) + '" placeholder="উত্তর লিখুন"></textarea>';
+      } else {
+        var type = /email/i.test(q.label) ? "email" : (/phone|mobile/i.test(q.label) ? "tel" : "text");
+        field = '<input type="' + type + '" id="q' + i + '" maxlength="' + maxLen(q) + '" placeholder="উত্তর লিখুন">';
+      }
+      return '<div class="q" data-q="' + i + '"><label for="q' + i + '">' + esc(q.label) +
+        ' <span class="req">*</span></label>' + field + "</div>";
+    }).join("");
+  }
+  function collectAnswers() {
+    return QUESTIONS.map(function (q, i) {
+      if (q.kind === 2) return (q.options && q.options[0]) || "";
+      var el = $("q" + i);
+      return el ? String(el.value || "").trim().slice(0, maxLen(q)) : "";
+    });
+  }
+  function validPhone(v) {
+    var digits = String(v || "").replace(/[^0-9]/g, "");
+    return digits.length >= 7 && digits.length <= 15 && /^[+0-9][0-9\s-]*$/.test(String(v || "").trim());
+  }
+  function validateAnswers(answers) {
+    var missing = [], badPhone = [];
+    QUESTIONS.forEach(function (q, i) {
+      if (q.kind === 2) return;
+      if (!answers[i]) missing.push(i);
+      else if (/phone|mobile/i.test(q.label) && !validPhone(answers[i])) badPhone.push(i);
+    });
+    return { missing: missing, badPhone: badPhone };
+  }
+  function buildPayload(answers, now) {
+    return { at: now || Date.now(), answers: answers, note: "", status: "New", followUpDate: "", source: "personal-link" };
+  }
+  function showError(msg) {
+    var box = $("errBox");
+    box.textContent = msg;
+    box.style.display = "block";
+    try { box.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+  function markErrors(list) {
+    QUESTIONS.forEach(function (q, i) {
+      var box = document.querySelector('.q[data-q="' + i + '"]');
+      if (box) box.classList.toggle("err", list.indexOf(i) >= 0);
+    });
+    if (list.length) {
+      var first = document.querySelector('.q[data-q="' + list[0] + '"]');
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  var draftDocs = [];
+  var MAX_DOC_BYTES = 5 * 1024 * 1024;
+  function upMsg(t) { var m = $("upMsg"); if (m) m.textContent = t || ""; }
+  function fmtSize(n) {
+    if (!n) return "";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return Math.round(n / 1024) + " KB";
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+  function renderDraftDocs() {
+    var box = $("upList"); if (!box) return;
+    if (!draftDocs.length) { box.innerHTML = '<p style="margin:0">এখনো কোনো ডকুমেন্ট যোগ হয়নি।</p>'; return; }
+    box.innerHTML = draftDocs.map(function (d, i) {
+      return '<div class="up-row"><b>📄 ' + esc(d.name) + '</b><span>' + esc(fmtSize(d.size)) +
+        '</span><button type="button" data-up-del="' + i + '">সরান</button></div>';
+    }).join("");
+    box.querySelectorAll("[data-up-del]").forEach(function (b) {
+      b.onclick = function () { draftDocs.splice(+b.getAttribute("data-up-del"), 1); renderDraftDocs(); upMsg("ডকুমেন্ট সরানো হয়েছে।"); };
+    });
+  }
+  function addDraftFiles(files) {
+    var list = Array.prototype.slice.call(files || []);
+    if (!list.length) return Promise.resolve(0);
+    var added = 0, rejected = [];
+    return list.reduce(function (chain, f) {
+      return chain.then(function () {
+        if (f.size > MAX_DOC_BYTES) { rejected.push(f.name); return; }
+        return new Promise(function (resolve) {
+          var rd = new FileReader();
+          rd.onerror = function () { rejected.push(f.name); resolve(); };
+          rd.onload = function () {
+            draftDocs.push({ name: f.name, type: f.type || "", size: f.size, data: rd.result, at: Date.now() });
+            added++; resolve();
+          };
+          rd.readAsDataURL(f);
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      renderDraftDocs();
+      if (rejected.length) upMsg("এই ফাইলগুলো যোগ হয়নি (সর্বোচ্চ ৫ MB): " + rejected.join(", "));
+      else if (added) upMsg(added + "টি ডকুমেন্ট যোগ হয়েছে ✓ জমা দিলে তথ্যের সাথে যাবে।");
+      return added;
+    });
+  }
+  function firebasePushDocs(key, custId, docs) {
+    if (!docs || !docs.length) return Promise.resolve(0);
+    return docs.reduce(function (chain, d) {
+      return chain.then(function (n) {
+        return firebase.database().ref("custdocs_test/" + key + "/" + custId).push(d).then(function () { return n + 1; });
+      });
+    }, Promise.resolve(0));
+  }
+  var authPromise = null;
+  function firebasePush(key, payload) {
+    if (typeof firebase === "undefined" || !firebase.apps) return Promise.reject(new Error("firebase-unavailable"));
+    if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+    if (!authPromise) authPromise = firebase.auth().signInAnonymously();
+    return authPromise.then(function () {
+      return firebase.database().ref("cust_test/" + key).push(payload);
+    }).then(function (ref) {
+      var custId = ref && ref.key ? ref.key : "";
+      payload.id = custId;
+      return firebasePushDocs(key, custId, draftDocs.slice()).then(function () { return ref; });
+    });
+  }
+  function submitAnswers(answers, pushFn) {
+    var key = ownerKey();
+    if (!key) return Promise.reject(new Error("invalid-link"));
+    var v = validateAnswers(answers);
+    if (v.missing.length || v.badPhone.length) {
+      var err = new Error("validation");
+      err.validation = v;
+      return Promise.reject(err);
+    }
+    var payload = buildPayload(answers);
+    return (pushFn || firebasePush)(key, payload).then(function () { return payload; });
+  }
+  function onSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var key = ownerKey();
+    if (!key) {
+      showError("এই ফর্ম লিংকটি ঠিক নয়। যিনি লিংক পাঠিয়েছেন, তার কাছ থেকে সঠিক লিংকটি আবার নিন।");
+      return Promise.resolve(false);
+    }
+    if ($("hpField") && $("hpField").value) {
+      $("formArea").style.display = "none";
+      $("doneArea").style.display = "block";
+      return Promise.resolve(true);
+    }
+    var answers = collectAnswers();
+    var v = validateAnswers(answers);
+    if (v.missing.length || v.badPhone.length) {
+      var bad = v.missing.concat(v.badPhone);
+      markErrors(bad);
+      var parts = [];
+      if (v.missing.length) parts.push("এই তথ্যগুলো বাকি আছে: " + v.missing.slice(0, 3).map(function (i) { return QUESTIONS[i].label; }).join(", ") + (v.missing.length > 3 ? "…" : ""));
+      if (v.badPhone.length) parts.push("ফোন নম্বর ঠিকভাবে লিখুন: " + v.badPhone.map(function (i) { return QUESTIONS[i].label; }).join(", "));
+      showError(parts.join(" "));
+      return Promise.resolve(false);
+    }
+    markErrors([]);
+    $("errBox").style.display = "none";
+    var btn = $("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "জমা হচ্ছে…";
+    return submitAnswers(answers).then(function () {
+      $("formArea").style.display = "none";
+      $("doneArea").style.display = "block";
+      window.scrollTo(0, 0);
+      return true;
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "আবার জমা দিন";
+      showError("জমা দেওয়া যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনার লেখা তথ্য ফর্মেই আছে, হারায়নি।");
+      return false;
+    });
+  }
+  buildFields();
+  renderDraftDocs();
+  var upBtn = $("upBtn"), upIn = $("upInput");
+  if (upBtn && upIn) upBtn.onclick = function () { upIn.click(); };
+  if (upIn) upIn.onchange = function () { addDraftFiles(upIn.files); upIn.value = ""; };
+  if (!ownerKey()) {
+    $("submitBtn").disabled = true;
+    showError("এই ফর্ম লিংকটি ঠিক নয়। যিনি লিংক পাঠিয়েছেন, তার কাছ থেকে সঠিক লিংকটি আবার নিন।");
+  }
+  $("custForm").addEventListener("submit", onSubmit);
+  window.DSE_PUBLIC_FORM = {
+    QUESTIONS: QUESTIONS,
+    ownerKey: ownerKey,
+    collectAnswers: collectAnswers,
+    validateAnswers: validateAnswers,
+    buildPayload: buildPayload,
+    submitAnswers: submitAnswers,
+    onSubmit: onSubmit,
+    addDraftFiles: addDraftFiles,
+    draftDocs: function () { return draftDocs.slice(); }
+  };
+})();
+</script>
+</body>
+</html>
