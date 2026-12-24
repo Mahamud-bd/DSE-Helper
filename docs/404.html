@@ -52,7 +52,7 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
         <div id="fields"></div>
         <div class="up" id="upCard">
           <h2>📎 প্রয়োজনীয় ডকুমেন্টস</h2>
-          <p>আপনার প্রয়োজনীয় ডকুমেন্ট (ছবি, PDF বা অন্য ফাইল) এখানে আপলোড করুন। প্রতিটি ফাইল সর্বোচ্চ ৫ MB। জমা দিলে ডকুমেন্টগুলো আপনার তথ্যের সাথেই যাবে।</p>
+          <p>আপনার প্রয়োজনীয় ডকুমেন্ট (ছবি, PDF বা অন্য ফাইল) এখানে আপলোড করুন। প্রতিটি ফাইল সর্বোচ্চ ৫ MB। জমা দিলে ডকুমেন্টগুলো আপনার তথ্যের সাথেই যাবে। ডকুমেন্ট যাচাইয়ের জন্য আপনার অনুমতি নিয়ে আপলোডের লোকেশনও নেওয়া হবে; অনুমতি না দিলেও ডকুমেন্ট জমা হবে।</p>
           <input type="file" id="upInput" multiple style="display:none">
           <button class="btn" type="button" id="upBtn">📂 ডকুমেন্ট আপলোড করুন</button>
           <div id="upList" style="margin-top:10px"></div>
@@ -73,6 +73,331 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ===== Document location + internal details (2026-12-24) =====
+   Shared by the test app and the public customer form page.
+   Extracts file-internal metadata (image size, JPEG EXIF, PDF info)
+   and, with the uploader's permission, the upload location.
+   Location is optional: denied/unavailable never blocks submission. */
+(function () {
+  "use strict";
+  function u16(b, o, le) { return le ? (b[o] | (b[o + 1] << 8)) : ((b[o] << 8) | b[o + 1]); }
+  function u32(b, o, le) {
+    return le ? ((b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0)
+              : (((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0);
+  }
+  function ascii(b, o, n) {
+    var s = "";
+    for (var i = 0; i < n && o + i < b.length; i++) {
+      var c = b[o + i];
+      if (c === 0) break;
+      s += String.fromCharCode(c);
+    }
+    return s.replace(/\s+$/, "");
+  }
+
+  function imageSize(b) {
+    try {
+      if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
+        return { w: u32(b, 16, false), h: u32(b, 20, false) }; /* PNG IHDR */
+      }
+      if (b.length > 10 && ascii(b, 0, 3) === "GIF") {
+        return { w: u16(b, 6, true), h: u16(b, 8, true) };
+      }
+      if (b.length > 30 && ascii(b, 0, 4) === "RIFF" && ascii(b, 8, 4) === "WEBP") {
+        var kind = ascii(b, 12, 4);
+        if (kind === "VP8X") return { w: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)), h: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)) };
+        if (kind === "VP8L") return { w: 1 + (((b[22] & 0x3F) << 8) | b[21]), h: 1 + (((b[24] & 0x0F) << 10) | (b[23] << 2) | ((b[22] & 0xC0) >> 6)) };
+        if (kind === "VP8 ") return { w: u16(b, 26, true) & 0x3FFF, h: u16(b, 28, true) & 0x3FFF };
+      }
+      if (b.length > 4 && b[0] === 0xFF && b[1] === 0xD8) { /* JPEG SOF */
+        var o = 2;
+        while (o + 9 < b.length) {
+          if (b[o] !== 0xFF) { o++; continue; }
+          var marker = b[o + 1];
+          if (marker === 0xC0 || marker === 0xC1 || marker === 0xC2) {
+            return { h: u16(b, o + 5, false), w: u16(b, o + 7, false) };
+          }
+          if (marker === 0xD9 || marker === 0xDA) break;
+          var len = u16(b, o + 2, false);
+          if (len < 2) break;
+          o += 2 + len;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function parseExif(b) {
+    var out = {};
+    try {
+      if (!(b.length > 4 && b[0] === 0xFF && b[1] === 0xD8)) return out;
+      var o = 2, tiff = -1;
+      while (o + 4 < b.length) {
+        if (b[o] !== 0xFF) { o++; continue; }
+        var marker = b[o + 1];
+        if (marker === 0xDA || marker === 0xD9) break;
+        var len = u16(b, o + 2, false);
+        if (len < 2) break;
+        if (marker === 0xE1 && ascii(b, o + 4, 4) === "Exif") { tiff = o + 10; break; }
+        o += 2 + len;
+      }
+      if (tiff < 0 || tiff + 8 > b.length) return out;
+      var le = ascii(b, tiff, 2) === "II";
+      if (!le && ascii(b, tiff, 2) !== "MM") return out;
+      var typeSize = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+      function valOff(entry) {
+        var type = u16(b, entry + 2, le), count = u32(b, entry + 4, le);
+        var total = (typeSize[type] || 1) * count;
+        return total <= 4 ? entry + 8 : tiff + u32(b, entry + 8, le);
+      }
+      function readVal(entry) {
+        var type = u16(b, entry + 2, le), count = u32(b, entry + 4, le), off = valOff(entry);
+        if (off < 0 || off >= b.length) return null;
+        if (type === 2) return ascii(b, off, Math.min(count, 200));
+        if (type === 3) return count === 1 ? u16(b, off, le) : null;
+        if (type === 4) return count === 1 ? u32(b, off, le) : null;
+        if (type === 5 || type === 10) {
+          var vals = [];
+          for (var i = 0; i < Math.min(count, 4); i++) {
+            var num = u32(b, off + i * 8, le), den = u32(b, off + i * 8 + 4, le);
+            vals.push(den ? num / den : 0);
+          }
+          return vals;
+        }
+        return null;
+      }
+      function readIfd(off, cb) {
+        if (off < 0 || off + 2 > b.length) return;
+        var n = u16(b, off, le);
+        for (var i = 0; i < n; i++) {
+          var entry = off + 2 + i * 12;
+          if (entry + 12 > b.length) break;
+          cb(u16(b, entry, le), entry);
+        }
+      }
+      var exifIfd = 0, gpsIfd = 0;
+      readIfd(tiff + u32(b, tiff + 4, le), function (tag, entry) {
+        if (tag === 0x010F) out.make = readVal(entry) || out.make;
+        else if (tag === 0x0110) out.model = readVal(entry) || out.model;
+        else if (tag === 0x0132) out.captured = readVal(entry) || out.captured;
+        else if (tag === 0x8769) exifIfd = readVal(entry) || 0;
+        else if (tag === 0x8825) gpsIfd = readVal(entry) || 0;
+      });
+      if (exifIfd) readIfd(tiff + exifIfd, function (tag, entry) {
+        if (tag === 0x9003) out.captured = readVal(entry) || out.captured;
+      });
+      if (gpsIfd) {
+        var latRef = "", lngRef = "", lat = null, lng = null;
+        readIfd(tiff + gpsIfd, function (tag, entry) {
+          if (tag === 1) latRef = readVal(entry) || "";
+          else if (tag === 2) lat = readVal(entry);
+          else if (tag === 3) lngRef = readVal(entry) || "";
+          else if (tag === 4) lng = readVal(entry);
+        });
+        function dms(v) { return (v && v.length >= 3) ? v[0] + v[1] / 60 + v[2] / 3600 : null; }
+        var la = dms(lat), ln = dms(lng);
+        if (la != null && ln != null && (la || ln)) {
+          out.gpsLat = Math.round((latRef === "S" ? -la : la) * 1e6) / 1e6;
+          out.gpsLng = Math.round((lngRef === "W" ? -ln : ln) * 1e6) / 1e6;
+        }
+      }
+      if (out.captured) {
+        var m = String(out.captured).match(/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2})/);
+        if (m) out.captured = m[3] + "/" + m[2] + "/" + m[1] + ", " + m[4] + ":" + m[5];
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function pdfText(b) {
+    var s = "", chunk = 32768;
+    for (var i = 0; i < b.length; i += chunk) {
+      s += String.fromCharCode.apply(null, Array.prototype.slice.call(b.subarray(i, i + chunk)));
+    }
+    return s;
+  }
+  function pdfString(raw) {
+    if (!raw) return "";
+    raw = raw.replace(/\\([nrtbf()\\])/g, function (m, c) {
+      return { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f", "(": "(", ")": ")", "\\": "\\" }[c] || c;
+    });
+    if (raw.charCodeAt(0) === 0xFE && raw.charCodeAt(1) === 0xFF) { /* UTF-16BE */
+      var out = "";
+      for (var i = 2; i + 1 < raw.length; i += 2) out += String.fromCharCode((raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1));
+      return out.trim();
+    }
+    return raw.trim();
+  }
+  function pdfDate(raw) {
+    if (!raw) return "";
+    var m = String(raw).match(/D:(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?/);
+    if (!m) return "";
+    return (m[3] || "01") + "/" + (m[2] || "01") + "/" + m[1] +
+      (m[4] ? ", " + m[4] + ":" + (m[5] || "00") : "");
+  }
+  function parsePdf(b) {
+    var out = {};
+    try {
+      if (ascii(b, 0, 4) !== "%PDF") return out;
+      var s = pdfText(b);
+      var pages = (s.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
+      if (!pages) {
+        var counts = s.match(/\/Count\s+(\d+)/g) || [], best = 0;
+        counts.forEach(function (c) { var n = parseInt(c.replace(/\D+/g, ""), 10); if (n > best) best = n; });
+        pages = best;
+      }
+      if (pages) out.pages = pages;
+      var t = s.match(/\/Title\s*\(([^)]*)\)/);
+      if (t && pdfString(t[1])) out.title = pdfString(t[1]).slice(0, 120);
+      var cd = s.match(/\/CreationDate\s*\(([^)]*)\)/);
+      if (cd && pdfDate(cd[1])) out.created = pdfDate(cd[1]);
+      var md = s.match(/\/ModDate\s*\(([^)]*)\)/);
+      if (md && pdfDate(md[1]) && pdfDate(md[1]) !== out.created) out.modified = pdfDate(md[1]);
+    } catch (e) {}
+    return out;
+  }
+
+  function extractMeta(file, buf) {
+    var meta = {};
+    try {
+      var b = new Uint8Array(buf || []);
+      var dim = imageSize(b);
+      if (dim && dim.w && dim.h) { meta.w = dim.w; meta.h = dim.h; }
+      var ex = parseExif(b);
+      ["make", "model", "captured", "gpsLat", "gpsLng"].forEach(function (k) {
+        if (ex[k] != null && ex[k] !== "") meta[k] = ex[k];
+      });
+      var pdf = parsePdf(b);
+      ["pages", "title", "created", "modified"].forEach(function (k) {
+        if (pdf[k] != null && pdf[k] !== "") meta[k] = pdf[k];
+      });
+    } catch (e) {}
+    if (file && file.lastModified) meta.lastModified = file.lastModified;
+    return meta;
+  }
+
+  var locPromise = null;
+  function reverseGeocode(lat, lng) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(v) { if (!done) { done = true; resolve(v || ""); } }
+      var to = setTimeout(function () { finish(""); }, 4000);
+      try {
+        fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" +
+              encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lng) +
+              "&localityLanguage=bn")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            clearTimeout(to);
+            if (!j) return finish("");
+            var parts = [];
+            [j.locality, j.city, j.principalSubdivision].forEach(function (p) {
+              if (p && parts.indexOf(p) < 0) parts.push(p);
+            });
+            finish(parts.join(", ").slice(0, 120));
+          })
+          .catch(function () { clearTimeout(to); finish(""); });
+      } catch (e) { clearTimeout(to); finish(""); }
+    });
+  }
+  function getLocation() {
+    if (locPromise) return locPromise;
+    locPromise = new Promise(function (resolve) {
+      try {
+        if (!navigator.geolocation) return resolve({ unavailable: 1 });
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var lat = Math.round(pos.coords.latitude * 1e6) / 1e6;
+          var lng = Math.round(pos.coords.longitude * 1e6) / 1e6;
+          var loc = { lat: lat, lng: lng, acc: Math.round(pos.coords.accuracy || 0), at: Date.now() };
+          reverseGeocode(lat, lng).then(function (place) {
+            if (place) loc.place = place;
+            resolve(loc);
+          });
+        }, function (err) {
+          resolve(err && err.code === 1 ? { denied: 1 } : { unavailable: 1 });
+        }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+      } catch (e) { resolve({ unavailable: 1 }); }
+    });
+    return locPromise;
+  }
+
+  function readBuf(file) {
+    return new Promise(function (resolve) {
+      try {
+        var rd = new FileReader();
+        rd.onerror = function () { resolve(null); };
+        rd.onload = function () { resolve(rd.result); };
+        rd.readAsArrayBuffer(file);
+      } catch (e) { resolve(null); }
+    });
+  }
+  /* Collect metadata + location for one file. Never rejects. */
+  function collect(file) {
+    return Promise.all([readBuf(file), getLocation()]).then(function (r) {
+      return { meta: extractMeta(file, r[0]), loc: r[1] };
+    }).catch(function () {
+      return { meta: {}, loc: { unavailable: 1 } };
+    });
+  }
+
+  function typeLabel(d) {
+    var ext = String((d && d.name) || "").split(".").pop().toUpperCase();
+    var t = String((d && d.type) || "");
+    if (t === "application/pdf" || ext === "PDF") return "PDF";
+    if (t.indexOf("image/") === 0 || ["JPG", "JPEG", "PNG", "WEBP", "GIF"].indexOf(ext) >= 0)
+      return (ext || "ছবি") + " ছবি";
+    return ext || t || "";
+  }
+  function locText(d) {
+    var loc = d && d.loc;
+    if (!loc) return "";
+    if (loc.place) return loc.place;
+    if (loc.lat != null && loc.lng != null) return loc.lat + ", " + loc.lng;
+    if (loc.denied) return "অনুমতি দেওয়া হয়নি";
+    if (loc.unavailable) return "পাওয়া যায়নি";
+    return "";
+  }
+  function mapUrl(d) {
+    var loc = d && d.loc, meta = (d && d.meta) || {};
+    var lat = loc && loc.lat != null ? loc.lat : meta.gpsLat;
+    var lng = loc && loc.lng != null ? loc.lng : meta.gpsLng;
+    if (lat == null || lng == null) return "";
+    return "https://www.google.com/maps/search/?api=1&query=" + lat + "," + lng;
+  }
+  /* Rows for the Internal Details panel: [label, value] pairs.
+     Missing fields are omitted; nothing is invented. */
+  function detailRows(d, fmtSize, fmtDateTime) {
+    var meta = (d && d.meta) || {}, rows = [];
+    function add(label, value) { if (value != null && value !== "") rows.push([label, String(value)]); }
+    add("ফাইলের নাম", d && d.name);
+    add("ধরন", typeLabel(d));
+    add("সাইজ", fmtSize ? fmtSize(d && d.size) : (d && d.size));
+    if (meta.w && meta.h) add("ছবির মাপ", meta.w + " × " + meta.h + " px");
+    if (meta.pages) add("পেজ", meta.pages + " পেজ");
+    add("শিরোনাম", meta.title);
+    add("তোলার তারিখ", meta.captured);
+    add("তৈরির তারিখ", meta.created);
+    add("পরিবর্তনের তারিখ", meta.modified);
+    var device = [meta.make, meta.model].filter(Boolean).join(" ").trim();
+    add("ডিভাইস", device);
+    if (meta.gpsLat != null && meta.gpsLng != null)
+      add("ছবির GPS লোকেশন", meta.gpsLat + ", " + meta.gpsLng);
+    if (meta.lastModified && fmtDateTime) add("ফাইলের তারিখ", fmtDateTime(meta.lastModified));
+    add("আপলোডের লোকেশন", locText(d));
+    if (d && d.at && fmtDateTime) add("আপলোডের সময়", fmtDateTime(d.at));
+    return rows;
+  }
+
+  var api = {
+    extractMeta: extractMeta, parseExif: parseExif, parsePdf: parsePdf,
+    imageSize: imageSize, getLocation: getLocation, collect: collect,
+    typeLabel: typeLabel, locText: locText, mapUrl: mapUrl, detailRows: detailRows
+  };
+  if (typeof window !== "undefined") window.DSE_DOCMETA = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();
+</script>
 <script>
 (function () {
   var QUESTIONS = [{"label": "Customer's Name:", "kind": 0, "options": []}, {"label": "Marital Status:", "kind": 4, "options": ["Married", "Single"]}, {"label": "Customer's Email:", "kind": 0, "options": []}, {"label": "Customer's Phone :", "kind": 0, "options": []}, {"label": "Father's Phone:", "kind": 0, "options": []}, {"label": "Your Father's Last Occupation:", "kind": 4, "options": ["Business", "Service", "Others"]}, {"label": "Mother'S Phone:", "kind": 0, "options": []}, {"label": "Mother'S Occupation", "kind": 0, "options": []}, {"label": "Your Education:", "kind": 4, "options": ["HSC", "Honours", "Master's"]}, {"label": "Last Educational Institution:", "kind": 0, "options": []}, {"label": "Spouse Name:", "kind": 0, "options": []}, {"label": "Spouse Mobile:", "kind": 0, "options": []}, {"label": "Spouse profession:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address:", "kind": 0, "options": []}, {"label": "Duration in Present Address:", "kind": 0, "options": []}, {"label": "Loan Details: Type Bank Name and EMI Amount only.", "kind": 1, "options": []}, {"label": "Card Details: Type Bank Name and Card Limit.", "kind": 1, "options": []}, {"label": "Your Bank Account Number", "kind": 0, "options": []}, {"label": "Reference:1,", "kind": 2, "options": ["আপনার রিলেটিভ থেকে একজনকে রেফারেন্স দিবেন"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}, {"label": "Reference: 2,", "kind": 2, "options": ["আপনার যে কোন একজন কলিগ"]}, {"label": "Name", "kind": 0, "options": []}, {"label": "Relation With Applicant:", "kind": 0, "options": []}, {"label": "Occupation", "kind": 0, "options": []}, {"label": "Resident Status:", "kind": 4, "options": ["Owned", "Parents", "Rented", "Company Provided"]}, {"label": "Present Address of Reference:", "kind": 0, "options": []}, {"label": "His/Her Current Organization Name", "kind": 0, "options": []}, {"label": "His/Her Company Address:", "kind": 0, "options": []}, {"label": "Designation:", "kind": 0, "options": []}, {"label": "Reference Mobile", "kind": 0, "options": []}];
@@ -159,7 +484,9 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
     var box = $("upList"); if (!box) return;
     if (!draftDocs.length) { box.innerHTML = '<p style="margin:0">এখনো কোনো ডকুমেন্ট যোগ হয়নি।</p>'; return; }
     box.innerHTML = draftDocs.map(function (d, i) {
+      var locT = window.DSE_DOCMETA ? DSE_DOCMETA.locText(d) : "";
       return '<div class="up-row"><b>📄 ' + esc(d.name) + '</b><span>' + esc(fmtSize(d.size)) +
+        (locT ? ' • 📍 ' + esc(locT) : '') +
         '</span><button type="button" data-up-del="' + i + '">সরান</button></div>';
     }).join("");
     box.querySelectorAll("[data-up-del]").forEach(function (b) {
@@ -177,8 +504,15 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
           var rd = new FileReader();
           rd.onerror = function () { rejected.push(f.name); resolve(); };
           rd.onload = function () {
-            draftDocs.push({ name: f.name, type: f.type || "", size: f.size, data: rd.result, at: Date.now() });
-            added++; resolve();
+            var dataUrl = rd.result;
+            var finish = function (extra) {
+              var rec = { name: f.name, type: f.type || "", size: f.size, data: dataUrl, at: Date.now() };
+              if (extra) { rec.meta = extra.meta; rec.loc = extra.loc; }
+              draftDocs.push(rec);
+              added++; resolve();
+            };
+            if (window.DSE_DOCMETA) DSE_DOCMETA.collect(f).then(finish, function () { finish(null); });
+            else finish(null);
           };
           rd.readAsDataURL(f);
         });
@@ -282,7 +616,8 @@ h1{font-size:21px;margin:0 0 6px;line-height:1.35}
     submitAnswers: submitAnswers,
     onSubmit: onSubmit,
     addDraftFiles: addDraftFiles,
-    draftDocs: function () { return draftDocs.slice(); }
+    draftDocs: function () { return draftDocs.slice(); },
+    docMeta: window.DSE_DOCMETA || null
   };
 })();
 </script>
