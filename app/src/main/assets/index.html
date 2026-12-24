@@ -791,6 +791,7 @@ body.upd-checking .app{visibility:hidden}
 .cust-link-btns{display:flex;gap:7px}.cust-link-btns button{flex:1;padding:10px 4px;border-radius:20px;border:1px solid rgba(207,189,255,.4);background:linear-gradient(135deg,#6C38DE,#AF0093);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer}
 .cust-link-qr{display:none;text-align:center;margin-top:10px}.cust-link-qr img,.cust-link-qr canvas{background:#fff;padding:8px;border-radius:12px;max-width:100%}
 .cust-link-msg,.cust-up-msg{font-size:12px;line-height:1.6;margin-top:8px;min-height:18px}
+.cust-link-owner{font-size:12px;line-height:1.6;margin:0 0 9px;opacity:.9;overflow-wrap:break-word}
 .cust-up-row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:7px;border-radius:12px;border:1px solid rgba(207,189,255,.3)}
 .cust-up-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .cust-src{display:inline-block;font-size:10.5px;font-weight:800;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
@@ -1367,7 +1368,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.11";
+  var CURRENT = "2.1.12";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1577,7 +1578,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.11</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.12</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1866,6 +1867,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
    <h3>🔗 আমার ফর্ম লিংক</h3>
    <p>এই লিংক কাস্টমারকে পাঠান। তিনি অ্যাপ বা লগইন ছাড়াই ব্রাউজারে ফর্ম পূরণ করে প্রয়োজনীয় ডকুমেন্টও আপলোড করতে পারবেন, আর সব তথ্য শুধু আপনার নিজের কাস্টমার ডিটেইলসে আসবে।</p>
    <div class="cust-link-url" id="custLinkUrl">লোড হচ্ছে…</div>
+   <div class="cust-link-owner" id="custLinkOwner"></div>
    <div class="cust-link-btns"><button type="button" id="custLinkShare">শেয়ার করুন</button><button type="button" id="custLinkCopy">লিংক কপি করুন</button><button type="button" id="custLinkQrBtn">QR Code</button></div>
    <div class="cust-link-qr" id="custLinkQrBox"><div id="custLinkQr"></div><div class="cust-link-url" id="custLinkQrUrl"></div></div>
    <div class="cust-link-msg" id="custLinkMsg" role="status"></div>
@@ -4841,13 +4843,34 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   function acct() { try { return JSON.parse(localStorage.getItem("acct") || "{}") || {}; } catch (e) { return {}; } }
   function isAdminCust() { return acct().role === "admin"; }
 
-  var PERSONAL_FORM_BASE = "https://mahamud-bd.github.io/DSE-Helper/customer-form.html";
-  function personalFormLink() { var k = accountKey(); return k ? PERSONAL_FORM_BASE + "?u=" + encodeURIComponent(k) : ""; }
+  /* Name-based link (2026-12-24): login name in the path, own unique
+     key in ?u=. Interim host is GitHub Pages (docs/404.html serves the
+     form for any /<name> path); slug is cosmetic, key decides owner. */
+  var PERSONAL_FORM_BASE = "https://dse-helper.web.app/";
+  function nameSlug() {
+    var n = String(acct().name || "").trim().toLowerCase();
+    n = n.normalize ? n.normalize("NFKD").replace(/[\u0300-\u036f]/g, "") : n;
+    n = n.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/g, "");
+    return n || "user";
+  }
+  function personalFormLink() { var k = accountKey(); return k ? PERSONAL_FORM_BASE + nameSlug() + "?u=" + encodeURIComponent(k) : ""; }
   function setLinkMsg(t) { var m = $("custLinkMsg"); if (m) m.textContent = t || ""; }
+  var lastLinkShown = null;
   function refreshPersonalLink() {
     var link = personalFormLink();
     ["custLinkShare", "custLinkCopy", "custLinkQrBtn"].forEach(function (id) { var b = $(id); if (b) b.disabled = !link; });
     var u = $("custLinkUrl"); if (u) { u.textContent = link || "আগে নিজের অ্যাকাউন্টে লগইন করুন। লগইন করলেই আপনার নিজের ফর্ম লিংক তৈরি হবে।"; u.title = link || ""; }
+    var a = acct(), ow = $("custLinkOwner");
+    if (ow) ow.textContent = link
+      ? "এই লিংকটি আপনার নিজের অ্যাকাউন্টের: " + (a.name || "") + (a.email ? " (" + a.email + ")" : "") +
+        " — " + (a.role === "admin" ? "Admin" : "সাধারণ ব্যবহারকারী") + "। কাস্টমারের জমা শুধু এই অ্যাকাউন্টেই আসবে।"
+      : "";
+    if (lastLinkShown !== null && lastLinkShown !== link) {
+      var box = $("custLinkQrBox"), holder = $("custLinkQr");
+      if (box) box.style.display = "none";
+      if (holder) holder.innerHTML = "";
+    }
+    lastLinkShown = link;
     var q = $("custLinkQrUrl"); if (q) q.textContent = link;
     return link;
   }
@@ -4875,10 +4898,11 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   function sharePersonalLink() {
     var link = refreshPersonalLink();
     if (!link) { setLinkMsg("আগে নিজের অ্যাকাউন্টে লগইন করুন।"); return Promise.resolve(false); }
-    var text = "আসসালামু আলাইকুম। অনুগ্রহ করে এই ফর্মটি পূরণ করুন এবং প্রয়োজনীয় ডকুমেন্ট আপলোড করুন:\n" + link + "\n— DSE Helper";
+    var a = acct();
+    var text = "আসসালামু আলাইকুম। অনুগ্রহ করে এই ফর্মটি পূরণ করুন এবং প্রয়োজনীয় ডকুমেন্ট আপলোড করুন:\n" + link + "\n— " + (a.name || "DSE Helper") + " (DSE Helper)";
     try {
       if (window.DSEShare && window.DSEShare.share) {
-        window.DSEShare.share("DSE Helper", text, link);
+        window.DSEShare.share("DSE Helper", text, "");
         setLinkMsg("শেয়ার মেনু থেকে WhatsApp, Messenger বা অন্য অ্যাপ বেছে পাঠান।");
         return Promise.resolve(true);
       }
@@ -4995,13 +5019,16 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
     return String(h >>> 0);
   }
   function accountKey() {
+    /* Identity = email (or name) + role + device. Email alone made an
+       admin and a general account sharing one email produce the SAME
+       link (2026-12-24 bug). No acct/role/device => no key, no link. */
     var a = acct();
+    var role = String(a.role || "").trim().toLowerCase();
     var email = String(a.email || "").trim().toLowerCase();
-    if (email) return "u_" + hashStr("CUSTTEST|" + email);
     var name = String(a.name || "").trim().toLowerCase();
     var dev = ""; try { dev = localStorage.getItem("dev_id") || ""; } catch (e) {}
-    if (name && dev) return "u_" + hashStr("CUSTTEST|" + name + "|" + dev);
-    return "";
+    if (!role || !dev || (!email && !name)) return "";
+    return "u_" + hashStr("CUSTTEST2|" + (email || name) + "|" + role + "|" + dev);
   }
   function bnNum(x) { var bn = "০১২৩৪৫৬৭৮৯"; return String(x).split("").map(function (c) { return bn[+c] || c; }).join(""); }
   function fmtDate(ts) {
@@ -5552,11 +5579,15 @@ window.AB_DATA = {"d":[["Aaheli Kabab & Restaurent","Dining","10% On Total Bill"
   window.DSE_CUST_LOAD = load;
   window.DSE_CUST_SUBMIT = submit;
   window.DSE_CUST_KEY = accountKey;
-  window.DSE_CUST_LINK = { link: personalFormLink, refresh: refreshPersonalLink, share: sharePersonalLink, copy: copyPersonalLink, qr: togglePersonalQr, sourceBadge: sourceBadge };
+  window.DSE_CUST_LINK = { link: personalFormLink, slug: nameSlug, refresh: refreshPersonalLink, share: sharePersonalLink, copy: copyPersonalLink, qr: togglePersonalQr, sourceBadge: sourceBadge };
   window.DSE_CUST_UP = { add: addDraftFiles, docs: function () { return draftDocs.slice(); }, render: renderDraftDocs,
     clear: function () { draftDocs = []; renderDraftDocs(); }, last: function () { return lastSubmitted; } };
   window.DSE_CUST_IS_ADMIN = isAdminCust;
   window.DSE_CUST_REFRESH_SHEET = refreshSheetButtons;
+  try {
+    window.addEventListener("storage", function (e) { if (!e || e.key === "acct" || e.key === "dev_id") refreshSheetButtons(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshPersonalLink(); });
+  } catch (e) {}
   window.DSE_CUST_MAKE_PDF = makePdf;
   window.DSE_CUST_FU = { status: fuStatus, date: fuDate, active: fuActive, due: fuDue, label: fuLabel, counts: fuCounts, sort: fuSort, filter: fuFilterRows, today: todayISO, setView: function (v, f) { fuView = !!v; if (f) fuFilter = f; render(); }, render: render, openDetail: openDetail };
   window.DSE_CUST_PDF_PAGE = { width: PDF_PAGE_W, height: PDF_PAGE_H };
@@ -6032,7 +6063,7 @@ function render(kind){
    ["🌙","Theme","থিম বদলান","menu:theme"],
    ["🌐","Language","বাংলা / English","menu:lang"],
    ["↗️","Share DSE Helper","অ্যাপ শেয়ার করুন","menu:share"],
-   ["⬆️","Check for update","v2.1.11","menu:chk"]];
+   ["⬆️","Check for update","v2.1.12","menu:chk"]];
   body.innerHTML="<h3>Menu</h3>"+rows(items);
  }
  body.querySelectorAll("[data-act]").forEach(function(b){
@@ -6533,10 +6564,10 @@ function checkUpdate(){
    function cmp(a,b){var pa=String(a).split("."),pb=String(b).split(".");
     for(var i=0;i<Math.max(pa.length,pb.length);i++){var na=parseInt(pa[i]||"0",10),nb=parseInt(pb[i]||"0",10);
      if(na!==nb)return na<nb?-1:1;}return 0;}
-   if(need&&cmp("2.1.11",need)<0){
+   if(need&&cmp("2.1.12",need)<0){
     toastPanel("Check for update","নতুন আপডেট আছে (v"+v+") — আপডেট স্ক্রিন খুলছে…");
     if(window.DSE_RECHECK)setTimeout(window.DSE_RECHECK,600);
-   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.11)।");
+   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.12)।");
   })
   .catch(function(){
    toastPanel("Check for update","আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন।");
@@ -6907,8 +6938,19 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
     var h = 5381; for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
     return String(h >>> 0);
   }
-  /* Same per-account key as Customer Details: each account sees only its own. */
+  /* Customer-docs key: same identity key as Customer Details / form
+     link (email-or-name + role + device), so public-form documents and
+     the app read the same path. Report key keeps the old derivation so
+     already-saved reports stay visible. */
   function accountKey() {
+    var a = acct(), role = String(a.role || "").trim().toLowerCase();
+    var email = String(a.email || "").trim().toLowerCase();
+    var name = String(a.name || "").trim().toLowerCase(), dev = "";
+    try { dev = localStorage.getItem("dev_id") || ""; } catch (e) {}
+    if (!role || !dev || (!email && !name)) return "";
+    return "u_" + hashStr("CUSTTEST2|" + (email || name) + "|" + role + "|" + dev);
+  }
+  function reportKey() {
     var a = acct(), email = String(a.email || "").trim().toLowerCase();
     if (email) return "u_" + hashStr("CUSTTEST|" + email);
     var name = String(a.name || "").trim().toLowerCase(), dev = "";
@@ -6916,7 +6958,7 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
     if (name && dev) return "u_" + hashStr("CUSTTEST|" + name + "|" + dev);
     return "";
   }
-  function reportPath() { var k = accountKey(); return k ? "report_test/" + k : ""; }
+  function reportPath() { var k = reportKey(); return k ? "report_test/" + k : ""; }
   function docPath(custId) { var k = accountKey(); return k && custId ? "custdocs_test/" + k + "/" + custId : ""; }
   function fbReady() {
     return new Promise(function (resolve, reject) {
@@ -6957,7 +6999,7 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
   }
   function renderSaved() {
     var box = $("rpSavedList"); if (!box) return;
-    if (!accountKey()) { box.innerHTML = '<p class="rp-note">আগে নিজের অ্যাকাউন্টে লগইন করুন। সেভ করা রিপোর্ট শুধু আপনার অ্যাকাউন্টেই দেখা যাবে।</p>'; return; }
+    if (!reportKey()) { box.innerHTML = '<p class="rp-note">আগে নিজের অ্যাকাউন্টে লগইন করুন। সেভ করা রিপোর্ট শুধু আপনার অ্যাকাউন্টেই দেখা যাবে।</p>'; return; }
     if (!savedReports.length) { box.innerHTML = '<p class="rp-note">এখনো কোনো রিপোর্ট সেভ করা হয়নি। ওপরে “সেভ করুন” চাপলেই এখানে থাকবে।</p>'; return; }
     box.innerHTML = savedReports.map(function (r) {
       var armed = rpDelArm === r.id;
@@ -6990,7 +7032,7 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
     return true;
   }
   function loadSaved() {
-    var key = accountKey();
+    var key = reportKey();
     if (!key) { savedReports = []; renderSaved(); return Promise.resolve(savedReports); }
     var local = localGet("rp_saved_" + key);
     return fbReady().then(function () {
@@ -7008,7 +7050,7 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
     });
   }
   function saveReport() {
-    var key = accountKey();
+    var key = reportKey();
     if (!key) { rpMsg("আগে নিজের অ্যাকাউন্টে লগইন করুন। লগইন ছাড়া রিপোর্ট সেভ করা যাবে না।"); return Promise.resolve(false); }
     var r = currentReport();
     if (!r.salary && !r.limit && !r.existing && !r.proposedEmi) {
@@ -7032,7 +7074,7 @@ html[data-cosmic="light"] .rp-saved-row small,html[data-cosmic="light"] .cust-do
   function deleteSaved(id) {
     if (rpDelArm !== id) { rpDelArm = id; renderSaved(); return Promise.resolve(false); }
     rpDelArm = null;
-    var key = accountKey();
+    var key = reportKey();
     function done() {
       savedReports = savedReports.filter(function (x) { return x.id !== id; });
       renderSaved(); rpMsg("সেভ করা রিপোর্ট ডিলিট হয়েছে ✓");
