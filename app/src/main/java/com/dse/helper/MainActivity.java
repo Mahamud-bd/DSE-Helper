@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Message;
 import android.util.Base64;
 import android.view.KeyEvent;
+import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -30,6 +31,11 @@ public class MainActivity extends Activity {
     private static final int CREATE_DOC_REQUEST = 1002;
     private byte[] pendingDriveBytes;
     private String pendingDriveName;
+    // Document upload location (v2.1.13): pending WebView
+    // geolocation prompt waiting for the Android runtime permission.
+    private static final int GEO_PERMISSION_REQUEST = 1003;
+    private GeolocationPermissions.Callback geoCallback;
+    private String geoOrigin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +56,8 @@ public class MainActivity extends Activity {
         // showing the OLD page and a fix would never reach the phone.
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         s.setSupportMultipleWindows(true);
+        // Document upload location (v2.1.13).
+        s.setGeolocationEnabled(true);
         // Durable loading (v2.1.7): the app is served from a real https address
         // inside the phone (WebViewAssetLoader) instead of a local file
         // (file:///android_asset/...). A file:// page is forbidden by Android
@@ -102,6 +110,30 @@ public class MainActivity extends Activity {
                 return true;
             }
 
+            // Document upload location (v2.1.13): the page asks
+            // for geolocation only when a customer document is uploaded.
+            // Grant the WebView prompt only after the Android runtime
+            // permission; denying it just means no location is stored.
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin,
+                    GeolocationPermissions.Callback callback) {
+                boolean granted =
+                        checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                                == android.content.pm.PackageManager.PERMISSION_GRANTED
+                        || checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+                if (granted) {
+                    callback.invoke(origin, true, false);
+                    return;
+                }
+                geoCallback = callback;
+                geoOrigin = origin;
+                requestPermissions(new String[] {
+                        android.Manifest.permission.ACCESS_FINE_LOCATION,
+                        android.Manifest.permission.ACCESS_COARSE_LOCATION
+                }, GEO_PERMISSION_REQUEST);
+            }
+
             @Override
             public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
                 WebView temp = new WebView(view.getContext());
@@ -138,6 +170,20 @@ public class MainActivity extends Activity {
         // v2.1.7: the loader did not recognise the URL, the WebView tried a
         // real DNS lookup for it and failed (ERR_NAME_NOT_RESOLVED).
         webView.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/index.html");
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == GEO_PERMISSION_REQUEST && geoCallback != null) {
+            boolean granted = false;
+            for (int r : grantResults) {
+                if (r == android.content.pm.PackageManager.PERMISSION_GRANTED) granted = true;
+            }
+            geoCallback.invoke(geoOrigin, granted, false);
+            geoCallback = null;
+            geoOrigin = null;
+        }
     }
 
     @Override
