@@ -5,6 +5,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DSE Helper</title>
+<script id="dseThemeEarly">(function(){try{var c=localStorage.getItem("dse_cosmic");if(c!=="light"&&c!=="dark"){var k=localStorage.getItem("skin");c=k==="white"?"light":k==="black"?"dark":"dark";}var r=document.documentElement;r.dataset.theme=c;r.dataset.cosmic=c;r.dataset.skin=c==="light"?"white":"black";}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
+
 
 <script>window.onerror=function(m,u,l){var d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#7a1020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px";d.textContent="Error: "+m+(l?" (line "+l+")":"");(document.body||document.documentElement).appendChild(d)};</script>
 <style>
@@ -428,7 +430,7 @@ body{background:linear-gradient(160deg,var(--g1),var(--g2)) fixed;overflow-x:hid
 body::before,body::after{content:"";position:fixed;z-index:-1;width:90vmax;height:90vmax;border-radius:50%;pointer-events:none}
 body::before{top:-40vmax;left:-40vmax;background:radial-gradient(circle,var(--gb1),transparent 65%);opacity:.6}
 body::after{bottom:-45vmax;right:-40vmax;background:radial-gradient(circle,var(--gb2),transparent 65%);opacity:.5}
-.card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,.sw-b,.sw-t,.theme,.acct button,.apanel .gbtn,.gcard .gbtn,#dbr .card,#dbr .toggle,#dbr .btn.s,#comm .sec,#comm .hero,#comm .btn.s,#comm .kpi,#comm .step,#comm .tiers li{background:var(--gs);border:1px solid var(--gl);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,.sw-b,.sw-t,.theme,.acct button,.apanel .gbtn,.gcard .gbtn,#dbr .card,#dbr .toggle,#dbr .btn.s,#comm .sec,#comm .hero,#comm .btn.s,#comm .kpi,#comm .step,#comm .tiers li{background:var(--gs);border:1px solid var(--gl);}
 .card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,#dbr .card,#comm .sec,#comm .hero{box-shadow:var(--gsh)}
 .calc{border-left:4px solid var(--gp)}
 #dbr .toggle,#comm .kpi,#comm .step,#comm .tiers li{background:var(--gs2)}
@@ -437,11 +439,11 @@ body::after{bottom:-45vmax;right:-40vmax;background:radial-gradient(circle,var(-
 #comm .hero small,#comm .kpi span{color:var(--gm)}
 #comm .btn.p,#dbr .btn.p{background:var(--gp);color:var(--gon)}
 .sw-b.on,.ag-p,.gbtn.p,.av,.pick .chip.on{color:var(--gon)!important}
-aside,.topbar{background:var(--gside);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+aside,.topbar{background:var(--gside);}
 .topbar{border-bottom:1px solid var(--gl)}aside{border-right:1px solid var(--gl)}
 .switcher{background:transparent}
 .calc input,.tf,.ag-card input[type=date]{background:var(--gs2)}
-#dbr .dlg{background:var(--gpop);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--gl)}
+#dbr .dlg{background:var(--gpop);border:1px solid var(--gl)}
 #gate{background:linear-gradient(160deg,var(--g1),var(--g2))}
 /* ===== fit any phone screen ===== */
 img,svg,input,select,textarea{max-width:100%}
@@ -455,7 +457,7 @@ td,th,.card-h h3,.row b,.ag-row b{overflow-wrap:anywhere}
 body{background:radial-gradient(circle at 18% 22%,var(--gl) 0 4px,transparent 5px),radial-gradient(circle at 82% 14%,var(--gl) 0 8px,transparent 9px),radial-gradient(circle at 70% 58%,var(--gl) 0 3px,transparent 4px),radial-gradient(circle at 12% 78%,var(--gl) 0 7px,transparent 8px),radial-gradient(circle at 90% 88%,var(--gl) 0 5px,transparent 6px),linear-gradient(160deg,var(--g1),var(--g2));background-attachment:fixed}
 @media(prefers-reduced-motion:no-preference){body::before{animation:abd1 26s ease-in-out infinite alternate}body::after{animation:abd2 32s ease-in-out infinite alternate}}
 @keyframes abd1{to{transform:translate(14vmax,10vmax) scale(1.15)}}@keyframes abd2{to{transform:translate(-12vmax,-8vmax) scale(1.1)}}
-.card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,#dbr .card,#comm .sec,#comm .hero{border-radius:22px;border:1px solid var(--gl);background:radial-gradient(circle at 93% 14%,var(--gl) 0 2.5px,transparent 3.5px),radial-gradient(circle at 88% 22%,var(--gs2) 0 1.5px,transparent 2.5px),radial-gradient(130% 70% at 0% 0%,var(--gs2),transparent 55%),linear-gradient(160deg,var(--gs2),transparent 45%,var(--gs)),var(--gs);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 2px 1px var(--gl),inset 0 -14px 24px var(--gs),inset 10px 0 22px var(--gs),var(--gsh)}
+.card,.ag-card,.search,.note,.calc,.gcard,.apanel,.skins,#dbr .card,#comm .sec,#comm .hero{border-radius:22px;border:1px solid var(--gl);background:radial-gradient(circle at 93% 14%,var(--gl) 0 2.5px,transparent 3.5px),radial-gradient(circle at 88% 22%,var(--gs2) 0 1.5px,transparent 2.5px),radial-gradient(130% 70% at 0% 0%,var(--gs2),transparent 55%),linear-gradient(160deg,var(--gs2),transparent 45%,var(--gs)),var(--gs);box-shadow:inset 0 2px 1px var(--gl),inset 0 -14px 24px var(--gs),inset 10px 0 22px var(--gs),var(--gsh)}
 .sw-b,.acct button,.gbtn,#dbr .toggle,.chip{border-radius:16px;box-shadow:inset 0 1px 0 var(--gl),0 3px 8px rgba(20,40,100,.12)}
 .sw-b.on,.ag-p,.gbtn.p,#comm .btn.p,#dbr .btn.p{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),var(--gp);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 16px rgba(40,80,200,.35)}
 .tf,.calc input,#dbr .inp,.ag-card input[type=date],.search{border-radius:14px;box-shadow:inset 0 2px 6px rgba(20,40,100,.14),inset 0 1px 0 var(--gl)}
@@ -469,7 +471,7 @@ body{background:radial-gradient(circle at 18% 22%,var(--gl) 0 4px,transparent 5p
 .of-o{margin:6px 0 4px;font-weight:600;color:var(--pri)}.of-it .chip{margin-top:8px}
 #abAdm{position:fixed;top:0;right:0;bottom:0;left:0;z-index:120;display:none;place-items:center;padding:20px;overflow:auto;background:rgba(5,15,35,.55)}#abAdm.show{display:grid}
 #abAdm .gbtn{display:block;width:100%;margin-top:8px}#abAdm textarea{resize:none}
-#abT{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;padding:8px 16px;border-radius:20px;background:var(--gside);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#abT.show{opacity:1}
+#abT{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:200;padding:8px 16px;border-radius:20px;background:var(--gside);color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;}#abT.show{opacity:1}
 /* ===== compact: fit one screen ===== */
 @media(max-width:860px){body{font-size:13px}.ag-card,#dbr .card,#comm .sec{padding:10px 12px}.card-h{padding:6px 12px}.gcard{padding:16px 14px}}
 /* ===== mobile: aside is sticky (expands as a panel under the top bar) ===== */
@@ -483,7 +485,7 @@ html:root .topbar{order:0}html:root main{order:2}
 /* ===== simpler mobile UI ===== */
 @media(max-width:860px){.hint,.acct .nm small{display:none!important}.acct{margin-bottom:6px}.switcher{margin-bottom:6px}}
 /* ===== smooth scrolling: native page scroll, no heavy blur on scrolling content ===== */
-.card,.ag-card,.search,.note,.calc,.skins,#dbr .card,#comm .sec,#comm .hero,.topbar,aside,.switcher,.sw-b,.chip,.gbtn,.acct button,.tf{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card,.ag-card,.search,.note,.calc,.skins,#dbr .card,#comm .sec,#comm .hero,.topbar,aside,.switcher,.sw-b,.chip,.gbtn,.acct button,.tf{}
 #out .card{content-visibility:visible;contain-intrinsic-size:none}
 @media(max-width:860px){
 html:root,html:root body{height:auto;min-height:100%;overflow:visible}
@@ -598,7 +600,7 @@ body.open .sbm{transform:none;visibility:visible;transition:transform .22s ease-
 /* v2.1.7f glass panel + All Categories folder (v2.1.7g: floating pill removed) */
 .sbm-catsview{box-sizing:border-box;height:100%;overflow-x:hidden;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
 .sbm-catsview::-webkit-scrollbar{display:none}
-.sbm{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.sbm{}
 /* ===== v2.1.7j: popup menu — centered glass popup for the tool tabs +
    All Categories. v2.1.7m: the popup LITERALLY reuses the drawer's own
    declarations (var(--gs2)/var(--gs)/var(--gpop)/var(--nn)/var(--ng)/
@@ -606,7 +608,7 @@ body.open .sbm{transform:none;visibility:visible;transition:transform .22s ease-
    the drawer in BOTH app themes. Never var(--bg)/var(--surface). ===== */
 .dse-pop-wrap{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,10,30,.55)}
 .dse-pop-wrap.open{display:flex}
-.dse-pop{width:100%;max-width:340px;max-height:82vh;overflow:auto;border-radius:18px;background:linear-gradient(160deg,var(--gs2),transparent 60%),var(--gpop);color:var(--gi);border:1px solid var(--nn);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 18px var(--ng),inset 0 1px 0 var(--gl);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.dse-pop{width:100%;max-width:340px;max-height:82vh;overflow:auto;border-radius:18px;background:linear-gradient(160deg,var(--gs2),transparent 60%),var(--gpop);color:var(--gi);border:1px solid var(--nn);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 18px var(--ng),inset 0 1px 0 var(--gl);}
 .dse-pop-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;font-weight:700;font-size:16px;color:var(--gi)}
 .dse-pop-x{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--gs2);border:1px solid var(--nn);color:var(--gi);font-size:17px;display:grid;place-items:center;flex:none}
 .dse-pop-list{padding:4px 12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -702,7 +704,7 @@ html:root #acBtn{display:none!important}
 }
 
 /* ===== Admin panel — professional redesign (added) ===== */
-#abAdm{background:rgba(5,12,32,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#abAdm{background:rgba(5,12,32,.62);}
 #abAdm .gcard{max-width:460px;padding:0;overflow:hidden;text-align:left;border-radius:20px;box-shadow:0 24px 60px rgba(2,8,30,.45)}
 #abAdm .ab-head{background:linear-gradient(135deg,#0b3d91,#1d7be0 55%,#7b2ff7);color:#fff;padding:20px 22px 18px;position:relative}
 #abAdm .ab-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;margin-bottom:8px}
@@ -1060,7 +1062,7 @@ body.home-mode #homePage{display:block;position:fixed;inset:0;z-index:1;width:10
 .home-title{bottom:calc(76px + env(safe-area-inset-bottom,0px));margin:0;font-size:28px}
 .home-welcome{bottom:calc(50px + env(safe-area-inset-bottom,0px));margin:0;color:rgba(255,255,255,.92)}
 .home-date{bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;width:fit-content;max-width:92vw;border:1px solid rgba(139,233,255,.5);background:rgba(7,22,51,.55);color:#dff7ff}
-body.home-mode .topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(180deg,rgba(4,12,34,.72),rgba(4,12,34,.18));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.home-mode .topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(180deg,rgba(4,12,34,.72),rgba(4,12,34,.18));}
 /* Slide drawer (all widths): former side-menu rows visible again,
    tool rows removed from the drawer (tools live in the popup now). */
 .sbm{display:block;position:fixed;z-index:60;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(318px,calc(100vw - 20px));border-radius:34px;overflow:hidden;transform:translateX(-130%);visibility:hidden;transition:transform .24s ease-out,visibility 0s .24s}
@@ -1081,7 +1083,7 @@ html:root body.home-mode #homePage{display:block;position:fixed;inset:0;z-index:
 html:root body.home-mode .home-video-wrap{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none;margin:0;padding:0;overflow:hidden;background:#071633}
 html:root body.home-mode #homeVideo{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-width:100vw;min-height:100dvh;display:block;object-fit:cover;object-position:center center;background:#071633;transform:scale(1.03)}
 html:root body.home-mode .home-fallback{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh}
-html:root body.home-mode .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root body.home-mode .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:transparent;border:0;box-shadow:none;}
 .home-logo{position:absolute;left:50%;bottom:calc(122px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;width:58px;height:58px;pointer-events:none;animation:homeLogoFloat 2.6s ease-in-out infinite}
 .home-logo img{width:58px;height:58px;border-radius:16px;display:block;border:2px solid rgba(34,211,238,.85);box-shadow:0 0 18px rgba(34,211,238,.55),0 10px 26px rgba(0,0,0,.45);animation:homeLogoPulse 2.6s ease-in-out infinite}
 .home-logo-ring{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(34,211,238,.95) 76%,rgba(123,47,247,.95) 88%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:homeLogoSpin 3.2s linear infinite}
@@ -1092,6 +1094,32 @@ html:root body.home-mode .home-title{bottom:calc(84px + env(safe-area-inset-bott
 html:root body.home-mode .home-welcome{bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.home-logo,.home-logo img,.home-logo-ring{animation:none!important}}
 </style>
+<style id="dseAdminCompact">
+/* Admin Panel compact: one small screen, 2x2 cards, section pages */
+html:root #abAdm{padding:10px!important}
+html:root #abAdm .gcard{max-width:520px!important;margin:0 auto!important;width:100%!important;box-sizing:border-box}
+html:root #abAdm .ab-head{padding:12px 16px 10px!important}
+html:root #abAdm .ab-head h1{font-size:17px!important}
+html:root #abAdm .ab-head p{font-size:11.5px!important}
+html:root #abAdm .ab-badge{margin-bottom:4px!important}
+html:root #abAdm .ab-body{padding:12px 14px 14px!important}
+html:root #abAdm .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+html:root #abAdm .ab-card{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(32,27,57,.92);border:1px solid rgba(108,56,222,.5);border-radius:14px;padding:14px 10px;text-align:left;color:#E6DEFF;font:inherit;min-width:0}
+html:root #abAdm .ab-card b{display:block;font-size:14.5px}
+html:root #abAdm .ab-card span{display:block;font-size:11.5px;color:#BDB2E8;margin-top:3px;line-height:1.35}
+html:root #abAdm .ab-stats{margin-top:10px!important;font-size:12px!important;padding:8px 10px!important}
+html:root #abAdm .ab-sec[hidden],html:root #abHome[hidden]{display:none!important}
+html:root #abAdm .ab-sec{margin-top:0!important;border-top:0!important;padding-top:0!important}
+html:root #abAdm .ab-back{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(58,50,102,.95);color:#fff;border-radius:9px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;margin-bottom:10px}
+html:root #abAdm .ab-sec h2{font-size:15px;margin:0 0 8px}
+html:root #abAdm .ab-steps{margin:0 0 10px!important;gap:6px!important}
+html:root #abAdm .ab-step{padding:7px 5px!important}
+html:root #abAdm textarea.tf{rows:2}
+html[data-cosmic="light"] #abAdm .ab-card{background:rgba(255,255,255,.85);color:#241b4d;border-color:rgba(108,56,222,.4)}
+html[data-cosmic="light"] #abAdm .ab-card span{color:#5a4f8a}
+</style>
+
+
 </head>
 <body>
 <script>
@@ -1368,7 +1396,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.13";
+  var CURRENT = "2.1.14";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1554,7 +1582,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 </script>
 
 
-
 <div class="app">
 <div class="topbar"><button class="menu-btn" id="menu" type="button" aria-label="Open slide menu">☰</button><button class="menu-btn" id="menuSide" type="button" aria-label="Open tools popup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9.5" y1="4" x2="9.5" y2="20"/></svg></button><div><b>DSE Helper</b><span id="cur">All categories</span></div><button class="lv-pill" id="lvPill" type="button" aria-label="Live"><i></i><span id="lvPillTx">Live</span></button><button class="ntf-bell" id="ntfBell" type="button" aria-label="Notifications">🔔<span class="ntf-badge" id="ntfBadge" hidden>0</span></button></div>
 <div class="scrim" id="scrim"></div>
@@ -1578,7 +1605,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.13</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.14</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -2494,7 +2521,7 @@ window.onerror = function(m, u, l) {
 
 ;
 try {
-  var _k = localStorage.getItem("skin") === "black" ? "black" : "white", _r = document.documentElement;
+  var _c = localStorage.getItem("dse_cosmic"), _k = _c === "light" ? "white" : _c === "dark" ? "black" : (localStorage.getItem("skin") === "white" ? "white" : "black"), _r = document.documentElement;
   _r.dataset.skin = _k;
   _r.dataset.theme = _k === "black" ? "dark" : "light";
 } catch (e) {
@@ -3088,6 +3115,7 @@ render();
     /* v2.1.7j: a popup entry is never re-opened from a popstate — step
        past it to the view underneath (Back from a tab opened out of
        the popup lands on the view before the popup, not the popup). */
+    if (st && st.indexOf("popup:sheet-") === 0) { if (window.DSE_SHEET_OPEN) window.DSE_SHEET_OPEN(st.slice(12)); return; }
     if (st === "cats" || st === "drawer" || (st && st.indexOf("popup:") === 0)) { try { history.back(); } catch (e) {} return; }
     if (document.body.classList.contains("open")) { document.body.classList.remove("open"); return; }
     if (window.DSE_POPUP_CLOSE) window.DSE_POPUP_CLOSE(false);
@@ -3335,7 +3363,7 @@ render();
     r.dataset.skin = k;
     r.dataset.theme = k === "black" ? "dark" : "light";
     try {
-      localStorage.setItem("skin", k);
+      localStorage.setItem("skin", k); localStorage.setItem("dse_cosmic", k === "black" ? "dark" : "light");
     } catch (e) {
     }
     b.textContent = k === "black" ? "\u2600\uFE0F" : "\u{1F319}";
@@ -3546,7 +3574,7 @@ try {
     document.addEventListener("click", function(e) {
       if (!pn.contains(e.target)) pn.classList.remove("show");
     });
-    $("apAdm").onclick = function() { pn.classList.remove("show"); window.abAdmin && window.abAdmin(); };
+    $("apAdm").onclick = function() { pn.classList.remove("show"); window._dseOrigin="account"; window.abAdmin && window.abAdmin(); };
     $("apPh").onclick = function() { pick(function(d) { if (!d) { var e = $("apErr"); if (e) e.textContent = t("photo_err"); return; } A.photo = d; sv(); av($("acAv"), A); }); };
     $("apSave").onclick = function() {
       var n = $("apName").value.trim().replace(/\s+/g, " "), p = $("apPin").value.trim();
@@ -3606,13 +3634,39 @@ try {
 }
 
 /* ===== ADMIN PANEL ===== */
-window.abAdmin = function() {
+window.abAdmin = function(sec) {
   var o = document.getElementById("abAdm");
   if (!o) {
     o = document.createElement("div"); o.id = "abAdm";
-    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body"><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><div class="ab-stats" id="abStats"></div><label for="abDev">' + t("ab_dev_l") + '</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">' + t("ab_hint") + '</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div id="abOut"></div><div class="fb-sec"><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div><div class="fb-sec"><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div><div class="fb-sec"><h2>' + t("nf_h") + '</h2><div class="fb-hint" id="fbNfEditTag" hidden></div><label for="fbNfTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNfTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNfBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNfBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="fb-nf-row"><button class="fb-btn" id="fbNfPick" type="button">' + t("nf_pick") + '</button><button class="fb-btn" id="fbNfRm" type="button" hidden>' + t("nf_rm") + '</button></div><input type="file" id="fbNfImg" accept="image/*" hidden><img class="fb-nf-prev" id="fbNfPrev" hidden alt=""><div class="gerr" id="fbNfEr"></div><button class="gbtn p" id="fbNfPub" type="button">' + t("nf_pub") + '</button> <button class="gbtn" id="fbNfCancel" type="button" hidden>' + t("nf_cancel_edit") + '</button><div id="fbNfList" style="margin-top:12px"></div></div></div></div>';
+    o.innerHTML = '<div class="gcard"><div class="ab-head"><span class="ab-badge">DSE Helper \u2022 Admin</span><h1>' + t("ab_h") + '</h1><p>' + t("ab_p") + '</p><button class="ab-x" id="abX" type="button" aria-label="Close">\u2715</button></div><div class="ab-body">'
+      + '<div id="abHome"><div class="ab-grid">'
+      + '<button type="button" class="ab-card" data-absec="code"><b>\u{1F511} \u0995\u09CB\u09A1 \u09A4\u09C8\u09B0\u09BF</b><span>Device ID \u09A6\u09BF\u09AF\u09BC\u09C7 \u0985\u09CD\u09AF\u09BE\u0995\u09CD\u099F\u09BF\u09AD\u09C7\u09B6\u09A8 \u0995\u09CB\u09A1</span></button>'
+      + '<button type="button" class="ab-card" data-absec="users"><b>\u{1F465} Live Users</b><span>\u09AC\u09CD\u09B2\u0995 / \u0986\u09A8\u09AC\u09CD\u09B2\u0995 / \u09A1\u09BF\u09B2\u09BF\u099F</span></button>'
+      + '<button type="button" class="ab-card" data-absec="notice"><b>\u{1F4E2} Notice</b><span>\u09B8\u09AC\u09BE\u0987\u0995\u09C7 \u09A8\u09CB\u099F\u09BF\u09B6 \u09AA\u09BE\u09A0\u09BE\u09A8</span></button>'
+      + '<button type="button" class="ab-card" data-absec="notify"><b>\u{1F514} Notification</b><span>\u099B\u09AC\u09BF\u09B8\u09B9 \u09AA\u09BE\u09A0\u09BE\u09A8</span></button>'
+      + '</div><div class="ab-stats" id="abStats"></div></div>'
+      + '<div class="ab-sec" id="abSec-code" hidden><button type="button" class="ab-back" data-abback="1">\u2190 Back</button><h2>\u{1F511} \u0995\u09CB\u09A1 \u09A4\u09C8\u09B0\u09BF</h2><div class="ab-steps"><div class="ab-step"><b>1</b><span>' + t("ab_s1") + '</span></div><div class="ab-step"><b>2</b><span>' + t("ab_s2") + '</span></div><div class="ab-step"><b>3</b><span>' + t("ab_s3") + '</span></div></div><label for="abDev">' + t("ab_dev_l") + '</label><input class="tf" id="abDev" maxlength="12" placeholder="' + t("ab_dev_ph") + '" autocapitalize="characters" autocomplete="off"><div class="gerr" id="abErr"></div><p class="ab-hint">' + t("ab_hint") + '</p><button class="gbtn p" id="abGen" type="button">' + t("ab_gen") + '</button><div id="abOut"></div></div>'
+      + '<div class="ab-sec fb-sec" id="abSec-users" hidden><button type="button" class="ab-back" data-abback="1">\u2190 Back</button><h2>' + t("fb_users_h") + '</h2><div id="fbUsers"><p class="fb-hint">' + t("fb_users_loading") + '</p></div></div>'
+      + '<div class="ab-sec fb-sec" id="abSec-notice" hidden><button type="button" class="ab-back" data-abback="1">\u2190 Back</button><h2>' + t("fb_ntc_h") + '</h2><label for="fbNtTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNtTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNtBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNtBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="gerr" id="fbNtEr"></div><button class="gbtn p" id="fbNtPub" type="button">' + t("fb_nt_pub") + '</button> <button class="gbtn" id="fbNtClr" type="button">' + t("fb_nt_clr") + '</button></div>'
+      + '<div class="ab-sec fb-sec" id="abSec-notify" hidden><button type="button" class="ab-back" data-abback="1">\u2190 Back</button><h2>' + t("nf_h") + '</h2><div class="fb-hint" id="fbNfEditTag" hidden></div><label for="fbNfTitle">' + t("fb_nt_title") + '</label><input class="tf" id="fbNfTitle" maxlength="120" placeholder="' + t("fb_nt_title_ph") + '" autocomplete="off"><label for="fbNfBody">' + t("fb_nt_body") + '</label><textarea class="tf" id="fbNfBody" rows="3" placeholder="' + t("fb_nt_body_ph") + '"></textarea><div class="fb-nf-row"><button class="fb-btn" id="fbNfPick" type="button">' + t("nf_pick") + '</button><button class="fb-btn" id="fbNfRm" type="button" hidden>' + t("nf_rm") + '</button></div><input type="file" id="fbNfImg" accept="image/*" hidden><img class="fb-nf-prev" id="fbNfPrev" hidden alt=""><div class="gerr" id="fbNfEr"></div><button class="gbtn p" id="fbNfPub" type="button">' + t("nf_pub") + '</button> <button class="gbtn" id="fbNfCancel" type="button" hidden>' + t("nf_cancel_edit") + '</button><div id="fbNfList" style="margin-top:12px"></div></div>'
+      + '</div></div>';
     document.body.appendChild(o);
     o.querySelector("#abX").onclick = function() { o.className = ""; };
+    window.abShowSec = function(sec) {
+      var home = o.querySelector("#abHome");
+      ["code", "users", "notice", "notify"].forEach(function(k) {
+        var el = o.querySelector("#abSec-" + k);
+        if (el) el.hidden = (k !== sec);
+      });
+      if (home) home.hidden = !!sec;
+      try { o.scrollTop = 0; } catch (e) {}
+    };
+    o.querySelectorAll("[data-absec]").forEach(function(b) {
+      b.onclick = function() { window.abShowSec(b.getAttribute("data-absec")); };
+    });
+    o.querySelectorAll("[data-abback]").forEach(function(b) {
+      b.onclick = function() { window.abShowSec(null); };
+    });
     o.querySelector("#abGen").onclick = function() {
       var d = abNorm(o.querySelector("#abDev").value), e = o.querySelector("#abErr");
       if (d.length !== 8) { e.textContent = "Device ID must be 8 letters/numbers, e.g. ABCD-EFGH."; return; }
@@ -3625,6 +3679,7 @@ window.abAdmin = function() {
   }
   try { fbAdminInit(o); } catch (e) {}
   if (window.abStatsUpd) window.abStatsUpd();
+  if (window.abShowSec) window.abShowSec(sec || null);
   o.className = "show";
 };
 /* ===== PARTNER DATA: d = discount [name, segment, offer, card, zone, address]; e = 0% EMI [name, segment, tenor, address, min] ===== */
@@ -6284,7 +6339,7 @@ html:root body.home-mode #homePage{z-index:1}
 /* Live + bell: small, top-right, on home screen (not in Menu) */
 #dseTopIcons{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:91;display:flex;gap:7px;align-items:center}
 #dseTopIcons .lv-pill{background:#e63950;color:#fff;font-weight:700;font-size:11px;padding:6px 12px;border-radius:999px;border:0;display:flex;gap:5px;align-items:center;cursor:pointer}
-#dseTopIcons .ntf-bell{position:relative;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;cursor:pointer}
+#dseTopIcons .ntf-bell{position:relative;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16px;cursor:pointer}
 #dseTopIcons .ntf-badge{position:absolute;top:-5px;right:-5px;background:#FF4FD8;color:#fff;font-size:9px;font-weight:800;min-width:16px;height:16px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 #dseTopIcons .ntf-badge[hidden]{display:none!important}
 /* glass surfaces across the whole app */
@@ -6292,7 +6347,7 @@ html:root .card,html:root .ag-card,html:root .calc,html:root .search,html:root .
 html:root #dbr .card,html:root #comm .card,html:root .cd-slot,html:root .cd-hint,
 html:root .doc-row,html:root .cust-row,html:root .lv-it,html:root .form-row{
 background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.3)!important;
-border-radius:20px!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+border-radius:20px!important;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 32px rgba(0,0,0,.28)!important;color:#fff!important}
 html:root input,html:root select,html:root textarea{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:14px!important;color:#fff!important}
 html:root input::placeholder,html:root textarea::placeholder{color:#C9C4DA!important}
@@ -6314,7 +6369,7 @@ html:root #homeNtf.on{transform:translateY(0)}
 /* bottom nav: exactly 5, one small horizontal row */
 #dseBnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:90;
 display:flex;flex-direction:row;justify-content:space-around;padding:7px 2px;border-radius:999px;
-background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+background:rgba(255,255,255,.12);
 border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 32px rgba(0,0,0,.28)}
 #dseBnav button{all:unset;box-sizing:border-box;flex:1;text-align:center;font:inherit;font-size:9.5px;color:#C9C4DA;cursor:pointer;padding:2px 4px;border-radius:999px}
 #dseBnav .i{font-size:16px;display:block;line-height:1.25}
@@ -6323,7 +6378,7 @@ border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,
 #dseSheetDim{position:fixed;inset:0;z-index:94;background:rgba(10,6,28,.55);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 #dseSheetDim.on{opacity:1;visibility:visible;transition:opacity .25s}
 #dseSheet{position:fixed;left:0;right:0;bottom:0;z-index:95;max-height:80dvh;overflow-y:auto;
-background:rgba(30,19,64,.97);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+background:rgba(30,19,64,.97);
 border-top:1px solid rgba(255,255,255,.3);border-radius:26px 26px 0 0;color:#fff;
 padding:10px 15px calc(84px + env(safe-area-inset-bottom,0px));
 transform:translateY(115%);transition:transform .35s cubic-bezier(.2,0,0,1);
@@ -6393,14 +6448,14 @@ function render(kind){
    ["👤","কাস্টমার ফর্ম","নতুন কাস্টমারের তথ্য","sbm:cform"],
    ["🗂️","কাস্টমার ডিটেইলস","তারিখ অনুযায়ী হিস্টোরি ও Follow-up","sbm:cust"]]);
  }else if(kind==="menu"){
+  var sndOn=true;try{sndOn=localStorage.getItem("dse_sound")!=="off";}catch(e){}
   var items=[
    ["👤","Account","আমার অ্যাকাউন্ট","menu:account"],
-   ["👥","Live Users","ব্লক / আনব্লক / ডিলিট (Admin)","menu:live"],
-   ["📢","Notices","নোটিশ পাঠান ও এডিট (Admin)","menu:notices"],
    ["🌙","Theme","থিম বদলান","menu:theme"],
    ["🌐","Language","বাংলা / English","menu:lang"],
+   [sndOn?"🔊":"🔇","সাউন্ড",sndOn?"ক্লিক সাউন্ড চালু":"ক্লিক সাউন্ড বন্ধ","menu:sound"],
    ["↗️","Share DSE Helper","অ্যাপ শেয়ার করুন","menu:share"],
-   ["⬆️","Check for update","v2.1.13","menu:chk"]];
+   ["⬆️","Check for update","v2.1.14","menu:chk"]];
   body.innerHTML="<h3>Menu</h3>"+rows(items);
  }
  body.querySelectorAll("[data-act]").forEach(function(b){
@@ -6409,10 +6464,10 @@ function render(kind){
 }
 function setNav(t){nav.querySelectorAll("button").forEach(function(b){
  b.classList.toggle("on",b.getAttribute("data-t")===t);});}
-function open(kind){
- if(cur===kind){close(true);return;}
+function open(kind,noPush){
+ if(cur===kind&&!noPush){close(true);return;}
  cur=kind;render(kind);sheet.classList.add("on");dim.classList.add("on");setNav(kind);
- if(window.DSE_HIST_PUSH)window.DSE_HIST_PUSH("popup:sheet-"+kind);
+ if(!noPush&&window.DSE_HIST_PUSH)window.DSE_HIST_PUSH("popup:sheet-"+kind);
 }
 function close(back){
  if(!cur)return;cur=null;sheet.classList.remove("on");dim.classList.remove("on");
@@ -6451,9 +6506,10 @@ nav.querySelectorAll("button").forEach(function(b){
  };
 });
 dim.onclick=function(){close(true);};
-window.addEventListener("popstate",function(){close(false);});
+window.addEventListener("popstate",function(e){var st=e.state&&e.state.app;if(st&&st.indexOf("popup:sheet-")===0)return;close(false);});
 var lcb=$("limitCatsBtn");if(lcb)lcb.onclick=function(){if(window.DSE_POPUP_OPEN)window.DSE_POPUP_OPEN("cats");};
 window.DSE_SHEET_CLOSE=close;
+window.DSE_SHEET_OPEN=function(k){open(k,true);};
 })();
 </script>
 
@@ -6464,7 +6520,7 @@ window.DSE_SHEET_CLOSE=close;
    Android WebView compositor (video freezes, taps stop registering).
    Keep the glass look with translucent solid colours instead. */
 html:root *,html:root *::before,html:root *::after{
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ }
 html:root body{animation:none!important}
 .dse-room{opacity:.45;pointer-events:none!important;z-index:0!important}
 html:root .card,html:root .ag-card,html:root .calc,html:root .search,html:root .head,
@@ -6738,11 +6794,11 @@ html:root .form-row,html:root .gcard,html:root .ntf-panel,html:root .cust-q,
 html:root .note,html:root .cust-fu-box,html:root .ntf-card{
 background:rgba(32,27,57,.82)!important;border:1px solid rgba(73,68,85,.9)!important;
 border-radius:20px!important;color:#E6DEFF!important;
-box-shadow:0 8px 24px rgba(0,0,0,.28)!important;backdrop-filter:none!important}
+box-shadow:0 8px 24px rgba(0,0,0,.28)!important;}
 html:root #dseSheet,html:root .dse-pop,html:root #homeNtf,html:root .apanel,html:root .skins,
 html:root #gate,html:root #ntfView{background-color:#140F2C!important;color:#E6DEFF!important;
 background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.42) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.28) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.36) 0,transparent 42%)!important;
-border:1px solid rgba(73,68,85,.9)!important;border-radius:28px 28px 0 0!important;backdrop-filter:none!important}
+border:1px solid rgba(73,68,85,.9)!important;border-radius:28px 28px 0 0!important;}
 html:root #dseSheet .t,html:root #dseSheet .r{background:rgba(43,38,68,.85)!important;
 border:1px solid rgba(73,68,85,.9)!important;border-radius:16px!important;color:#E6DEFF!important;animation:none!important}
 html:root #dseSheet .t .i,html:root #dseSheet .r .i{
@@ -6850,25 +6906,18 @@ function showAccount(){
  /* document click handler closes apanel on outside tap; this tap is
     already finished, so it stays. Add explicit close via Back/Home. */
 }
-function showAdmin(section){
- if(!isAdmin()){
-  toastPanel(section==="live"?"Live Users":"Notices",
-   "এটি শুধু Admin-এর জন্য। Admin অ্যাকাউন্টে লগইন থাকলে এখান থেকে সরাসরি খুলবে।");
-  return;
- }
- if(window.abAdmin)window.abAdmin();
- setTimeout(function(){
-  var o=$("abAdm");if(!o)return;
-  o.classList.add("show");
-  var target=section==="live"?o.querySelector(".fb-sec"):o.querySelectorAll(".fb-sec")[1];
-  if(target&&target.scrollIntoView)try{target.scrollIntoView();}catch(e){}
- },120);
-}
 function themePanel(){
  var cur=document.documentElement.getAttribute("data-cosmic")==="light"?"light":"dark";
  openPanel("<h3>Theme</h3><p>থিম বেছে নিন — সাথে সাথে বদলে যাবে।</p><div class='opts'>"+
-  "<button type='button' data-mp='theme:dark' class='"+(cur==="dark"?"on":"")+"'>🌙 Dark Cosmic</button>"+
-  "<button type='button' data-mp='theme:light' class='"+(cur==="light"?"on":"")+"'>☀️ Light Cosmic</button></div>"+
+  "<button type='button' data-mp='theme:dark' class='"+(cur==="dark"?"on":"")+"'>🌙 খুব ডার্ক</button>"+
+  "<button type='button' data-mp='theme:light' class='"+(cur==="light"?"on":"")+"'>☀️ সফট হোয়াইট</button></div>"+
+  "<button type='button' class='close' data-mp='close'>বন্ধ করুন</button>");
+}
+function soundPanel(){
+ var on=true;try{on=localStorage.getItem("dse_sound")!=="off";}catch(e){}
+ openPanel("<h3>সাউন্ড</h3><p>ক্লিকের সাউন্ড চালু বা বন্ধ করুন।</p><div class='opts'>"+
+  "<button type='button' data-mp='sound:on' class='"+(on?"on":"")+"'>🔊 চালু</button>"+
+  "<button type='button' data-mp='sound:off' class='"+(!on?"on":"")+"'>🔇 বন্ধ</button></div>"+
   "<button type='button' class='close' data-mp='close'>বন্ধ করুন</button>");
 }
 function langPanel(){
@@ -6901,10 +6950,10 @@ function checkUpdate(){
    function cmp(a,b){var pa=String(a).split("."),pb=String(b).split(".");
     for(var i=0;i<Math.max(pa.length,pb.length);i++){var na=parseInt(pa[i]||"0",10),nb=parseInt(pb[i]||"0",10);
      if(na!==nb)return na<nb?-1:1;}return 0;}
-   if(need&&cmp("2.1.13",need)<0){
+   if(need&&cmp("2.1.14",need)<0){
     toastPanel("Check for update","নতুন আপডেট আছে (v"+v+") — আপডেট স্ক্রিন খুলছে…");
     if(window.DSE_RECHECK)setTimeout(window.DSE_RECHECK,600);
-   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.13)।");
+   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.14)।");
   })
   .catch(function(){
    toastPanel("Check for update","আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন।");
@@ -6924,6 +6973,11 @@ function mpAct(a){
   if(window.DSE_VIDEO_WATCHDOG)setTimeout(window.DSE_VIDEO_WATCHDOG,120);
   return;
  }
+ if(a.indexOf("sound:")===0){
+  if(window.DSE_SOUND_SET)window.DSE_SOUND_SET(a.slice(6)==="on");
+  soundPanel();
+  return;
+ }
  if(a.indexOf("lang:")===0){
   var want=a.slice(5);
   var b=document.querySelector('#sbmLang button[data-lang="'+want+'"]');
@@ -6936,18 +6990,23 @@ function mpAct(a){
 function menuAct(a){
  closeSheet();
  setTimeout(function(){
+  window._dseOrigin="menu";
   if(a==="menu:account")showAccount();
-  else if(a==="menu:live")showAdmin("live");
-  else if(a==="menu:notices")showAdmin("notices");
   else if(a==="menu:theme")themePanel();
   else if(a==="menu:lang")langPanel();
+  else if(a==="menu:sound")soundPanel();
   else if(a==="menu:share")shareApp();
   else if(a==="menu:chk")checkUpdate();
  },60);
 }
 /* restore cosmic variant */
 try{var saved=localStorage.getItem("dse_cosmic");
- if(saved==="light")document.documentElement.setAttribute("data-cosmic","light");}catch(e){}
+ if(saved==="light"){document.documentElement.setAttribute("data-cosmic","light");
+  document.documentElement.dataset.theme="light";
+  document.documentElement.dataset.skin="white";}
+ else if(saved==="dark"){document.documentElement.setAttribute("data-cosmic","dark");
+  document.documentElement.dataset.theme="dark";
+  document.documentElement.dataset.skin="black";}}catch(e){}
 var sheetBody=$("dseSheetBody");
 if(sheetBody){
  sheetBody.addEventListener("click",function(e){
@@ -7105,7 +7164,7 @@ html:root .skins,html:root #dseMenuPanel,html:root #rpCatSheet,
 html:root .sbm,html:root .fb-card,html:root .upd-card,html:root #dbr .dlg{
  background-color:#140F2C!important;color:#E6DEFF!important;
  background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.42) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.28) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.36) 0,transparent 42%)!important;
- background-size:cover!important;border-color:rgba(73,68,85,.9)!important;backdrop-filter:none!important}
+ background-size:cover!important;border-color:rgba(73,68,85,.9)!important;}
 /* ---- page containers transparent over the same cosmic background ---- */
 html:root .app,html:root main,html:root aside,html:root .topbar,html:root .switcher,
 html:root #dbr,html:root #comm,html:root #report,html:root #emi,html:root #dps,
@@ -7146,7 +7205,7 @@ html:root .cust-filters button:not(.on),html:root .cust-counts div,
 html:root .of-it,html:root th,html:root #dseMenuPanel button:not(.on),html:root #dseBnav button:not(.on),html:root .ds-g,html:root .hn-close,html:root .hn-x,
 html:root .upd-gh,html:root .upd-drv,html:root .fb-x{
  background:rgba(32,27,57,.82)!important;color:#E6DEFF!important;
- border-color:rgba(73,68,85,.9)!important;box-shadow:none!important;backdrop-filter:none!important}
+ border-color:rgba(73,68,85,.9)!important;box-shadow:none!important;}
 html:root #comm .tiers li.on{background:rgba(230,189,98,.18)!important}
 html:root .sbm-row.on{background:rgba(43,38,68,.85)!important}
 html:root tbody tr:hover,html:root #dbr .slabs tr:hover{background:rgba(43,38,68,.55)!important}
@@ -7894,23 +7953,34 @@ html:root #dseTopIcons{max-width:calc(100vw - 24px)}
 
 <!-- 2026-12-24 whole-app row design: click bar animation everywhere -->
 <style id="dseRowDesign">
-html:root .dse-anim-row{position:relative;cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s}
+html:root .dse-anim-row{position:relative;cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s,padding-left .25s ease}
 html:root .dse-anim-row:not(tr){border-left:4px solid rgba(240,171,252,.35)!important;padding-bottom:20px!important}
 html:root .dse-row-bar{position:absolute;left:12px;right:12px;bottom:7px;height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;pointer-events:none}
 html:root .dse-row-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f0abfc,#e879f9,#22d3ee);transition:width .9s cubic-bezier(.22,1,.36,1)}
-html:root .dse-anim-row.dse-row-on{border-color:#f0abfc!important;border-left-color:#f0abfc!important;background:rgba(88,28,135,.42)!important;box-shadow:0 0 18px rgba(240,171,252,.28)}
+/* Selected row/item: NEON style (2026-12-25, approved live sample).
+   Dark blue-purple translucent gradient, bright blue neon outline ring,
+   outer+inner glow, bold white text, neon check at right. Glow shadows
+   only -- no blur/infinite animation, safe over the homepage video. */
+html:root .dse-row-tick{position:absolute;right:10px;top:50%;transform:translateY(-50%) scale(.6);width:23px;height:23px;border-radius:50%;background:linear-gradient(180deg,rgba(37,99,235,.85),rgba(124,58,237,.85));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;line-height:1;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:2;box-shadow:0 0 0 1.5px rgba(147,197,253,.95),0 0 14px rgba(59,130,246,.9)}
+html:root .dse-anim-row.dse-row-on,html:root .dse-anim-row.sel,html:root .dse-anim-row.on{background:linear-gradient(180deg,rgba(37,99,235,.30),rgba(124,58,237,.24))!important;color:#fff!important;font-weight:700}
+html:root .dse-anim-row.dse-row-on:not(tr),html:root .dse-anim-row.sel:not(tr),html:root .dse-anim-row.on:not(tr){border:2px solid rgba(96,165,250,.95)!important;box-shadow:0 0 0 1px rgba(147,197,253,.55),0 0 22px rgba(59,130,246,.80),inset 0 0 18px rgba(59,130,246,.35)}
+html:root .dse-anim-row:not(.dse-row-on):not(.sel):not(.on):not(tr){border-color:rgba(96,165,250,.30)}
+html:root .dse-anim-row.dse-row-on .dse-row-tick,html:root .dse-anim-row.sel .dse-row-tick,html:root .dse-anim-row.on .dse-row-tick{opacity:1;transform:translateY(-50%) scale(1)}
 html:root .dse-anim-row.dse-row-on .dse-row-bar i{width:var(--dse-w,86%)}
 html:root tr.dse-anim-row td{transition:background .25s}
-html:root tr.dse-anim-row.dse-row-on td{background:rgba(88,28,135,.42)!important}
+html:root tr.dse-anim-row.dse-row-on td{background:linear-gradient(180deg,rgba(37,99,235,.30),rgba(124,58,237,.24))!important;color:#fff!important;font-weight:700;border-top:2px solid rgba(96,165,250,.95);border-bottom:2px solid rgba(96,165,250,.95);box-shadow:inset 0 0 18px rgba(59,130,246,.30)}
+html:root tr.dse-anim-row td:first-child{position:relative;transition:padding-left .25s ease,background .25s}
+html:root tr.dse-anim-row.dse-row-on td:first-child{border-left:2px solid rgba(96,165,250,.95)!important}
+html:root tr.dse-anim-row.dse-row-on td:last-child{border-right:2px solid rgba(96,165,250,.95)}
 html:root tr.dse-anim-row td:first-child{border-left:4px solid rgba(240,171,252,.35)}
-html:root tr.dse-anim-row.dse-row-on td:first-child{border-left-color:#f0abfc}
+html:root tr.dse-anim-row.dse-row-on td:first-child{border-left-color:rgba(96,165,250,.95)}
 html:root .meter{height:6px!important;background:rgba(255,255,255,.16)!important;border-radius:999px!important;max-width:none!important}
 html:root .meter i{background:linear-gradient(90deg,#f0abfc,#e879f9,#22d3ee)!important;border-radius:999px!important}
 html:root tr.dse-row-on .meter i{animation:dseBarFill .9s cubic-bezier(.22,1,.36,1)}
 @keyframes dseBarFill{from{width:0}to{width:var(--dse-w,86%)}}
 html[data-cosmic="light"] .dse-row-bar{background:rgba(32,27,57,.16)}
-html[data-cosmic="light"] .dse-anim-row.dse-row-on{background:rgba(240,171,252,.28)!important}
-html[data-cosmic="light"] tr.dse-anim-row.dse-row-on td{background:rgba(240,171,252,.28)!important}
+html[data-cosmic="light"] .dse-anim-row.dse-row-on,html[data-cosmic="light"] .dse-anim-row.sel,html[data-cosmic="light"] .dse-anim-row.on{background:linear-gradient(180deg,rgba(37,99,235,.22),rgba(124,58,237,.18))!important;color:#172554!important}
+html[data-cosmic="light"] tr.dse-anim-row.dse-row-on td{background:linear-gradient(180deg,rgba(37,99,235,.22),rgba(124,58,237,.18))!important;color:#172554!important}
 @media(prefers-reduced-motion:reduce){html:root .dse-row-bar i{transition:none}html:root tr.dse-row-on .meter i{animation:none}}
 </style>
 <script id="dseRowDesignJs">
@@ -7921,7 +7991,7 @@ var SEL=[
 "#rpCatSheet .r","#dseMenuPanel button",".cd-slot",".of-it",".doc-row",
 ".form-row",".cust-row",".cust-date",".cust-doc-row",".rp-saved-row",
 ".lv-it",".ntf-card",".fb-usr",".fb-nf-row",".ds-row",".ag-row",
-".rp-stat",".row:not(.bar-row)","#comm .item",".kpi",".gcard",".ab-step",
+".rp-stat",".row:not(.bar-row)","#comm .item",".kpi",".gcard",".ab-step",".ab-card","#dseSheet .t",".ag-card",
 ".stat",".cust-up-row"
 ].join(",");
 function widthFor(el){
@@ -7934,7 +8004,9 @@ function widthFor(el){
   return (58+(h%40))+"%";
 }
 function enhance(root){
-  var list=(root&&root.querySelectorAll)?root.querySelectorAll(SEL):[];
+  /* Build 8: root itself may be the tapped element (single enhance). */
+  var list=(root&&root.querySelectorAll)?Array.prototype.slice.call(root.querySelectorAll(SEL)):[];
+  if(root&&root.matches&&root.matches(SEL))list.unshift(root);
   for(var i=0;i<list.length;i++){
     var el=list[i];
     if(el.dataset.dseAnim)continue;
@@ -7943,6 +8015,12 @@ function enhance(root){
     el.dataset.dseAnim="1";
     el.classList.add("dse-anim-row");
     el.style.setProperty("--dse-w",widthFor(el));
+    var tickHost=(el.tagName==="TR")?el.querySelector("td"):el;
+    if(tickHost&&!tickHost.querySelector(":scope > .dse-row-tick")){
+      var tick=document.createElement("span");
+      tick.className="dse-row-tick";tick.setAttribute("aria-hidden","true");
+      tick.textContent="\u2713";tickHost.appendChild(tick);
+    }
     if(el.tagName!=="TR"&&!el.querySelector(":scope > .dse-row-bar")){
       var bar=document.createElement("span");
       bar.className="dse-row-bar";bar.setAttribute("aria-hidden","true");
@@ -7954,8 +8032,8 @@ function select(el){
   var scope=el.closest("tbody,ul,ol,section,article")||el.parentElement||document;
   var sibs=scope.querySelectorAll(".dse-row-on");
   for(var i=0;i<sibs.length;i++)if(sibs[i]!==el)sibs[i].classList.remove("dse-row-on");
-  el.classList.remove("dse-row-on");
-  void el.offsetWidth;
+  /* Build 8: no remove/re-add + forced reflow (that flickered the
+     whole light on tap); just add the class once. */
   el.classList.add("dse-row-on");
 }
 document.addEventListener("click",function(e){
@@ -7965,19 +8043,1111 @@ document.addEventListener("click",function(e){
   if(ctl&&ctl!==el)return;
   var btn=e.target.closest("button,a");
   if(btn&&btn!==el&&/(del|share|chip|edit|acts|-x$|close)/.test(btn.className||""))return;
-  enhance(document);
+  /* Build 8: enhance only the tapped element's scope, not the whole
+     document (754 offer cards) on every tap. */
+  enhance(el);
   select(el);
 },false);
 enhance(document);
 if(window.MutationObserver){
-  var pending=false;
-  new MutationObserver(function(){
-    if(pending)return;pending=true;
-    setTimeout(function(){pending=false;enhance(document);},60);
+  /* Build 8: enhance only added nodes, never rescan the whole
+     document (that repaint/jank hit every tap and render). */
+  var queue=[],pending=false;
+  new MutationObserver(function(muts){
+    for(var i=0;i<muts.length;i++)
+      for(var j=0;j<muts[i].addedNodes.length;j++){
+        var n=muts[i].addedNodes[j];
+        if(n.nodeType===1)queue.push(n);
+      }
+    if(pending||!queue.length)return;pending=true;
+    setTimeout(function(){
+      pending=false;var q=queue;queue=[];
+      for(var k=0;k<q.length;k++)enhance(q[k]);
+    },60);
   }).observe(document.body,{childList:true,subtree:true});
 }
 window.__dseRowDesign={enhance:enhance,select:select,selector:SEL};
 })();
 </script>
+<script>
+/* ===== BACK BUTTON (TEST 2026-12-25): close topmost first ===== */
+(function(){
+function $(i){return document.getElementById(i);}
+function shown(el,cls){return !!(el&&el.classList&&el.classList.contains(cls));}
+/* Give the first entry a home state so Back from the first tool
+   restores home instead of landing on a stateless entry. */
+try{
+ if(window.history&&history.replaceState&&!(history.state&&history.state.app)){
+  history.replaceState({app:"home"},"","#/home");
+ }
+}catch(e){}
+window.DSE_BACK=function(){
+ try{
+  /* 0. Test-update popup */
+  var tu=$("dseTestUpd");
+  if(tu){tu.remove();return "handled";}
+  /* 1. Admin Panel: section -> panel home -> close */
+  var adm=$("abAdm");
+  if(shown(adm,"show")){
+   var secOpen=null;
+   ["code","users","notice","notify"].forEach(function(k){
+    var el=$("abSec-"+k); if(el&&!el.hidden)secOpen=k;
+   });
+   if(secOpen&&window.abShowSec){window.abShowSec(null);return "handled";}
+   adm.className="";
+   if(window._dseOrigin==="menu"&&window.DSE_SHEET_OPEN){window._dseOrigin=null;window.DSE_SHEET_OPEN("menu");}
+   else if(window._dseOrigin==="account"){window._dseOrigin=null;var ap2=$("apanel");if(ap2)ap2.classList.add("show");}
+   return "handled";
+  }
+  /* 2. Menu direct panel (theme/language/share/update toast) */
+  var mp=$("dseMenuPanel");
+  if(shown(mp,"on")){if(window.DSE_MENU_PANEL_CLOSE)window.DSE_MENU_PANEL_CLOSE();else mp.classList.remove("on");
+   if(window._dseOrigin==="menu"&&window.DSE_SHEET_OPEN){window._dseOrigin=null;window.DSE_SHEET_OPEN("menu");}
+   return "handled";}
+  /* 3. Account panel */
+  var ap=$("apanel");
+  if(shown(ap,"show")){ap.classList.remove("show");
+   if(window._dseOrigin==="menu"&&window.DSE_SHEET_OPEN){window._dseOrigin=null;window.DSE_SHEET_OPEN("menu");}
+   return "handled";}
+  /* 4. Notification popup on home */
+  var hn=$("homeNtf");
+  if(shown(hn,"on")){hn.classList.remove("on");var hd=$("homeNtfDim");if(hd)hd.classList.remove("on");return "handled";}
+  /* 5. Notifications page */
+  var nv=$("ntfView");
+  if(shown(nv,"show")){nv.classList.remove("show");return "handled";}
+  /* 6. Document viewer */
+  var dv=$("docViewer");
+  if(shown(dv,"doc-vw-open")){dv.classList.remove("doc-vw-open");return "handled";}
+  /* 7. Theme skins sheet */
+  var sk=document.querySelector(".skins.show");
+  if(sk){sk.classList.remove("show");return "handled";}
+  /* 8. Drawer */
+  if(document.body.classList.contains("open")){document.body.classList.remove("open");return "handled";}
+  /* 9. Sheets/popups/pages: they push history entries; step back.
+        popstate handlers close/restore them. */
+  var st=null;try{st=history.state&&history.state.app;}catch(e){}
+  var sheet=$("dseSheet"),pop=$("dsePopWrap");
+  if(shown(sheet,"on")||shown(pop,"open")||(st&&st!=="home")){
+   try{history.back();}catch(e){}
+   return "handled";
+  }
+  /* 10. Home, nothing open: double-back to exit */
+  var now=Date.now();
+  if(window._dseBackAt&&now-window._dseBackAt<2200){window._dseBackAt=0;return "exit";}
+  window._dseBackAt=now;
+  var toast=$("dseBackToast");
+  if(!toast){toast=document.createElement("div");toast.id="dseBackToast";
+   toast.style.cssText="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;background:rgba(32,27,57,.96);color:#E6DEFF;border:1px solid rgba(175,0,147,.6);border-radius:999px;padding:10px 18px;font-size:13.5px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)";
+   document.body.appendChild(toast);}
+  toast.textContent="\u0986\u09AC\u09BE\u09B0 Back \u09A6\u09BF\u09B2\u09C7 \u0985\u09CD\u09AF\u09BE\u09AA \u09AC\u09A8\u09CD\u09A7 \u09B9\u09AC\u09C7";
+  toast.style.display="block";
+  clearTimeout(window._dseBackToastT);
+  window._dseBackToastT=setTimeout(function(){toast.style.display="none";},2200);
+  return "handled";
+ }catch(e){return "exit";}
+};
+})();
+</script>
+<style id="dseNeonFinal">
+/* ===== FINAL NEON build 5 (2026-12-25) — CSS only, no SVG overlay.
+   Build 4 SVG overlays misaligned on phone (table rows, bottom nav).
+   Old selected designs are REMOVED here (transparent border, single
+   background) so only the neon design shows — not layered on top. */
+@property --dseAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes dseAngSpin{to{--dseAng:360deg}}
+/* --- selected rows/items: same shape/size, lit border + travelling ray --- */
+html:root .dse-anim-row.dse-row-on:not(tr),html:root .dse-anim-row.sel:not(tr),html:root #rpCatSheet .r.sel,html:root .chip.on,html:root .sw-b.on,html:root .fd-chips button.on,html:root .cust-tabs button.on,html:root .cust-filters button.on,html:root #dseMenuPanel button.on,html:root .sbm-row.on,html:root .sbm-pj.on,html:root #comm .tiers li.on,html:root .mode button[aria-pressed="true"],html:root .seg button[aria-pressed="true"],html:root #dsLang button.on,html:root #sbmLang button.on,html:root .ab-card.dse-row-on,html:root #dseSheet .t.dse-row-on{
+ position:relative!important;
+ background:linear-gradient(180deg,rgba(37,99,235,.34),rgba(124,58,237,.28))!important;
+ border-color:transparent!important;color:#fff!important;font-weight:700!important;
+ box-shadow:0 0 16px rgba(59,130,246,.70),0 0 34px rgba(217,70,239,.42),inset 0 0 16px rgba(96,165,250,.32)!important}
+html:root .dse-anim-row.dse-row-on:not(tr)::after,html:root .dse-anim-row.sel:not(tr)::after,html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,html:root .sw-b.on::after,html:root .fd-chips button.on::after,html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,html:root .mode button[aria-pressed="true"]::after,html:root .seg button[aria-pressed="true"]::after,html:root #dsLang button.on::after,html:root #sbmLang button.on::after,html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after{
+ content:'';position:absolute;inset:0;border-radius:inherit;padding:2.5px;
+ background:conic-gradient(from var(--dseAng),
+  #60a5fa 0deg,#a855f7 90deg,#ff2ea6 170deg,#60a5fa 240deg,
+  #ffffff 268deg,#60a5fa 292deg,#a855f7 330deg,#60a5fa 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:dseAngSpin 4s linear infinite;pointer-events:none;z-index:1}
+/* check badge: inside, above border, never clipped */
+html:root .dse-row-tick{z-index:3!important;right:12px!important}
+/* --- table rows (Limit Finder grades): full lit border, no overlay --- */
+html:root tr.dse-anim-row.dse-row-on td{
+ background:linear-gradient(180deg,rgba(37,99,235,.34),rgba(124,58,237,.28))!important;
+ color:#fff!important;font-weight:700!important;
+ border-top:2px solid #a855f7!important;border-bottom:2px solid #ff2ea6!important;
+ box-shadow:inset 0 0 16px rgba(96,165,250,.32)!important}
+html:root tr.dse-anim-row.dse-row-on td:first-child{
+ border-left:2px solid #60a5fa!important;position:relative!important}
+html:root tr.dse-anim-row.dse-row-on td:last-child{
+ border-right:2px solid #ff2ea6!important}
+html:root tr.dse-anim-row.dse-row-on .dse-row-tick{right:12px!important;z-index:3!important}
+/* --- toggle switch selected --- */
+html:root #dbr .sw[aria-checked="true"]{
+ background:linear-gradient(90deg,rgba(37,99,235,.80),rgba(217,70,239,.80))!important;
+ border-color:transparent!important;
+ box-shadow:0 0 14px rgba(96,165,250,.9),0 0 30px rgba(217,70,239,.55)!important}
+html:root .skins button.on{color:#fff!important;font-weight:800!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html:root .skins button.on i{box-shadow:0 0 0 2px rgba(147,197,253,.95),0 0 16px rgba(96,165,250,.9),0 0 30px rgba(217,70,239,.6)!important}
+/* --- primary buttons + focused inputs --- */
+html:root .gbtn.p,html:root .btn.p,html:root .ag-p{
+ box-shadow:0 0 14px rgba(59,130,246,.65),0 0 30px rgba(217,70,239,.40),inset 0 0 12px rgba(96,165,250,.30)!important}
+html:root input:focus,html:root select:focus,html:root textarea:focus,html:root .tf:focus{
+ outline:none!important;border-color:rgba(147,197,253,.95)!important;
+ box-shadow:0 0 0 1.5px rgba(96,165,250,.85),0 0 16px rgba(59,130,246,.75),0 0 32px rgba(217,70,239,.45)!important}
+/* --- bottom nav: original deep-fit height restored, ring inside --- */
+html:root #dseBnav{padding:4px 8px!important;gap:4px!important;overflow:visible!important}
+html:root #dseBnav button{position:relative!important;min-height:46px!important;
+ padding:4px 2px 3px!important;border-radius:15px!important;overflow:visible!important}
+html:root #dseBnav button.on{background:transparent!important;
+ border-color:transparent!important;box-shadow:none!important;
+ color:#fff!important;font-weight:800!important}
+html:root #dseBnav button.on::before{content:'';position:absolute;left:50%;top:50%;
+ width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;
+ background:linear-gradient(180deg,rgba(37,99,235,.42),rgba(124,58,237,.36));
+ box-shadow:0 0 14px rgba(59,130,246,.8),0 0 30px rgba(217,70,239,.5),inset 0 0 12px rgba(96,165,250,.35);
+ z-index:0;pointer-events:none}
+html:root #dseBnav button.on::after{content:'';position:absolute;left:50%;top:50%;
+ width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;
+ padding:2.5px;box-sizing:border-box;
+ background:conic-gradient(from var(--dseAng),
+  #60a5fa 0deg,#a855f7 100deg,#ff2ea6 190deg,#60a5fa 255deg,
+  #ffffff 282deg,#60a5fa 305deg,#a855f7 340deg,#60a5fa 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:dseAngSpin 3s linear infinite;pointer-events:none;z-index:1}
+html:root #dseBnav button .i{position:relative;z-index:2}
+html[data-cosmic="light"] #dseBnav button.on{color:#172554!important}
+html[data-cosmic="light"] .dse-anim-row.dse-row-on:not(tr),
+html[data-cosmic="light"] .chip.on,html[data-cosmic="light"] .cust-tabs button.on,
+html[data-cosmic="light"] .cust-filters button.on,
+html[data-cosmic="light"] .fd-chips button.on{color:#172554!important}
+@media(prefers-reduced-motion:reduce){
+ html:root .dse-anim-row.dse-row-on:not(tr)::after,html:root .dse-anim-row.sel:not(tr)::after,html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,html:root .sw-b.on::after,html:root .fd-chips button.on::after,html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,html:root .mode button[aria-pressed="true"]::after,html:root .seg button[aria-pressed="true"]::after,html:root #dsLang button.on::after,html:root #sbmLang button.on::after,html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after,html:root #dseBnav button.on::after{animation:none!important}}
+
+/* --- build 6: table row = ONE outer border, no inner cell lines --- */
+html:root tr.dse-anim-row.dse-row-on{position:relative!important;border-radius:14px!important;
+ background:linear-gradient(180deg,rgba(37,99,235,.34),rgba(124,58,237,.28))!important;
+ box-shadow:0 0 16px rgba(59,130,246,.70),0 0 34px rgba(217,70,239,.42),inset 0 0 16px rgba(96,165,250,.32)!important}
+html:root tr.dse-anim-row.dse-row-on::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:2.5px;
+ background:conic-gradient(from var(--dseAng),#60a5fa 0deg,#a855f7 90deg,#ff2ea6 170deg,#60a5fa 240deg,#ffffff 268deg,#60a5fa 292deg,#a855f7 330deg,#60a5fa 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:dseAngSpin 4s linear infinite;pointer-events:none;z-index:1}
+html:root tr.dse-anim-row.dse-row-on td{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;font-weight:700!important}
+html:root tr.dse-anim-row.dse-row-on td:first-child{border:0!important;position:relative!important;padding-right:44px!important}
+html:root tr.dse-anim-row.dse-row-on td:last-child{border:0!important}
+html:root tr.dse-anim-row.dse-row-on .dse-row-tick{right:12px!important;top:50%!important;z-index:3!important}
+html[data-cosmic="light"] tr.dse-anim-row.dse-row-on td{color:#172554!important;background:transparent!important}
+@media(prefers-reduced-motion:reduce){html:root tr.dse-anim-row.dse-row-on::after{animation:none!important}}
+
+/* --- build 6 refinement: no tick, no bottom bar, separate boxes --- */
+html:root .dse-row-tick,html:root .dse-row-bar,html:root .meter{display:none!important}
+html:root .dse-anim-row:not(tr){padding-bottom:12px!important}
+html:root tr.dse-anim-row.dse-row-on td:first-child{padding-right:0!important}
+/* Limit Finder: every entry a separate rounded box with gap */
+html:root #out tbody tr{display:block!important;margin:0 10px 10px!important;padding:10px 14px!important;
+ border-radius:16px!important;border:1px solid rgba(96,165,250,.30)!important;
+ background:rgba(32,27,57,.82)!important;box-sizing:border-box!important}
+html:root #out tbody tr td{display:block!important;border:0!important;padding:2px 0!important;background:transparent!important}
+html:root #out tbody tr.dse-row-on{border-color:transparent!important;border-radius:16px!important;
+ background:linear-gradient(180deg,rgba(37,99,235,.34),rgba(124,58,237,.28))!important}
+html[data-cosmic="light"] #out tbody tr{background:rgba(255,255,255,.75)!important}
+html[data-cosmic="light"] #out tbody tr.dse-row-on{background:linear-gradient(180deg,rgba(37,99,235,.22),rgba(124,58,237,.18))!important}
+
+/* --- build 7: ring ONLY around icon, label below (Documents fits) --- */
+html:root #dseBnav button{display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:2px!important;
+ min-height:54px!important;padding:3px 1px 2px!important;
+ font-size:10.5px!important;line-height:1.1!important;white-space:nowrap!important}
+html:root #dseBnav button .i{position:relative!important;z-index:2!important;
+ width:36px!important;height:36px!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;font-size:16px!important}
+html:root #dseBnav button.on::before,html:root #dseBnav button.on::after{display:none!important}
+html:root #dseBnav button.on .i::before{content:'';position:absolute;inset:0;border-radius:50%;
+ background:linear-gradient(180deg,rgba(37,99,235,.42),rgba(124,58,237,.36));
+ box-shadow:0 0 14px rgba(59,130,246,.8),0 0 30px rgba(217,70,239,.5),inset 0 0 12px rgba(96,165,250,.35);
+ z-index:-1;pointer-events:none}
+html:root #dseBnav button.on .i::after{content:'';position:absolute;inset:0;border-radius:50%;
+ padding:2.5px;box-sizing:border-box;
+ background:conic-gradient(from var(--dseAng),
+  #60a5fa 0deg,#a855f7 100deg,#ff2ea6 190deg,#60a5fa 255deg,
+  #ffffff 282deg,#60a5fa 305deg,#a855f7 340deg,#60a5fa 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ animation:dseAngSpin 3s linear infinite;pointer-events:none;z-index:1}
+html:root #dseBnav button.on{color:#fff!important;font-weight:800!important}
+@media(prefers-reduced-motion:reduce){html:root #dseBnav button.on .i::after{animation:none!important}}
+
+/* --- build 8: smooth selection light, no ghost/flicker/tint ---
+   Selection must not move text or repaint the screen: constant
+   border width, padding and font-weight; only border-color and
+   box-shadow fade (250ms); smaller glow; ray on its own layer. */
+html:root .dse-anim-row{box-sizing:border-box!important;
+ transition:border-color .25s ease,box-shadow .25s ease!important}
+html:root .dse-anim-row:not(tr){contain:layout style;isolation:isolate}
+html:root .dse-anim-row:not(tr){border-width:2px!important;border-style:solid!important}
+html:root .dse-anim-row.dse-row-on:not(tr),html:root .dse-anim-row.sel:not(tr),
+html:root .dse-anim-row.on:not(tr),html:root .dse-anim-row.dse-row-on,
+html:root .dse-anim-row.sel,html:root .dse-anim-row.on,
+html:root tr.dse-anim-row.dse-row-on td,html:root .chip.on,html:root .sw-b.on,
+html:root .cust-tabs button.on,html:root .cust-filters button.on,
+html:root .fd-chips button.on,html:root #dseMenuPanel button.on,
+html:root .sbm-row.on,html:root #comm .tiers li.on{font-weight:inherit!important}
+html:root .dse-anim-row.dse-row-on:not(tr),html:root .dse-anim-row.sel:not(tr),
+html:root #rpCatSheet .r.sel,html:root .chip.on,html:root .sw-b.on,
+html:root .fd-chips button.on,html:root .cust-tabs button.on,
+html:root .cust-filters button.on,html:root #dseMenuPanel button.on,
+html:root .sbm-row.on,html:root .sbm-pj.on,html:root #comm .tiers li.on,
+html:root .mode button[aria-pressed="true"],html:root .seg button[aria-pressed="true"],
+html:root #dsLang button.on,html:root #sbmLang button.on,
+html:root .ab-card.dse-row-on,html:root #dseSheet .t.dse-row-on,
+html:root tr.dse-anim-row.dse-row-on{
+ box-shadow:0 0 10px rgba(59,130,246,.55),0 0 20px rgba(217,70,239,.30),inset 0 0 10px rgba(96,165,250,.25)!important}
+html:root .dse-anim-row:active,html:root .chip:active,html:root .sw-b:active,
+html:root .cust-tabs button:active,html:root .cust-filters button:active,
+html:root .fd-chips button:active,html:root #dseBnav button:active{
+ transform:none!important}
+html:root .dse-anim-row.dse-row-on:not(tr)::after,html:root .dse-anim-row.sel:not(tr)::after,
+html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,html:root .sw-b.on::after,
+html:root .fd-chips button.on::after,html:root .cust-tabs button.on::after,
+html:root .cust-filters button.on::after,html:root #dseMenuPanel button.on::after,
+html:root .sbm-row.on::after,html:root .sbm-pj.on::after,
+html:root #comm .tiers li.on::after,html:root .mode button[aria-pressed="true"]::after,
+html:root .seg button[aria-pressed="true"]::after,html:root #dsLang button.on::after,
+html:root #sbmLang button.on::after,html:root .ab-card.dse-row-on::after,
+html:root #dseSheet .t.dse-row-on::after,html:root tr.dse-anim-row.dse-row-on::after,
+html:root #dseBnav button.on .i::after{
+ transform:translateZ(0);backface-visibility:hidden;will-change:transform}
+html.dse-ray-paused .dse-anim-row.dse-row-on::after,
+html.dse-ray-paused .dse-anim-row.sel::after,html.dse-ray-paused .chip.on::after,
+html.dse-ray-paused #dseBnav button.on .i::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ html:root .dse-anim-row{transition:none!important}}
+</style>
+
+<script>
+/* Build 8: pause the travelling ray while the app is in background,
+   so it never repaints (or drains battery) off-screen. */
+(function(){
+ function sync(){document.documentElement.classList.toggle("dse-ray-paused",!!document.hidden);}
+ document.addEventListener("visibilitychange",sync);sync();
+})();
+</script>
+
+<style id="dseNeonBuild9">
+/* ===== build 9: kill full-screen light flicker (video 2026-12-25) =====
+   Root cause: the travelling ray animated a registered @property
+   (--dseAng) inside a conic-gradient clipped by mask-composite:xor on
+   a full-box ::after, plus transitioned large box-shadow glow and
+   layer promotion. In Android WebView that
+   repaints the whole masked layer + shadow every frame and, on tap,
+   invalidates the screen -> full-screen flash/ghost text. Build 8
+   (font-weight/padding) could not fix that.
+   Fix: NO animated custom property, NO mask on boxes, NO transition,
+   NO will-change, small static glow. Full lit border stays; the ray
+   is four thin background strips travelling along the border edges
+   (background-position only, tiny paint area). Tab ring rotates by
+   transform (compositor) on a 36px circle. */
+html:root .dse-anim-row,html:root .chip,html:root .sw-b,
+html:root .cust-tabs button,html:root .cust-filters button,
+html:root .fd-chips button,html:root #dseMenuPanel button,
+html:root .sbm-row,html:root #comm .tiers li,html:root #out tbody tr,
+html:root #out tbody tr td,html:root .of-it,html:root .ag-card{
+ transition:none!important;animation:none!important;
+ 
+ will-change:auto!important}
+html:root .dse-anim-row.dse-row-on:not(tr),html:root .dse-anim-row.sel:not(tr),html:root #rpCatSheet .r.sel,html:root .chip.on,html:root .sw-b.on,html:root .fd-chips button.on,html:root .cust-tabs button.on,html:root .cust-filters button.on,html:root #dseMenuPanel button.on,html:root .sbm-row.on,html:root .sbm-pj.on,html:root #comm .tiers li.on,html:root .mode button[aria-pressed="true"],html:root .seg button[aria-pressed="true"],html:root #dsLang button.on,html:root #sbmLang button.on,html:root .ab-card.dse-row-on,html:root #dseSheet .t.dse-row-on,html:root tr.dse-anim-row.dse-row-on{
+ border:2px solid #818cf8!important;
+ box-shadow:0 0 0 1px rgba(255,46,166,.50),0 0 10px rgba(96,165,250,.50)!important;
+ 
+ transition:none!important;animation:none!important}
+html:root .dse-anim-row.dse-row-on:not(tr)::after,html:root .dse-anim-row.sel:not(tr)::after,html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,html:root .sw-b.on::after,html:root .fd-chips button.on::after,html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,html:root .mode button[aria-pressed="true"]::after,html:root .seg button[aria-pressed="true"]::after,html:root #dsLang button.on::after,html:root #sbmLang button.on::after,html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after,html:root tr.dse-anim-row.dse-row-on::after{
+ content:'';position:absolute;inset:-2px;border-radius:inherit;
+ padding:0!important;-webkit-mask:none!important;mask:none!important;
+ -webkit-mask-composite:source-over!important;mask-composite:add!important;
+ filter:none!important;transform:none!important;backface-visibility:visible!important;
+ will-change:auto!important;contain:paint;pointer-events:none;z-index:1;
+ background:
+  linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent) 0 0/150px 3px no-repeat,
+  linear-gradient(180deg,transparent,rgba(255,255,255,.95),transparent) 100% 0/3px 90px no-repeat,
+  linear-gradient(270deg,transparent,rgba(255,255,255,.95),transparent) 100% 100%/150px 3px no-repeat,
+  linear-gradient(0deg,transparent,rgba(255,255,255,.95),transparent) 0 100%/3px 90px no-repeat;
+ animation:dseRay9 4s linear infinite!important}
+@keyframes dseRay9{
+ 0%{background-position:-150px 0,100% -90px,calc(100% + 150px) 100%,0 calc(100% + 90px)}
+ 25%{background-position:calc(100% + 150px) 0,100% -90px,calc(100% + 150px) 100%,0 calc(100% + 90px)}
+ 50%{background-position:calc(100% + 150px) 0,100% calc(100% + 90px),calc(100% + 150px) 100%,0 calc(100% + 90px)}
+ 75%{background-position:calc(100% + 150px) 0,100% calc(100% + 90px),-150px 100%,0 calc(100% + 90px)}
+ 100%{background-position:-150px 0,100% calc(100% + 90px),-150px 100%,0 -90px}}
+/* tab ring: transform rotation only (compositor), small circle */
+html:root #dseBnav button.on .i::before{
+ box-shadow:0 0 10px rgba(96,165,250,.65)!important;transition:none!important}
+html:root #dseBnav button.on .i::after{
+ padding:0!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))!important;
+ mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))!important;
+ background:conic-gradient(from 0deg,#60a5fa,#a855f7,#ff2ea6,#60a5fa 240deg,#ffffff 268deg,#60a5fa 292deg,#a855f7,#60a5fa)!important;
+ filter:none!important;will-change:auto!important;
+ animation:dseRing9 3s linear infinite!important}
+@keyframes dseRing9{to{transform:rotate(360deg)}}
+html.dse-ray-paused .dse-anim-row.dse-row-on::after,
+html.dse-ray-paused #dseBnav button.on .i::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ html:root .dse-anim-row.dse-row-on:not(tr)::after,html:root .dse-anim-row.sel:not(tr)::after,html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,html:root .sw-b.on::after,html:root .fd-chips button.on::after,html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,html:root .mode button[aria-pressed="true"]::after,html:root .seg button[aria-pressed="true"]::after,html:root #dsLang button.on::after,html:root #sbmLang button.on::after,html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after,html:root tr.dse-anim-row.dse-row-on::after{animation:none!important}
+ html:root #dseBnav button.on .i::after{animation:none!important}}
+</style>
+
+<style id="dseBuild10">
+/* ===== build 10: kill ghost/double UI + full-screen flash =====
+   Video 2026-12-25 22:01: tapping/scrolling Cards offers washed the
+   whole screen light cyan and ghosted cards/header. Build 9 removed
+   the conic mask ray, yet it persisted, so the cause is the glass
+   stack under the content in Android WebView:
+   - backdrop blur still live on drawer/popups/admin/bell/sheets/
+     topbar (build 9 only covered selectable boxes) -- now stripped
+     from the entire file;
+   - a fixed full-screen 3D "glass room" (perspective + rotateX/Y
+     walls with repeating gradients) plus fixed 90vmax glow orbs
+     (body::before/::after) under translucent cards: every scroll /
+     tap repaint composites those layers and ghosts;
+   - background-attachment:fixed cosmic gradients repainting on
+     scroll; translucent rgba card surfaces over them.
+   Decisive fix, background look UNCHANGED (Mahamud 22:02): room +
+   orbs stay visible, only made static (no 3D transform/animation);
+   solid surfaces use the same colours blended over the cosmic base
+   so screenshots look identical; contain:paint on cards, ray/ring
+   paused while scrolling, no :active scale. Neon border + ray,
+   icon ring, separate boxes, no tick/bar all stay. */
+*{-webkit-tap-highlight-color:transparent}
+html:root body{animation:none!important}
+html:root body::before,html:root body::after{animation:none!important}
+html:root .dse-room{perspective:none!important}
+html:root .dse-room i{transform:none!important}
+/* solid surfaces (same cosmic colours, no translucency over layers) */
+html:root .card,html:root .ag-card,html:root .calc,html:root .head,
+html:root #dbr .card,html:root #comm .card,html:root #comm .sec,
+html:root .cd-slot,html:root .cd-hint,html:root .doc-row,
+html:root .cust-row,html:root .lv-it,html:root .form-row,
+html:root .gcard,html:root .ntf-panel,html:root .cust-q,
+html:root .note,html:root .cust-fu-box,html:root .ntf-card,
+html:root .of-it,html:root #out tbody tr,html:root .search{
+ background:#1E1937!important;color:#E6DEFF!important}
+html:root .card,html:root .ag-card,html:root .calc,html:root .cd-slot,
+html:root .doc-row,html:root .cust-row,html:root .lv-it,
+html:root .form-row,html:root .ntf-card,html:root .of-it,
+html:root #out tbody tr,html:root .dse-anim-row{
+ contain:layout paint style}
+html[data-cosmic="light"] .card,html[data-cosmic="light"] .ag-card,
+html[data-cosmic="light"] .calc,html[data-cosmic="light"] .of-it,
+html[data-cosmic="light"] #out tbody tr,html[data-cosmic="light"] .search,
+html[data-cosmic="light"] .doc-row,html[data-cosmic="light"] .cust-row{
+ background:#FAF8FF!important;color:#172554!important}
+/* sheets / popups / drawer / nav / bars: solid, no blur */
+html:root #dseSheet,html:root .dse-pop,html:root #homeNtf,
+html:root .apanel,html:root .skins,html:root #gate,html:root #ntfView,
+html:root .sbm,html:root #abAdm,html:root aside,html:root .topbar{
+ background-color:#140F2C!important;
+ background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.42) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.28) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.36) 0,transparent 42%)!important}
+html:root #dseSheet .t,html:root #dseSheet .r,html:root .sbm-row{
+ background:#272140!important;animation:none!important}
+html:root #dseBnav{background:#130E2B!important}
+html:root #dseBnav button{background:#211C3A!important}
+html:root #dseBnav button.on{background:transparent!important}
+html:root #dseTopIcons .ntf-bell,html:root #dseTopIcons .lv-pill{
+ background:#2B2644!important}
+html:root input,html:root select,html:root textarea{
+ background:#1C1735!important}
+/* no press-scale repaint, no transitions on scrolling content */
+html:root button:active,html:root .chip:active,html:root .sw-b:active,
+html:root .gbtn:active,html:root .dse-anim-row:active,
+html:root .of-it:active{transform:none!important}
+html:root .card,html:root .ag-card,html:root .of-it,html:root .chip,
+html:root .sw-b,html:root #dseSheet .t,html:root #dseSheet .r{
+ transition:none!important;will-change:auto!important}
+/* selected: ray inside the box (contain:paint safe), inset glow */
+html:root .dse-anim-row.dse-row-on:not(tr)::after,
+html:root .dse-anim-row.sel:not(tr)::after,
+html:root tr.dse-anim-row.dse-row-on::after{inset:0!important}
+html:root .dse-anim-row.dse-row-on,html:root .dse-anim-row.sel,
+html:root tr.dse-anim-row.dse-row-on{
+ box-shadow:inset 0 0 0 1px rgba(255,46,166,.55),
+  inset 0 0 14px rgba(96,165,250,.35)!important}
+/* pause every travelling/glow animation while scrolling */
+html.dse-scrolling .dse-anim-row.dse-row-on::after,
+html.dse-scrolling .dse-anim-row.sel::after,
+html.dse-scrolling .chip.on::after,
+html.dse-scrolling tr.dse-anim-row.dse-row-on::after,
+html.dse-scrolling #dseBnav button.on .i::after,
+html.dse-scrolling .home-logo,html.dse-scrolling .home-logo img,
+html.dse-scrolling .home-logo-ring{
+ animation-play-state:paused!important}
+</style>
+<script id="dseBuild10Js">
+/* Build 10: pause ray/ring animations during scroll, resume 150ms
+   after scrolling stops -- no repaint ghosting while the list moves. */
+(function(){
+ if(window.__dseScrollPause)return;
+ var timer=null;
+ function onScroll(){
+  document.documentElement.classList.add("dse-scrolling");
+  if(timer)clearTimeout(timer);
+  timer=setTimeout(function(){
+   document.documentElement.classList.remove("dse-scrolling");
+  },150);
+ }
+ document.addEventListener("scroll",onScroll,{capture:true,passive:true});
+ document.addEventListener("touchmove",onScroll,{capture:true,passive:true});
+ window.__dseScrollPause={onScroll:onScroll};
+})();
+</script>
+
+<style id="dseBuild10Final">
+/* Approved sample: FULL border lit blue-purple-pink on all four
+   sides, white ray travels the whole border, light stays ONLY on
+   the box (inset shadow, zero spread/blur outside), border never
+   clipped (containers padded, ray inset inside the box). */
+html:root body{background-attachment:scroll!important}
+html:root .dse-anim-row.dse-row-on,html:root .dse-anim-row.sel,
+html:root #rpCatSheet .r.sel,html:root .chip.on,html:root .sw-b.on,
+html:root .fd-chips button.on,html:root .cust-tabs button.on,
+html:root .cust-filters button.on,html:root #dseMenuPanel button.on,
+html:root .sbm-row.on,html:root .sbm-pj.on,html:root #comm .tiers li.on,
+html:root .mode button[aria-pressed="true"],
+html:root .seg button[aria-pressed="true"],
+html:root #dsLang button.on,html:root #sbmLang button.on,
+html:root .ab-card.dse-row-on,html:root #dseSheet .t.dse-row-on,
+html:root tr.dse-anim-row.dse-row-on{
+ border:2px solid #60a5fa!important;
+ border-top-color:#60a5fa!important;border-left-color:#818cf8!important;
+ border-right-color:#ff2ea6!important;border-bottom-color:#a855f7!important;
+ box-shadow:inset 0 0 0 1px rgba(255,46,166,.35),
+  inset 0 0 12px rgba(96,165,250,.28)!important}
+html:root .dse-anim-row.dse-row-on::after,html:root .dse-anim-row.sel::after,
+html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,
+html:root .sw-b.on::after,html:root .fd-chips button.on::after,
+html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,
+html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,
+html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,
+html:root .mode button[aria-pressed="true"]::after,
+html:root .seg button[aria-pressed="true"]::after,
+html:root #dsLang button.on::after,html:root #sbmLang button.on::after,
+html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after,
+html:root tr.dse-anim-row.dse-row-on::after{inset:0!important}
+/* tab ring: light on the ring only, no spread */
+html:root #dseBnav button.on .i::before{box-shadow:none!important}
+/* no side cut: breathing room so full border always visible */
+html:root #offers,html:root #out{padding-left:6px!important;padding-right:6px!important}
+html:root .of-it{margin-left:2px!important;margin-right:2px!important}
+</style>
+
+<style id="dseBuild11">
+/* ===== build 11: first-video design restored everywhere =====
+   Same background/cards/colours/layout as the 21:49 video.
+   Only fixes kept: no backdrop blur (ghost source), ray paused
+   while scrolling, selected border light contained on the box. */
+/* glass room walls back (static, no animation) */
+html:root .dse-room{perspective:640px!important}
+html:root .dse-room .l{transform:rotateY(55deg)!important}
+html:root .dse-room .r{transform:rotateY(-55deg)!important}
+html:root .dse-room .t{transform:rotateX(-55deg)!important}
+html:root .dse-room .b{transform:rotateX(55deg)!important}
+/* translucent surfaces exactly as first video */
+html:root .card,html:root .ag-card,html:root .calc,html:root .head,
+html:root #dbr .card,html:root #comm .card,html:root #comm .sec,
+html:root .cd-slot,html:root .cd-hint,html:root .doc-row,
+html:root .cust-row,html:root .lv-it,html:root .form-row,
+html:root .gcard,html:root .ntf-panel,html:root .cust-q,
+html:root .note,html:root .cust-fu-box,html:root .ntf-card,
+html:root .of-it,html:root #out tbody tr,html:root .search{
+ background:rgba(32,27,57,.82)!important;color:#E6DEFF!important;
+ border-color:rgba(73,68,85,.9)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.28)!important}
+html[data-cosmic="light"] .card,html[data-cosmic="light"] .ag-card,
+html[data-cosmic="light"] .calc,html[data-cosmic="light"] .of-it,
+html[data-cosmic="light"] #out tbody tr,html[data-cosmic="light"] .search,
+html[data-cosmic="light"] .doc-row,html[data-cosmic="light"] .cust-row{
+ background:rgba(255,255,255,.82)!important;color:#172554!important}
+/* aside/topbar transparent again (build 10 painted them cosmic) */
+html:root aside,html:root .topbar{background:transparent!important;
+ background-image:none!important}
+/* sheet tiles / menu rows translucent as before */
+html:root #dseSheet .t,html:root #dseSheet .r,html:root .sbm-row{
+ background:rgba(43,38,68,.85)!important}
+/* bottom nav translucent dark, buttons as first video */
+html:root #dseBnav{background:rgba(20,15,44,.94)!important;
+ border:1px solid rgba(73,68,85,.9)!important}
+html:root #dseBnav button{background:rgba(43,38,68,.6)!important;
+ border:1px solid rgba(73,68,85,.8)!important;color:#CBC3D7!important}
+html:root #dseBnav button.on{background:transparent!important;color:#fff!important}
+/* Live pill red again, bell dark translucent */
+html:root #dseTopIcons .lv-pill{background:#e63950!important;color:#fff!important}
+html:root #dseTopIcons .ntf-bell{background:rgba(30,19,64,.85)!important}
+/* inputs translucent as before */
+html:root input,html:root select,html:root textarea{
+ background:rgba(28,23,53,.9)!important}
+/* selected everywhere: full border lit, ray around whole border,
+   light only on the box (inset, no spread), shape unchanged.
+   Wider audit: doc/cust/lv/form/gcard/ntf/cd-slot/ab-card/theme. */
+html:root .doc-row.dse-row-on,html:root .cust-row.dse-row-on,
+html:root .lv-it.dse-row-on,html:root .form-row.dse-row-on,
+html:root .gcard.dse-row-on,html:root .ntf-card.dse-row-on,
+html:root .cd-slot.dse-row-on,html:root .ag-card.dse-row-on,
+html:root .card.dse-row-on,html:root .skins button.on,
+html:root .acct button.on,html:root .sbm-me.on{
+ border:2px solid #60a5fa!important;
+ border-top-color:#60a5fa!important;border-left-color:#818cf8!important;
+ border-right-color:#ff2ea6!important;border-bottom-color:#a855f7!important;
+ box-shadow:inset 0 0 0 1px rgba(255,46,166,.35),
+  inset 0 0 12px rgba(96,165,250,.28)!important}
+html:root .doc-row.dse-row-on::after,html:root .cust-row.dse-row-on::after,
+html:root .lv-it.dse-row-on::after,html:root .form-row.dse-row-on::after,
+html:root .gcard.dse-row-on::after,html:root .ntf-card.dse-row-on::after,
+html:root .cd-slot.dse-row-on::after,html:root .ag-card.dse-row-on::after,
+html:root .card.dse-row-on::after,html:root .skins button.on::after,
+html:root .acct button.on::after,html:root .sbm-me.on::after{
+ content:'';position:absolute;inset:0;border-radius:inherit;
+ pointer-events:none;z-index:1;contain:paint;
+ background:
+  linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent) 0 0/150px 3px no-repeat,
+  linear-gradient(180deg,transparent,rgba(255,255,255,.95),transparent) 100% 0/3px 90px no-repeat,
+  linear-gradient(270deg,transparent,rgba(255,255,255,.95),transparent) 100% 100%/150px 3px no-repeat,
+  linear-gradient(0deg,transparent,rgba(255,255,255,.95),transparent) 0 100%/3px 90px no-repeat;
+ animation:dseRay9 4s linear infinite!important}
+html.dse-scrolling .doc-row.dse-row-on::after,
+html.dse-scrolling .cust-row.dse-row-on::after,
+html.dse-scrolling .lv-it.dse-row-on::after,
+html.dse-scrolling .form-row.dse-row-on::after,
+html.dse-scrolling .gcard.dse-row-on::after,
+html.dse-scrolling .ntf-card.dse-row-on::after,
+html.dse-scrolling .cd-slot.dse-row-on::after,
+html.dse-scrolling .ag-card.dse-row-on::after,
+html.dse-scrolling .card.dse-row-on::after{
+ animation-play-state:paused!important}
+</style>
+
+<style id="dseBuild12">
+/* ===== build 12: G-letter travelling neon ray restored =====
+   Pink+blue light segment travels the whole border at constant
+   perimeter speed (SVG pathLength dashoffset), full border lit
+   underneath, light only on the box. Old white edge strips off. */
+html:root .dse-anim-row.dse-row-on::after,html:root .dse-anim-row.sel::after,
+html:root #rpCatSheet .r.sel::after,html:root .chip.on::after,
+html:root .sw-b.on::after,html:root .fd-chips button.on::after,
+html:root .cust-tabs button.on::after,html:root .cust-filters button.on::after,
+html:root #dseMenuPanel button.on::after,html:root .sbm-row.on::after,
+html:root .sbm-pj.on::after,html:root #comm .tiers li.on::after,
+html:root .mode button[aria-pressed="true"]::after,
+html:root .seg button[aria-pressed="true"]::after,
+html:root #dsLang button.on::after,html:root #sbmLang button.on::after,
+html:root .ab-card.dse-row-on::after,html:root #dseSheet .t.dse-row-on::after,
+html:root tr.dse-anim-row.dse-row-on::after,
+html:root .doc-row.dse-row-on::after,html:root .cust-row.dse-row-on::after,
+html:root .lv-it.dse-row-on::after,html:root .form-row.dse-row-on::after,
+html:root .gcard.dse-row-on::after,html:root .ntf-card.dse-row-on::after,
+html:root .cd-slot.dse-row-on::after,html:root .ag-card.dse-row-on::after,
+html:root .card.dse-row-on::after,html:root .skins button.on::after,
+html:root .acct button.on::after,html:root .sbm-me.on::after{
+ content:none!important;animation:none!important;background:none!important}
+.dse-ray-svg{position:absolute;left:0;top:0;
+ overflow:visible;pointer-events:none;z-index:2}
+.dse-ray-svg rect{fill:none;stroke-linecap:round}
+.dse-ray-full{stroke-width:2.5;opacity:.55}
+.dse-ray-seg{stroke-width:3}
+.dse-ray-blue{stroke:#38bdf8;stroke-dasharray:11 89;animation:dseRayBlue 4s linear infinite}
+.dse-ray-purple{stroke:#a855f7;stroke-dasharray:11 89;animation:dseRayPurple 4s linear infinite}
+.dse-ray-pink{stroke:#ff2ea6;stroke-dasharray:11 89;animation:dseRayPink 4s linear infinite}
+.dse-ray-head{stroke:#ffffff;stroke-dasharray:4 96;animation:dseRayHead 4s linear infinite}
+@keyframes dseRayBlue{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes dseRayPurple{from{stroke-dashoffset:-11}to{stroke-dashoffset:-111}}
+@keyframes dseRayPink{from{stroke-dashoffset:-22}to{stroke-dashoffset:-122}}
+@keyframes dseRayHead{from{stroke-dashoffset:-33}to{stroke-dashoffset:-133}}
+html.dse-scrolling .dse-ray-svg rect,
+html.dse-ray-paused .dse-ray-svg rect{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.dse-ray-svg rect{animation:none!important}}
+</style>
+<script id="dseBuild12Js">
+/* Build 12: inject travelling-ray SVG into selected boxes only.
+   viewBox = element's real pixel size, rx = real corner radius,
+   so shape never distorts and border is never clipped/offset. */
+(function(){
+ if(window.__dseRay12)return;
+ var SEL=".dse-row-on,.dse-anim-row.sel,#rpCatSheet .r.sel,.chip.on,.sw-b.on,"+
+  ".fd-chips button.on,.cust-tabs button.on,.cust-filters button.on,"+
+  "#dseMenuPanel button.on,.sbm-row.on,.sbm-pj.on,#comm .tiers li.on,"+
+  ".mode button[aria-pressed='true'],.seg button[aria-pressed='true'],"+
+  "#dsLang button.on,#sbmLang button.on,.skins button.on,.acct button.on,.sbm-me.on";
+ var counter=0, queued=false;
+ function makeSvg(el,w,h,rx){
+  counter++;
+  var gid="dseRayGrad"+counter;
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","dse-ray-svg");
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.setAttribute("preserveAspectRatio","none");
+  svg.setAttribute("aria-hidden","true");
+  var x=1.5,y=1.5,rw=Math.max(1,w-3),rh=Math.max(1,h-3);
+  var r=Math.max(0,Math.min(rx-1.5,rw/2,rh/2));
+  svg.innerHTML=
+   '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1">'+
+   '<stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#a855f7"/>'+
+   '<stop offset="1" stop-color="#ff2ea6"/></linearGradient></defs>'+
+   '<rect class="dse-ray-full" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" rx="'+r+'" pathLength="100" stroke="url(#'+gid+')"/>'+
+   '<rect class="dse-ray-seg dse-ray-blue" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" rx="'+r+'" pathLength="100"/>'+
+   '<rect class="dse-ray-seg dse-ray-purple" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" rx="'+r+'" pathLength="100"/>'+
+   '<rect class="dse-ray-seg dse-ray-pink" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" rx="'+r+'" pathLength="100"/>'+
+   '<rect class="dse-ray-seg dse-ray-head" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'" rx="'+r+'" pathLength="100"/>';
+  return svg;
+ }
+ function scan(){
+  queued=false;
+  var selected=document.querySelectorAll(SEL);
+  var keep=[];
+  for(var i=0;i<selected.length;i++){
+   var el=selected[i];
+   if(el.id==="dseBnav"||el.closest&&el.closest("#dseBnav"))continue;
+   var w=el.offsetWidth,h=el.offsetHeight;
+   if(!w||!h)continue;
+   keep.push(el);
+   var cs=getComputedStyle(el);
+   if(cs.position==="static")el.style.position="relative";
+   var rx=parseFloat(cs.borderTopLeftRadius)||0;
+   var bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
+   var old=el.querySelector(":scope > .dse-ray-svg");
+   var key=w+"x"+h+"x"+rx+"x"+bl+"x"+bt+"b15";
+   if(old&&old.getAttribute("data-key")===key)continue;
+   if(old)old.remove();
+   var svg=makeSvg(el,w,h,rx);
+   svg.setAttribute("data-key",key);
+   svg.style.left=(-bl)+"px";svg.style.top=(-bt)+"px";
+   svg.style.width=w+"px";svg.style.height=h+"px";
+   el.appendChild(svg);
+  }
+  var all=document.querySelectorAll(".dse-ray-svg");
+  for(var j=0;j<all.length;j++){
+   if(keep.indexOf(all[j].parentElement)===-1)all[j].remove();
+  }
+ }
+ function queue(){
+  if(queued)return;queued=true;
+  requestAnimationFrame(scan);
+ }
+ var mo=new MutationObserver(queue);
+ mo.observe(document.documentElement,{subtree:true,childList:true,
+  attributes:true,attributeFilter:["class","aria-pressed","style","hidden"]});
+ document.addEventListener("click",function(){setTimeout(queue,60);},true);
+ window.addEventListener("resize",queue);
+ window.__dseRay12={scan:scan,queue:queue,selector:SEL};
+ queue();
+})();
+</script>
+
+<style id="dseBuild13">
+/* build 13: bottom tab ring = SVG gradient segments rotating by
+   dashoffset (conic/mask ::after did not visibly rotate on phone).
+   Ring pauses only when app hidden, never by scroll class. */
+html:root #dseBnav button.on .i::after{display:none!important;animation:none!important}
+.dse-ring-svg{position:absolute;inset:0;width:36px;height:36px;
+ overflow:visible;pointer-events:none;z-index:1}
+.dse-ring-svg circle{fill:none;stroke-linecap:round}
+html.dse-ray-paused .dse-ring-svg circle{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.dse-ring-svg circle{animation:none!important}}
+</style>
+<script id="dseBuild13Js">
+(function(){
+ if(window.__dseRing13)return;
+ var counter=0,queued=false;
+ function makeRing(){
+  counter++;var gid="dseRingGrad"+counter;
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("class","dse-ring-svg");
+  svg.setAttribute("viewBox","0 0 36 36");
+  svg.setAttribute("aria-hidden","true");
+  var c='cx="18" cy="18" r="16.5" pathLength="100"';
+  svg.innerHTML=
+   '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1">'+
+   '<stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#a855f7"/>'+
+   '<stop offset="1" stop-color="#ff2ea6"/></linearGradient></defs>'+
+   '<circle class="dse-ray-full" '+c+' stroke="url(#'+gid+')"/>'+
+   '<circle class="dse-ray-seg dse-ray-blue" '+c+'/>'+
+   '<circle class="dse-ray-seg dse-ray-purple" '+c+'/>'+
+   '<circle class="dse-ray-seg dse-ray-pink" '+c+'/>'+
+   '<circle class="dse-ray-seg dse-ray-head" '+c+'/>';
+  return svg;
+ }
+ function scan(){
+  queued=false;
+  var nav=document.getElementById("dseBnav");if(!nav)return;
+  var btns=nav.querySelectorAll("button");
+  for(var i=0;i<btns.length;i++){
+   var icon=btns[i].querySelector(".i");if(!icon)continue;
+   var old=icon.querySelector(":scope > .dse-ring-svg");
+   if(btns[i].classList.contains("on")){
+    if(!old)icon.appendChild(makeRing());
+   }else if(old)old.remove();
+  }
+ }
+ function queue(){if(queued)return;queued=true;requestAnimationFrame(scan);}
+ var nav=document.getElementById("dseBnav");
+ if(nav)new MutationObserver(queue).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
+ document.addEventListener("click",function(){setTimeout(queue,60);},true);
+ window.__dseRing13={scan:scan,queue:queue};
+ queue();
+})();
+</script>
+
+<style id="dseBuild14">
+/* build 14: ONE border only. Original border transparent and
+   inset ring removed on EVERY selected surface; the travelling
+   light SVG on the outer edge is the only border. */
+html:root:root:root .dse-row-on,html:root:root:root .dse-anim-row.sel,
+html:root:root:root #rpCatSheet .r.sel,html:root:root:root .chip.on,html:root:root:root .sw-b.on,
+html:root:root:root .fd-chips button.on,html:root:root:root .cust-tabs button.on,
+html:root:root:root .cust-filters button.on,html:root:root:root #dseMenuPanel button.on,
+html:root:root:root .sbm-row.on,html:root:root:root .sbm-pj.on,html:root:root:root #comm .tiers li.on,
+html:root:root:root .mode button[aria-pressed="true"],
+html:root:root:root .seg button[aria-pressed="true"],
+html:root:root:root #dsLang button.on,html:root:root:root #sbmLang button.on,
+html:root:root:root .skins button.on,html:root:root:root .acct button.on,html:root:root:root .sbm-me.on,
+html:root:root:root .of-it.dse-row-on,html:root:root:root .doc-row.dse-row-on,
+html:root:root:root .cust-row.dse-row-on,html:root:root:root .lv-it.dse-row-on,
+html:root:root:root .form-row.dse-row-on,html:root:root:root .gcard.dse-row-on,
+html:root:root:root .ntf-card.dse-row-on,html:root:root:root .cd-slot.dse-row-on,
+html:root:root:root .ag-card.dse-row-on,html:root:root:root .card.dse-row-on,
+html:root:root:root .ab-card.dse-row-on,html:root:root:root #dseSheet .t.dse-row-on{
+ border-color:transparent!important;
+ border-top-color:transparent!important;
+ border-left-color:transparent!important;
+ border-right-color:transparent!important;
+ border-bottom-color:transparent!important;
+ outline:none!important;
+ box-shadow:inset 0 0 12px rgba(96,165,250,.28)!important}
+/* table rows: no coloured cell borders / inner lines either */
+html:root:root:root tr.dse-anim-row.dse-row-on,
+html:root:root:root tr.dse-anim-row.dse-row-on td{
+ border-color:transparent!important;
+ border-top-color:transparent!important;
+ border-bottom-color:transparent!important;
+ border-left-color:transparent!important;
+ border-right-color:transparent!important;
+ box-shadow:inset 0 0 12px rgba(96,165,250,.28)!important}
+/* bottom tab ring keeps rotating (build 13), no old ring border */
+html:root:root:root #dseBnav button.on .i{border-color:transparent!important;
+ box-shadow:none!important}
+</style>
+
+
+<style id="dseBuild21">
+/* build 21: ONE theme system. data-theme drives everything.
+   Dark = Cosmic Glass Room, White = light glass room.
+   Room sits above page bg (z1), below content (main z2)/sheets/nav,
+   sheets/cards translucent so glass walls show through everywhere. */
+html:root:root:root:root:root:root{font-family:"Hind Siliguri",system-ui,sans-serif}
+html:root:root:root:root:root:root body{font-family:"Hind Siliguri",system-ui,sans-serif!important}
+html:root:root:root:root:root:root .dse-room{position:fixed!important;inset:0!important;z-index:1!important;perspective:600px!important;overflow:hidden!important;pointer-events:none!important;opacity:1!important;background:transparent!important}
+html:root:root:root:root:root:root .dse-room i{position:absolute!important}
+html:root:root:root:root:root:root .dse-room .l,html:root:root:root:root:root:root .dse-room .r{top:0!important;bottom:0!important;width:30vw!important;min-width:110px!important;height:auto!important}
+html:root:root:root:root:root:root .dse-room .l{left:0!important;right:auto!important;transform-origin:left!important;transform:rotateY(55deg)!important}
+html:root:root:root:root:root:root .dse-room .r{right:0!important;left:auto!important;transform-origin:right!important;transform:rotateY(-55deg)!important}
+html:root:root:root:root:root:root .dse-room .t,html:root:root:root:root:root:root .dse-room .b{left:0!important;right:0!important;height:22vh!important;width:auto!important}
+html:root:root:root:root:root:root .dse-room .t{top:0!important;bottom:auto!important;transform-origin:top!important;transform:rotateX(-55deg)!important}
+html:root:root:root:root:root:root .dse-room .b{bottom:0!important;top:auto!important;transform-origin:bottom!important;transform:rotateX(55deg)!important}
+html:root:root:root:root:root:root main{position:relative!important;z-index:2!important;background:transparent!important;background-image:none!important}
+html:root:root:root:root:root:root .app{background:transparent!important;background-image:none!important}
+/* ---------- DARK ---------- */
+html:not([data-theme="light"]):root:root:root:root:root{color-scheme:dark;--ink:#E6DEFF;--muted:#B7A8E8;--line:rgba(147,197,253,.35);--surface:rgba(32,27,57,.82);--bg:#140F2C;--row:rgba(43,38,68,.82);--gi:#E6DEFF;--gm:#B7A8E8;--gs:rgba(43,38,68,.82);--gs2:rgba(54,49,79,.88);--gl:rgba(147,197,253,.35);--gpop:rgba(32,27,57,.9);--cos-ink:#E6DEFF;--cos-var:#B7A8E8}
+html:not([data-theme="light"]):root:root:root:root:root body{background-color:#140F2C!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.42) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.28) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.36) 0,transparent 42%),linear-gradient(160deg,#1B1533,#140F2C)!important;color:#E6DEFF!important}
+html:not([data-theme="light"]):root:root:root:root:root .dse-room i{border:2px solid rgba(255,255,255,.4)!important;background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 40%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.02) 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 70px)!important}
+html:not([data-theme="light"]):root:root:root:root:root body *{color:#E6DEFF!important}
+html:not([data-theme="light"]):root:root:root:root:root small,html:not([data-theme="light"]):root:root:root:root:root .hint,html:not([data-theme="light"]):root:root:root:root:root .help,html:not([data-theme="light"]):root:root:root:root:root .sub,html:not([data-theme="light"]):root:root:root:root:root .muted,html:not([data-theme="light"]):root:root:root:root:root .of-it small,html:not([data-theme="light"]):root:root:root:root:root .doc-sz,html:not([data-theme="light"]):root:root:root:root:root .cd-sum,html:not([data-theme="light"]):root:root:root:root:root .ntf-meta,html:not([data-theme="light"]):root:root:root:root:root .ds-s,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .r b span,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .r span{color:#B7A8E8!important}
+html:not([data-theme="light"]):root:root:root:root:root h1,html:not([data-theme="light"]):root:root:root:root:root h2,html:not([data-theme="light"]):root:root:root:root:root h3,html:not([data-theme="light"]):root:root:root:root:root h4,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .t b,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .r b{color:#ffffff!important}
+html:not([data-theme="light"]):root:root:root:root:root #dseSheet,html:not([data-theme="light"]):root:root:root:root:root #dseMenuPanel,html:not([data-theme="light"]):root:root:root:root:root #rpCatSheet,html:not([data-theme="light"]):root:root:root:root:root .dse-pop,html:not([data-theme="light"]):root:root:root:root:root #homeNtf,html:not([data-theme="light"]):root:root:root:root:root .apanel,html:not([data-theme="light"]):root:root:root:root:root .skins,html:not([data-theme="light"]):root:root:root:root:root .sbm{background-color:rgba(32,27,57,.86)!important;background-image:radial-gradient(circle at 92% 0%,rgba(175,0,147,.35) 0,transparent 45%),linear-gradient(160deg,rgba(43,38,68,.86),rgba(28,23,53,.88))!important;color:#E6DEFF!important;border-color:rgba(147,197,253,.35)!important;border-radius:28px 28px 0 0}
+html:not([data-theme="light"]):root:root:root:root:root .card,html:not([data-theme="light"]):root:root:root:root:root .ag-card,html:not([data-theme="light"]):root:root:root:root:root .calc,html:not([data-theme="light"]):root:root:root:root:root .gcard,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .t,html:not([data-theme="light"]):root:root:root:root:root #dseSheet .r,html:not([data-theme="light"]):root:root:root:root:root .sbm-row,html:not([data-theme="light"]):root:root:root:root:root .dse-pop-row,html:not([data-theme="light"]):root:root:root:root:root .of-it,html:not([data-theme="light"]):root:root:root:root:root .doc-row,html:not([data-theme="light"]):root:root:root:root:root .cust-row,html:not([data-theme="light"]):root:root:root:root:root .cd-slot,html:not([data-theme="light"]):root:root:root:root:root .form-row,html:not([data-theme="light"]):root:root:root:root:root .ntf-card,html:not([data-theme="light"]):root:root:root:root:root .chip:not(.on),html:not([data-theme="light"]):root:root:root:root:root .gbtn:not(.p),html:not([data-theme="light"]):root:root:root:root:root #out tbody tr,html:not([data-theme="light"]):root:root:root:root:root .ab-card,html:not([data-theme="light"]):root:root:root:root:root .search,html:not([data-theme="light"]):root:root:root:root:root .head,html:not([data-theme="light"]):root:root:root:root:root .stat,html:not([data-theme="light"]):root:root:root:root:root .note{background-color:rgba(43,38,68,.82)!important;background-image:linear-gradient(160deg,rgba(54,49,79,.82),rgba(43,38,68,.82))!important;border-color:rgba(147,197,253,.35)!important;color:#E6DEFF!important;border-radius:20px}
+html:not([data-theme="light"]):root:root:root:root:root input,html:not([data-theme="light"]):root:root:root:root:root select,html:not([data-theme="light"]):root:root:root:root:root textarea,html:not([data-theme="light"]):root:root:root:root:root .inp{background-color:rgba(20,15,44,.85)!important;color:#ffffff!important;border-color:rgba(147,197,253,.4)!important}
+html:not([data-theme="light"]):root:root:root:root:root #gate,html:not([data-theme="light"]):root:root:root:root:root #ntfView,html:not([data-theme="light"]):root:root:root:root:root #upd,html:not([data-theme="light"]):root:root:root:root:root #abAdm{background-color:rgba(20,15,44,.88)!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.42) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.28) 0,transparent 40%),linear-gradient(160deg,rgba(27,21,51,.9),rgba(20,15,44,.92))!important;color:#E6DEFF!important}
+html:not([data-theme="light"]):root:root:root:root:root .dse-row-on,html:not([data-theme="light"]):root:root:root:root:root .chip.on{background-color:#23204A!important;color:#ffffff!important}
+html:not([data-theme="light"]):root:root:root:root:root #dseBnav{background-color:rgba(20,15,44,.9)!important;background-image:linear-gradient(160deg,rgba(43,38,68,.88),rgba(20,15,44,.92))!important;border-color:rgba(147,197,253,.35)!important}
+html:not([data-theme="light"]):root:root:root:root:root #dseBnav button{background:rgba(43,38,68,.6)!important;color:#CBC3D7!important;border-color:rgba(147,197,253,.3)!important}
+html:not([data-theme="light"]):root:root:root:root:root #dseBnav button.on{background:rgba(35,32,74,.9)!important;color:#ffffff!important}
+html:not([data-theme="light"]):root:root:root:root:root #dseBnav button .i,html:not([data-theme="light"]):root:root:root:root:root .dse-ring-svg{background:transparent!important;background-image:none!important}
+/* ---------- WHITE ---------- */
+html[data-theme="light"]:root:root:root:root:root{color-scheme:light;--ink:#201B39;--muted:#494455;--line:#CBC3D7;--surface:rgba(255,255,255,.88);--bg:#FDF8FF;--row:rgba(255,255,255,.85);--gi:#201B39;--gm:#494455;--gs:rgba(255,255,255,.88);--gs2:rgba(255,255,255,.94);--gl:#CBC3D7;--gpop:rgba(255,255,255,.94);--cos-ink:#201B39;--cos-var:#494455}
+html[data-theme="light"]:root:root:root:root:root body{background-color:#FDF8FF!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.16) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.14) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.16) 0,transparent 42%),linear-gradient(160deg,#FDF8FF,#F1EBFF)!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root .dse-room i{border:2px solid rgba(108,56,222,.3)!important;background:linear-gradient(115deg,rgba(108,56,222,.1),rgba(255,255,255,.05) 40%,rgba(175,0,147,.08) 50%,rgba(255,255,255,.05) 62%),repeating-linear-gradient(90deg,rgba(108,56,222,.16) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(108,56,222,.16) 0 1px,transparent 1px 70px)!important}
+html[data-theme="light"]:root:root:root:root:root body *{color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root small,html[data-theme="light"]:root:root:root:root:root .hint,html[data-theme="light"]:root:root:root:root:root .help,html[data-theme="light"]:root:root:root:root:root .sub,html[data-theme="light"]:root:root:root:root:root .muted,html[data-theme="light"]:root:root:root:root:root .of-it small,html[data-theme="light"]:root:root:root:root:root .doc-sz,html[data-theme="light"]:root:root:root:root:root .cd-sum,html[data-theme="light"]:root:root:root:root:root .ntf-meta,html[data-theme="light"]:root:root:root:root:root .ds-s,html[data-theme="light"]:root:root:root:root:root #dseSheet .r b span,html[data-theme="light"]:root:root:root:root:root #dseSheet .r span{color:#494455!important}
+html[data-theme="light"]:root:root:root:root:root #dseSheet,html[data-theme="light"]:root:root:root:root:root #dseMenuPanel,html[data-theme="light"]:root:root:root:root:root #rpCatSheet,html[data-theme="light"]:root:root:root:root:root .dse-pop,html[data-theme="light"]:root:root:root:root:root #homeNtf,html[data-theme="light"]:root:root:root:root:root .apanel,html[data-theme="light"]:root:root:root:root:root .skins,html[data-theme="light"]:root:root:root:root:root .sbm{background-color:rgba(253,248,255,.9)!important;background-image:radial-gradient(circle at 92% 0%,rgba(175,0,147,.14) 0,transparent 45%),linear-gradient(160deg,rgba(255,255,255,.9),rgba(241,235,255,.92))!important;color:#201B39!important;border-color:#CBC3D7!important;border-radius:28px 28px 0 0}
+html[data-theme="light"]:root:root:root:root:root .card,html[data-theme="light"]:root:root:root:root:root .ag-card,html[data-theme="light"]:root:root:root:root:root .calc,html[data-theme="light"]:root:root:root:root:root .gcard,html[data-theme="light"]:root:root:root:root:root #dseSheet .t,html[data-theme="light"]:root:root:root:root:root #dseSheet .r,html[data-theme="light"]:root:root:root:root:root .sbm-row,html[data-theme="light"]:root:root:root:root:root .dse-pop-row,html[data-theme="light"]:root:root:root:root:root .of-it,html[data-theme="light"]:root:root:root:root:root .doc-row,html[data-theme="light"]:root:root:root:root:root .cust-row,html[data-theme="light"]:root:root:root:root:root .cd-slot,html[data-theme="light"]:root:root:root:root:root .form-row,html[data-theme="light"]:root:root:root:root:root .ntf-card,html[data-theme="light"]:root:root:root:root:root .chip:not(.on),html[data-theme="light"]:root:root:root:root:root .gbtn:not(.p),html[data-theme="light"]:root:root:root:root:root #out tbody tr,html[data-theme="light"]:root:root:root:root:root .ab-card,html[data-theme="light"]:root:root:root:root:root .search,html[data-theme="light"]:root:root:root:root:root .head,html[data-theme="light"]:root:root:root:root:root .stat,html[data-theme="light"]:root:root:root:root:root .note{background-color:rgba(255,255,255,.88)!important;background-image:linear-gradient(160deg,rgba(255,255,255,.9),rgba(241,235,255,.88))!important;border-color:#CBC3D7!important;color:#201B39!important;border-radius:20px}
+html[data-theme="light"]:root:root:root:root:root input,html[data-theme="light"]:root:root:root:root:root select,html[data-theme="light"]:root:root:root:root:root textarea,html[data-theme="light"]:root:root:root:root:root .inp{background-color:#ffffff!important;color:#201B39!important;border-color:#CBC3D7!important}
+html[data-theme="light"]:root:root:root:root:root #gate,html[data-theme="light"]:root:root:root:root:root #ntfView,html[data-theme="light"]:root:root:root:root:root #upd,html[data-theme="light"]:root:root:root:root:root #abAdm{background-color:rgba(253,248,255,.9)!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.16) 0,transparent 36%),linear-gradient(160deg,rgba(253,248,255,.92),rgba(241,235,255,.94))!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root .dse-row-on,html[data-theme="light"]:root:root:root:root:root .chip.on{background-color:#EFE9FF!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root #dseBnav{background-color:rgba(255,255,255,.92)!important;background-image:linear-gradient(160deg,rgba(255,255,255,.92),rgba(241,235,255,.94))!important;border-color:#CBC3D7!important}
+html[data-theme="light"]:root:root:root:root:root #dseBnav button{background:rgba(255,255,255,.85)!important;color:#494455!important;border-color:#CBC3D7!important}
+html[data-theme="light"]:root:root:root:root:root #dseBnav button.on{background:#EFE9FF!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root #dseBnav button .i,html[data-theme="light"]:root:root:root:root:root .dse-ring-svg{background:transparent!important;background-image:none!important}
+/* coloured surfaces keep white text both themes */
+html:root:root:root:root:root:root .lv-pill,html:root:root:root:root:root:root .tag,html:root:root:root:root:root:root .of-tag,html:root:root:root:root:root:root .badge,html:root:root:root:root:root:root .gbtn.p,html:root:root:root:root:root:root .btn.p,html:root:root:root:root:root:root .chip.on,html:root:root:root:root:root:root #limitCatsBtn,html:root:root:root:root:root:root .live-pill,html:root:root:root:root:root:root .ntf-badge{color:#ffffff!important}
+html:root:root:root:root:root:root .lv-pill *,html:root:root:root:root:root:root .gbtn.p *,html:root:root:root:root:root:root .chip.on *,html:root:root:root:root:root:root #limitCatsBtn *{color:#ffffff!important}
+html:root:root:root:root:root:root .chip.on,html:root:root:root:root:root:root .gbtn.p{background:linear-gradient(135deg,#6C38DE,#AF0093)!important}
+</style>
+<script id="dseBuild21Sync">
+(function(){var r=document.documentElement,busy=false;
+function stored(){try{var c=localStorage.getItem("dse_cosmic");if(c==="light"||c==="dark")return c;var k=localStorage.getItem("skin");if(k==="white")return "light";if(k==="black")return "dark";}catch(e){}return null;}
+function apply(k){if(busy)return;busy=true;
+ if(r.dataset.theme!==k)r.dataset.theme=k;
+ if(r.dataset.cosmic!==k)r.dataset.cosmic=k;
+ var sk=k==="light"?"white":"black";if(r.dataset.skin!==sk)r.dataset.skin=sk;
+ try{localStorage.setItem("dse_cosmic",k);localStorage.setItem("skin",sk);}catch(e){}
+ busy=false;}
+function sync(){var k=(r.dataset.theme==="light"||r.dataset.theme==="dark")?r.dataset.theme:(stored()||"dark");apply(k);}
+sync();
+try{new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:["data-theme","data-cosmic","data-skin"]});}catch(e){}
+window.DSE_THEME_SET=function(k){apply(k==="light"?"light":"dark");};
+})();
+</script>
+
+<style id="dseBuild23">
+/* build 23 (Mahamud 23:37): white skin was extra/blown light ->
+   soft light glass (muted lavender-grey, weaker glows), dark
+   unchanged. Selected All-Categories rows: opaque fill, no
+   inset shadow / glass-grid watermark under the text. */
+html[data-theme="light"]:root:root:root:root:root:root{--bg:#E7E1F2;--surface:rgba(240,235,248,.94);--row:rgba(243,239,250,.94);--gs:rgba(243,239,250,.94);--gs2:rgba(238,233,248,.96);--gpop:rgba(238,233,248,.96);--line:#B9AED2;--gl:#B9AED2;--muted:#4A4460;--gm:#4A4460}
+html[data-theme="light"]:root:root:root:root:root:root body{background-color:#E7E1F2!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.08) 0,transparent 36%),radial-gradient(circle at 6% 48%,rgba(45,111,243,.07) 0,transparent 40%),radial-gradient(circle at 88% 88%,rgba(108,56,222,.09) 0,transparent 42%),linear-gradient(160deg,#EDE8F7,#DCD2EE)!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root .dse-room i{border-color:rgba(108,56,222,.18)!important;background:linear-gradient(115deg,rgba(108,56,222,.06),rgba(255,255,255,.03) 40%,rgba(175,0,147,.05) 50%,rgba(255,255,255,.03) 62%),repeating-linear-gradient(90deg,rgba(108,56,222,.09) 0 1px,transparent 1px 70px),repeating-linear-gradient(0deg,rgba(108,56,222,.09) 0 1px,transparent 1px 70px)!important}
+html[data-theme="light"]:root:root:root:root:root:root #dseSheet,html[data-theme="light"]:root:root:root:root:root:root #dseMenuPanel,html[data-theme="light"]:root:root:root:root:root:root #rpCatSheet,html[data-theme="light"]:root:root:root:root:root:root .dse-pop,html[data-theme="light"]:root:root:root:root:root:root #homeNtf,html[data-theme="light"]:root:root:root:root:root:root .apanel,html[data-theme="light"]:root:root:root:root:root:root .skins,html[data-theme="light"]:root:root:root:root:root:root .sbm{background-color:rgba(238,233,248,.96)!important;background-image:radial-gradient(circle at 92% 0%,rgba(175,0,147,.07) 0,transparent 45%),linear-gradient(160deg,rgba(240,235,248,.96),rgba(226,218,242,.97))!important;border-color:#B9AED2!important}
+html[data-theme="light"]:root:root:root:root:root:root .card,html[data-theme="light"]:root:root:root:root:root:root .ag-card,html[data-theme="light"]:root:root:root:root:root:root .calc,html[data-theme="light"]:root:root:root:root:root:root .gcard,html[data-theme="light"]:root:root:root:root:root:root #dseSheet .t,html[data-theme="light"]:root:root:root:root:root:root #dseSheet .r,html[data-theme="light"]:root:root:root:root:root:root .sbm-row,html[data-theme="light"]:root:root:root:root:root:root .dse-pop-row,html[data-theme="light"]:root:root:root:root:root:root .of-it,html[data-theme="light"]:root:root:root:root:root:root .doc-row,html[data-theme="light"]:root:root:root:root:root:root .cust-row,html[data-theme="light"]:root:root:root:root:root:root .cd-slot,html[data-theme="light"]:root:root:root:root:root:root .form-row,html[data-theme="light"]:root:root:root:root:root:root .ntf-card,html[data-theme="light"]:root:root:root:root:root:root .chip:not(.on),html[data-theme="light"]:root:root:root:root:root:root .gbtn:not(.p),html[data-theme="light"]:root:root:root:root:root:root #out tbody tr,html[data-theme="light"]:root:root:root:root:root:root .ab-card,html[data-theme="light"]:root:root:root:root:root:root .search,html[data-theme="light"]:root:root:root:root:root:root .head,html[data-theme="light"]:root:root:root:root:root:root .stat,html[data-theme="light"]:root:root:root:root:root:root .note{background-color:rgba(243,239,250,.95)!important;background-image:linear-gradient(160deg,rgba(245,241,251,.95),rgba(232,225,245,.95))!important;border-color:#B9AED2!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root input,html[data-theme="light"]:root:root:root:root:root:root select,html[data-theme="light"]:root:root:root:root:root:root textarea,html[data-theme="light"]:root:root:root:root:root:root .inp{background-color:#F4F0FA!important;color:#201B39!important;border-color:#B9AED2!important}
+html[data-theme="light"]:root:root:root:root:root:root #gate,html[data-theme="light"]:root:root:root:root:root:root #ntfView,html[data-theme="light"]:root:root:root:root:root:root #upd,html[data-theme="light"]:root:root:root:root:root:root #abAdm{background-color:rgba(238,233,248,.96)!important;background-image:radial-gradient(circle at 88% 8%,rgba(175,0,147,.08) 0,transparent 36%),linear-gradient(160deg,rgba(238,233,248,.96),rgba(226,218,242,.97))!important}
+html[data-theme="light"]:root:root:root:root:root:root #dseBnav{background-color:rgba(238,233,248,.97)!important;background-image:linear-gradient(160deg,rgba(240,235,248,.97),rgba(226,218,242,.97))!important;border-color:#B9AED2!important}
+html[data-theme="light"]:root:root:root:root:root:root #dseBnav button{background:rgba(243,239,250,.94)!important;color:#4A4460!important;border-color:#B9AED2!important}
+html[data-theme="light"]:root:root:root:root:root:root #dseBnav button.on{background:#DCCFF5!important;color:#201B39!important}
+/* watermark fix: selected row fill fully opaque in both themes,
+   no inset glow, no text shadow, cells carry the same fill so
+   glass-room grid lines cannot show through under the text */
+html:root:root:root:root:root:root .dse-row-on,html:root:root:root:root:root:root .dse-anim-row.sel,html:root:root:root:root:root:root tr.dse-anim-row.dse-row-on{background-color:#2A2450!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+html:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td,html:root:root:root:root:root:root #out tbody tr.dse-row-on td{background-color:#2A2450!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;border-color:transparent!important}
+html:root:root:root:root:root:root .dse-row-on *,html:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td::before{text-shadow:none!important;box-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root .dse-row-on,html[data-theme="light"]:root:root:root:root:root:root .dse-anim-row.sel,html[data-theme="light"]:root:root:root:root:root:root tr.dse-anim-row.dse-row-on,html[data-theme="light"]:root:root:root:root:root:root .chip.on{background-color:#DCCFF5!important;background-image:none!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td,html[data-theme="light"]:root:root:root:root:root:root #out tbody tr.dse-row-on td{background-color:#DCCFF5!important;background-image:none!important;color:#201B39!important}
+</style>
+<script id="dseBuild23Sound">
+/* build 23: subtle professional click sound (WebAudio tick,
+   no file). Menu > সাউন্ড toggle, persisted, default on. */
+(function(){
+ if(window.__dseSound23)return;window.__dseSound23=true;
+ var ctx=null,last=0;
+ window.__dseSoundPlays=0;
+ function enabled(){try{return localStorage.getItem("dse_sound")!=="off";}catch(e){return true;}}
+ window.DSE_SOUND_GET=enabled;
+ window.DSE_SOUND_SET=function(on){
+  try{localStorage.setItem("dse_sound",on?"on":"off");}catch(e){}
+  if(on)play();
+  return enabled();
+ };
+ window.DSE_SOUND_TOGGLE=function(){return window.DSE_SOUND_SET(!enabled());};
+ function play(){
+  if(!enabled())return;
+  var now=Date.now();if(now-last<60)return;last=now;
+  window.__dseSoundPlays++;
+  try{
+   var AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   if(!ctx)ctx=new AC();
+   if(ctx.state==="suspended")ctx.resume();
+   var t=ctx.currentTime;
+   var o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="sine";
+   o.frequency.setValueAtTime(1650,t);
+   o.frequency.exponentialRampToValueAtTime(1150,t+0.045);
+   g.gain.setValueAtTime(0.035,t);
+   g.gain.exponentialRampToValueAtTime(0.0001,t+0.055);
+   o.connect(g);g.connect(ctx.destination);
+   o.start(t);o.stop(t+0.06);
+  }catch(e){}
+ }
+ window.DSE_CLICK_SOUND=play;
+ document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  if(t.closest("input,textarea,select"))return;
+  if(t.closest("button,a,[role='button'],.r,.t,.chip,.sbm-row,.dse-pop-row,tr.dse-anim-row,#dseBnav button"))play();
+ },true);
+})();
+</script>
+
+<style id="dseBuild24">
+/* build 24 (Mahamud 23:43, reference Cosmic Glass Room screenshot):
+   1) Selected-box inner rectangle removed: build 23 painted the
+      inner td opaque, and td sits inside tr padding, so a smaller
+      square-cornered rectangle showed inside the rounded box in
+      both themes. Now the fill is on the OUTER box only, filling
+      it to the border; every inner cell/child layer is fully
+      transparent, no shadow, no second background anywhere.
+   2) Glass room matches reference: deep dark-violet room, clear
+      perspective wall/floor/ceiling grid lines, magenta #AF0093 /
+      violet #6C38DE / cobalt #2D6FF3 glows, glass cards; white =
+      light surface #FDF8FF with clear violet grid. */
+/* --- selected fill: outer box only, to the border --- */
+html:root:root:root:root:root:root:root .dse-row-on,
+html:root:root:root:root:root:root:root .dse-anim-row.sel,
+html:root:root:root:root:root:root:root tr.dse-anim-row.dse-row-on,
+html:root:root:root:root:root:root:root #out tbody tr.dse-row-on{
+ background-color:#2A2450!important;background-image:none!important;
+ box-shadow:none!important;text-shadow:none!important;
+ border-color:transparent!important}
+html:root:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td,
+html:root:root:root:root:root:root:root #out tbody tr.dse-row-on td,
+html:root:root:root:root:root:root:root .dse-row-on td,
+html:root:root:root:root:root:root:root .dse-row-on th{
+ background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;text-shadow:none!important;
+ border-color:transparent!important;border:0!important}
+html:root:root:root:root:root:root:root .dse-row-on td *,
+html:root:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td::before{
+ background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;text-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root .dse-row-on,
+html[data-theme="light"]:root:root:root:root:root:root .dse-anim-row.sel,
+html[data-theme="light"]:root:root:root:root:root:root tr.dse-anim-row.dse-row-on,
+html[data-theme="light"]:root:root:root:root:root:root #out tbody tr.dse-row-on{
+ background-color:#DCCFF5!important;background-image:none!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root tr.dse-anim-row.dse-row-on td,
+html[data-theme="light"]:root:root:root:root:root:root #out tbody tr.dse-row-on td{
+ background-color:transparent!important;background-image:none!important;color:#201B39!important}
+/* --- DARK glass room like reference --- */
+html:not([data-theme="light"]):root:root:root:root:root:root body{
+ background-color:#140F2C!important;
+ background-image:radial-gradient(circle at 88% 6%,rgba(175,0,147,.50) 0,transparent 38%),radial-gradient(circle at 4% 46%,rgba(45,111,243,.34) 0,transparent 42%),radial-gradient(circle at 90% 92%,rgba(108,56,222,.44) 0,transparent 44%),linear-gradient(165deg,#1E1740,#140F2C 55%,#0D0922)!important;
+ color:#E6DEFF!important}
+html:not([data-theme="light"]):root:root:root:root:root:root .dse-room i{
+ border:2px solid rgba(203,195,215,.55)!important;
+ background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 40%,rgba(175,0,147,.12) 52%,rgba(255,255,255,.02) 64%),repeating-linear-gradient(90deg,rgba(203,195,215,.34) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(203,195,215,.34) 0 1px,transparent 1px 56px)!important}
+html:not([data-theme="light"]):root:root:root:root:root:root .card,
+html:not([data-theme="light"]):root:root:root:root:root:root .ag-card,
+html:not([data-theme="light"]):root:root:root:root:root:root .calc,
+html:not([data-theme="light"]):root:root:root:root:root:root .gcard,
+html:not([data-theme="light"]):root:root:root:root:root:root #dseSheet .t,
+html:not([data-theme="light"]):root:root:root:root:root:root #dseSheet .r,
+html:not([data-theme="light"]):root:root:root:root:root:root .sbm-row,
+html:not([data-theme="light"]):root:root:root:root:root:root .dse-pop-row,
+html:not([data-theme="light"]):root:root:root:root:root:root .of-it,
+html:not([data-theme="light"]):root:root:root:root:root:root .doc-row,
+html:not([data-theme="light"]):root:root:root:root:root:root .cust-row,
+html:not([data-theme="light"]):root:root:root:root:root:root #out tbody tr:not(.dse-row-on),
+html:not([data-theme="light"]):root:root:root:root:root:root .ab-card{
+ background-color:rgba(43,38,68,.80)!important;
+ background-image:linear-gradient(160deg,rgba(105,58,220,.20),rgba(43,38,68,.80) 55%)!important;
+ border-color:rgba(147,197,253,.38)!important;color:#E6DEFF!important}
+/* --- WHITE glass room like reference light surface --- */
+html[data-theme="light"]:root:root:root:root:root:root body{
+ background-color:#F3EDFC!important;
+ background-image:radial-gradient(circle at 88% 6%,rgba(175,0,147,.14) 0,transparent 38%),radial-gradient(circle at 4% 46%,rgba(45,111,243,.12) 0,transparent 42%),radial-gradient(circle at 90% 92%,rgba(108,56,222,.16) 0,transparent 44%),linear-gradient(165deg,#FDF8FF,#EDE4FA)!important;
+ color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root .dse-room i{
+ border:2px solid rgba(108,56,222,.38)!important;
+ background:linear-gradient(115deg,rgba(108,56,222,.12),rgba(255,255,255,.04) 40%,rgba(175,0,147,.10) 52%,rgba(255,255,255,.04) 64%),repeating-linear-gradient(90deg,rgba(108,56,222,.26) 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,rgba(108,56,222,.26) 0 1px,transparent 1px 56px)!important}
+html[data-theme="light"]:root:root:root:root:root:root .card,
+html[data-theme="light"]:root:root:root:root:root:root .ag-card,
+html[data-theme="light"]:root:root:root:root:root:root .calc,
+html[data-theme="light"]:root:root:root:root:root:root .gcard,
+html[data-theme="light"]:root:root:root:root:root:root #dseSheet .t,
+html[data-theme="light"]:root:root:root:root:root:root #dseSheet .r,
+html[data-theme="light"]:root:root:root:root:root:root .sbm-row,
+html[data-theme="light"]:root:root:root:root:root:root .dse-pop-row,
+html[data-theme="light"]:root:root:root:root:root:root .of-it,
+html[data-theme="light"]:root:root:root:root:root:root .doc-row,
+html[data-theme="light"]:root:root:root:root:root:root .cust-row,
+html[data-theme="light"]:root:root:root:root:root:root #out tbody tr:not(.dse-row-on),
+html[data-theme="light"]:root:root:root:root:root:root .ab-card{
+ background-color:rgba(253,248,255,.88)!important;
+ background-image:linear-gradient(160deg,rgba(255,255,255,.92),rgba(241,235,255,.88))!important;
+ border-color:#CBC3D7!important;color:#201B39!important}
+</style>
+
+<style id="dseBuild25">
+/* build 25 (Mahamud 23:47): boxes went outside their area in
+   Admin Panel + Offers (and audit whole app).
+   Causes: grid tracks were plain 1fr (min-content floor) so long
+   labels widened tracks past the phone; #of-list was a plain
+   block so offer cards + margins exceeded the wrap; chips/tags
+   could not shrink; selected ray sits on the box edge and was
+   clipped where a box touched its container edge.
+   Fix: every grid track minmax(0,1fr), every flex child
+   min-width:0, box-sizing everywhere, containers get 3px inner
+   room so the ray border is never clipped, long words wrap. */
+html:root:root:root,html:root:root:root body{overflow-x:clip!important;max-width:100%!important}
+html:root:root:root *,html:root:root:root *::before,html:root:root:root *::after{box-sizing:border-box!important}
+html:root:root:root main,html:root:root:root .app,html:root:root:root section,
+html:root:root:root .ag-wrap,html:root:root:root .of-wrap,html:root:root:root #of-list,
+html:root:root:root #cdDetail,html:root:root:root #docList,html:root:root:root .cust-rows{
+ width:100%!important;max-width:100%!important;min-width:0!important}
+html:root:root:root .ag-wrap{grid-template-columns:minmax(0,1fr)!important;padding:4px 4px 12px!important}
+@media(min-width:760px){
+ html:root:root:root .ag-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ html:root:root:root .of-wrap{grid-template-columns:minmax(0,1fr)!important}}
+html:root:root:root .ag-wrap>*,html:root:root:root .of-wrap>*{min-width:0!important;max-width:100%!important}
+/* Admin Panel 2x2 fits */
+html:root:root:root #abAdm{padding:10px!important;max-width:100%!important;overflow-x:clip!important}
+html:root:root:root #abAdm .gcard{width:100%!important;max-width:min(520px,100%)!important;margin:0 auto!important}
+html:root:root:root #abAdm .ab-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px!important;width:100%!important}
+html:root:root:root #abAdm .ab-grid>*{min-width:0!important;max-width:100%!important}
+html:root:root:root #abAdm .ab-card{min-width:0!important;max-width:100%!important;width:100%!important;overflow-wrap:break-word!important}
+html:root:root:root #abAdm .ab-card b,html:root:root:root #abAdm .ab-card span{overflow-wrap:break-word!important;word-break:break-word!important}
+html:root:root:root #abAdm .ab-body,html:root:root:root #abAdm .ab-sec,html:root:root:root #abAdm .ab-steps{max-width:100%!important;min-width:0!important}
+html:root:root:root #abAdm .ab-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:root:root:root #abAdm input,html:root:root:root #abAdm textarea,html:root:root:root #abAdm select{width:100%!important;max-width:100%!important;min-width:0!important}
+/* Offers fit */
+html:root:root:root #of-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:3px!important}
+html:root:root:root .of-it{width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;overflow-wrap:break-word!important}
+html:root:root:root .of-it b,html:root:root:root .of-it small,html:root:root:root .of-it .of-o{overflow-wrap:anywhere!important;max-width:100%!important}
+html:root:root:root .of-it .tag,html:root:root:root .of-it .chip{max-width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}
+html:root:root:root .chips,html:root:root:root .pick,html:root:root:root .fd-chips{display:flex!important;flex-wrap:wrap!important;max-width:100%!important}
+html:root:root:root .chip{max-width:100%!important;min-width:0!important;white-space:normal!important;text-align:center}
+html:root:root:root .tn{display:flex!important;flex-wrap:wrap!important;max-width:100%!important;gap:8px!important}
+html:root:root:root .tn .tf,html:root:root:root .tn select{flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:100%!important}
+html:root:root:root input,html:root:root:root select,html:root:root:root textarea,html:root:root:root button{max-width:100%!important;min-width:0!important}
+html:root:root:root .tf{width:100%!important}
+/* every other grid / flex surface */
+html:root:root:root .ag-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:root:root:root #dseSheet .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html:root:root:root .rp-grid,html:root:root:root .rp-stats,
+html:root:root:root #comm .kpis,html:root:root:root #comm .tiers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html:root:root:root #basic .bc-keys{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html:root:root:root .stats{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
+html:root:root:root .lv-grid{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))!important}
+html:root:root:root .ag-grid>*,html:root:root:root #dseSheet .grid>*,
+html:root:root:root .rp-grid>*,html:root:root:root .rp-stats>*,
+html:root:root:root #comm .kpis>*,html:root:root:root #comm .tiers>*,
+html:root:root:root #basic .bc-keys>*,html:root:root:root .stats>*,
+html:root:root:root .lv-grid>*{min-width:0!important;max-width:100%!important}
+html:root:root:root .card,html:root:root:root .ag-card,html:root:root:root .calc,
+html:root:root:root .gcard,html:root:root:root .search,html:root:root:root .head,
+html:root:root:root .doc-row,html:root:root:root .cust-row,html:root:root:root .form-row,
+html:root:root:root .cd-slot,html:root:root:root .lv-it,html:root:root:root .sbm-row,
+html:root:root:root .dse-pop-row,html:root:root:root #dseSheet .r,html:root:root:root #dseSheet .t{
+ max-width:100%!important;min-width:0!important;overflow-wrap:break-word!important}
+html:root:root:root .ag-btns,html:root:root:root .cd-btns,html:root:root:root .doc-actions,
+html:root:root:root .rp-btns,html:root:root:root .cust-btns,html:root:root:root .cust-link-btns{
+ display:flex!important;flex-wrap:wrap!important;max-width:100%!important}
+html:root:root:root .ag-btns>*,html:root:root:root .cd-btns>*,html:root:root:root .doc-actions>*{
+ flex:1 1 0!important;min-width:0!important}
+html:root:root:root .ag-row>*,html:root:root:root .doc-row>*,html:root:root:root .cust-row>*,
+html:root:root:root .form-row>*,html:root:root:root .lv-it>*,html:root:root:root .cd-slot>*,
+html:root:root:root .search>*{min-width:0!important}
+html:root:root:root img,html:root:root:root video,html:root:root:root canvas,
+html:root:root:root iframe{max-width:100%!important}
+html:root:root:root table{max-width:100%!important}
+html:root:root:root td,html:root:root:root th{white-space:normal!important;overflow-wrap:break-word!important;min-width:0!important}
+html:root:root:root .scroll{max-width:100%!important;overflow-x:auto!important}
+/* sheets / popups / nav fit, ray never clipped at container edge */
+html:root:root:root #dseSheet,html:root:root:root #dseMenuPanel,html:root:root:root #rpCatSheet{
+ left:0!important;right:0!important;width:100%!important;max-width:100vw!important}
+html:root:root:root .dse-pop{width:100%!important;max-width:min(560px,100vw)!important}
+html:root:root:root .apanel,html:root:root:root .skins{max-width:calc(100vw - 20px)!important}
+html:root:root:root .gcard,html:root:root:root .fb-card{max-width:min(420px,calc(100vw - 24px))!important}
+html:root:root:root #abAdm .gcard{max-width:min(520px,100%)!important}
+html:root:root:root #dseBnav{left:12px!important;right:12px!important;max-width:calc(100vw - 24px)!important}
+html:root:root:root #dseBnav button{flex:1 1 0!important;min-width:0!important}
+html:root:root:root .dse-ray-svg{max-width:none!important}
+</style>
 </body>
 </html>

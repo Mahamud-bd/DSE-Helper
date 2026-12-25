@@ -684,8 +684,24 @@ public class MainActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode == KeyEvent.KEYCODE_BACK && webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (keyCode == KeyEvent.KEYCODE_BACK && webView != null) {
+            // Ask the page first: it closes the topmost open panel/sheet
+            // or steps its own history back, and only answers "exit"
+            // from home with nothing open. Panels never pushed history
+            // entries, so canGoBack() alone exited the app from them.
+            webView.evaluateJavascript(
+                    "window.DSE_BACK ? window.DSE_BACK() : 'exit'",
+                    new android.webkit.ValueCallback<String>() {
+                        @Override
+                        public void onReceiveValue(String value) {
+                            if (value != null && value.contains("handled")) return;
+                            if (webView != null && webView.canGoBack()) {
+                                webView.goBack();
+                            } else {
+                                finish();
+                            }
+                        }
+                    });
             return true;
         }
         return super.onKeyDown(keyCode, event);
