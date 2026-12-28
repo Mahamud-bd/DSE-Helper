@@ -1396,7 +1396,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.14";
+  var CURRENT = "2.1.15";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1605,7 +1605,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.14</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.15</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -1689,10 +1689,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="row tot"><span>Total Monthly Liability</span><b id="p-tot">BDT 0</b></div>
  </section>
  <div class="btns" style="margin-bottom:12px"><button class="btn s" type="button" id="reset">Reset</button><button class="btn p" type="button" id="calc">Calculate DBR</button></div>
- <section class="card">
-  <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>DBR Slabs</h2>
-  <table class="slabs"><thead><tr><th>Monthly Salary</th><th>Allowed DBR</th></tr></thead><tbody id="slabs"></tbody></table>
- </section>
 </div>
 <div class="ov" id="ov" aria-hidden="true"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">
  <div class="dh"><h3 id="dt">DBR Assessment Result</h3><button class="x" type="button" id="close" aria-label="Close">&times;</button></div>
@@ -1730,11 +1726,6 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="row fin"><span>Final Payable</span><b id="cm-final2">0 BDT</b></div>
  </section>
 
- <section class="sec">
-  <h2><span>RATE SLABS</span><span>Total points</span></h2>
-  <p class="chint" id="cm-hint"></p>
-  <ul class="tiers" id="cm-tiers"></ul>
- </section>
 </div>
 </div>
 <div id="report"><div class="ag-wrap">
@@ -2809,7 +2800,7 @@ render();
       var hit = salary >= s.min && salary <= s.max;
       h += "<tr" + (hit ? ' class="hit"' : "") + "><td>" + group(String(s.min)) + (s.max === Infinity ? "+" : "&ndash;" + group(String(s.max))) + "</td><td>" + s.dbr + "%</td></tr>";
     });
-    $("slabs").innerHTML = h;
+    var _sb=$("slabs"); if(_sb)_sb.innerHTML=h;
   }
   function preview() {
     var v = values(), r = compute(v);
@@ -2998,7 +2989,7 @@ render();
   SLABS.forEach(function(s, i) {
     th += '<li id="cm-sl-' + i + '"><span>' + s.label + "</span><b>" + s.rate + " BDT</b></li>";
   });
-  $("tiers").innerHTML = th;
+  var _ti=$("tiers"); if(_ti)_ti.innerHTML=th;
   function qty(id) {
     var v = parseInt($("q-" + id).value, 10);
     return isNaN(v) ? 0 : v;
@@ -3024,7 +3015,7 @@ render();
     set("final", group(r.final) + " BDT");
     set("final2", group(r.final) + " BDT");
     SLABS.forEach(function(s, i2) {
-      $("sl-" + i2).className = r.rate === s.rate ? "on" : "";
+      var _sl=$("sl-"+i2); if(_sl)_sl.className=r.rate===s.rate?"on":"";
     });
     var next = null;
     for (var i = SLABS.length - 1; i >= 0; i--) {
@@ -3033,8 +3024,8 @@ render();
         break;
       }
     }
-    $("hint").innerHTML = next ? "<b>" + (next.min - r.total) + "</b> more point" + (next.min - r.total === 1 ? "" : "s") + " to reach the " + next.rate + " BDT rate." : "Highest rate slab reached.";
-    if (r.total < SLABS[SLABS.length - 1].min && r.total >= 0) $("hint").innerHTML += " Below 18 points there is no commission.";
+    var _hn=$("hint"); if(_hn)_hn.innerHTML = next ? "<b>" + (next.min - r.total) + "</b> more point" + (next.min - r.total === 1 ? "" : "s") + " to reach the " + next.rate + " BDT rate." : "Highest rate slab reached.";
+    if (_hn && r.total < SLABS[SLABS.length - 1].min && r.total >= 0) _hn.innerHTML += " Below 18 points there is no commission.";
   }
   function clean(el) {
     el.value = el.value.replace(/\D/g, "").slice(0, 5).replace(/^0+(?=\d)/, "");
@@ -6455,7 +6446,7 @@ function render(kind){
    ["🌐","Language","বাংলা / English","menu:lang"],
    [sndOn?"🔊":"🔇","সাউন্ড",sndOn?"ক্লিক সাউন্ড চালু":"ক্লিক সাউন্ড বন্ধ","menu:sound"],
    ["↗️","Share DSE Helper","অ্যাপ শেয়ার করুন","menu:share"],
-   ["⬆️","Check for update","v2.1.14","menu:chk"]];
+   ["⬆️","Check for update","v2.1.15","menu:chk"]];
   body.innerHTML="<h3>Menu</h3>"+rows(items);
  }
  body.querySelectorAll("[data-act]").forEach(function(b){
@@ -6950,10 +6941,10 @@ function checkUpdate(){
    function cmp(a,b){var pa=String(a).split("."),pb=String(b).split(".");
     for(var i=0;i<Math.max(pa.length,pb.length);i++){var na=parseInt(pa[i]||"0",10),nb=parseInt(pb[i]||"0",10);
      if(na!==nb)return na<nb?-1:1;}return 0;}
-   if(need&&cmp("2.1.14",need)<0){
+   if(need&&cmp("2.1.15",need)<0){
     toastPanel("Check for update","নতুন আপডেট আছে (v"+v+") — আপডেট স্ক্রিন খুলছে…");
     if(window.DSE_RECHECK)setTimeout(window.DSE_RECHECK,600);
-   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.14)।");
+   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.15)।");
   })
   .catch(function(){
    toastPanel("Check for update","আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন।");
@@ -7990,10 +7981,24 @@ var SEL=[
 "#out tbody tr","#nav button",".sbm-row",".dse-pop-row","#dseSheet .r",
 "#rpCatSheet .r","#dseMenuPanel button",".cd-slot",".of-it",".doc-row",
 ".form-row",".cust-row",".cust-date",".cust-doc-row",".rp-saved-row",
-".lv-it",".ntf-card",".fb-usr",".fb-nf-row",".ds-row",".ag-row",
-".rp-stat",".row:not(.bar-row)","#comm .item",".kpi",".gcard",".ab-step",".ab-card","#dseSheet .t",".ag-card",
-".stat",".cust-up-row"
+".lv-it",".ntf-card",".ds-row",".gcard",
+".ab-card","#dseSheet .t",".ag-card",".cust-up-row"
 ].join(",");
+/* Build 30 (Mahamud phone screenshots 2026-12-28): the 12 one-box
+   summary sections are NOT selectable. Their rows were removed from
+   SEL above (.row/.ag-row/.rp-stat/.kpi/#comm .item/.ab-step/.fb-usr/
+   .fb-nf-row/.stat) and NOSEL also guards taps whose closest SEL
+   match is an ancestor container (.ag-card/.card/.sec/.hero), so no
+   dse-anim-row, no dse-row-on and no ray SVG can appear there.
+   Stepper -/+ buttons keep their own handlers (this handler only
+   returns, it never stops propagation). */
+var NOSEL="#dbr .row,#rb .row,#rb .stat,#comm .row,#comm .kpi,#comm .item,"+
+"#report .rp-stat,#fdr .rp-stat,#emi .ag-row,#dps .ag-row,"+
+"#age .ag-grid>div,#age .ag-row,.cust-counts>div,#abAdm .ab-step,"+
+".fb-usr,.fb-nf-row,"+
+"#dbr .card[aria-live],#comm .hero,#comm .sec,"+
+"#emi .ag-card[aria-live],#dps .ag-card[aria-live],#age .ag-card[aria-live]";
+function noSel(el){return !!(el&&el.closest&&el.closest(NOSEL));}
 function widthFor(el){
   var m=el.querySelector(".meter i");
   if(m&&m.style.width)return m.style.width;
@@ -8011,6 +8016,7 @@ function enhance(root){
     var el=list[i];
     if(el.dataset.dseAnim)continue;
     if(el.closest("#dseBnav,#dseTopIcons"))continue;
+    if(noSel(el))continue;
     if(el.querySelector("input,select,textarea")&&!el.matches("tr"))continue;
     el.dataset.dseAnim="1";
     el.classList.add("dse-anim-row");
@@ -8029,6 +8035,7 @@ function enhance(root){
   }
 }
 function select(el){
+  if(noSel(el))return;
   var scope=el.closest("tbody,ul,ol,section,article")||el.parentElement||document;
   var sibs=scope.querySelectorAll(".dse-row-on");
   for(var i=0;i<sibs.length;i++)if(sibs[i]!==el)sibs[i].classList.remove("dse-row-on");
@@ -8037,6 +8044,7 @@ function select(el){
   el.classList.add("dse-row-on");
 }
 document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest(NOSEL))return;
   var el=e.target.closest?e.target.closest(SEL):null;
   if(!el||el.closest("#dseBnav,#dseTopIcons"))return;
   var ctl=e.target.closest("input,select,textarea");
@@ -8066,7 +8074,7 @@ if(window.MutationObserver){
     },60);
   }).observe(document.body,{childList:true,subtree:true});
 }
-window.__dseRowDesign={enhance:enhance,select:select,selector:SEL};
+window.__dseRowDesign={enhance:enhance,select:select,selector:SEL,noSelSelector:NOSEL};
 })();
 </script>
 <script>
@@ -8085,7 +8093,7 @@ window.DSE_BACK=function(){
  try{
   /* 0. Test-update popup */
   var tu=$("dseTestUpd");
-  if(tu){tu.remove();return "handled";}
+  if(tu){if(window.DSE_UPD_CLOSE)window.DSE_UPD_CLOSE();else tu.remove();return "handled";}
   /* 1. Admin Panel: section -> panel home -> close */
   var adm=$("abAdm");
   if(shown(adm,"show")){
@@ -8705,6 +8713,7 @@ html.dse-ray-paused .dse-ray-svg rect{animation-play-state:paused!important}
   for(var i=0;i<selected.length;i++){
    var el=selected[i];
    if(el.id==="dseBnav"||el.closest&&el.closest("#dseBnav"))continue;
+   if(window.__dseRowDesign&&el.closest&&el.closest(window.__dseRowDesign.noSelSelector))continue;
    var w=el.offsetWidth,h=el.offsetHeight;
    if(!w||!h)continue;
    keep.push(el);
@@ -9148,6 +9157,306 @@ html:root:root:root #abAdm .gcard{max-width:min(520px,100%)!important}
 html:root:root:root #dseBnav{left:12px!important;right:12px!important;max-width:calc(100vw - 24px)!important}
 html:root:root:root #dseBnav button{flex:1 1 0!important;min-width:0!important}
 html:root:root:root .dse-ray-svg{max-width:none!important}
+</style>
+
+<style id="dseBuild29">
+/* build 29 (Mahamud 2026-12-28): all 12 summary sections = ONE box,
+   plain rows, hairline separators, NO small inner boxes / neon on
+   summary rows. DBR+Commission slabs removed from below page;
+   (i) button opens bottom popup with the slab. Intentional separate
+   boxes (Limit Finder, Cards slots, Offers, Documents, Customer
+   rows, Admin 2x2, Menu, Live) untouched. */
+html:root:root:root .dse-info-head{display:flex!important;align-items:center;gap:9px;box-sizing:border-box;width:100%;max-width:100%;margin:2px 0 10px;min-width:0}
+html:root:root:root .dse-info-head b{font-size:16px;min-width:0;overflow-wrap:break-word}
+html:root:root:root .dse-info-btn{all:unset;box-sizing:border-box;margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid #93c5fd;display:grid;place-items:center;font-weight:800;font-size:15px;cursor:pointer;background:rgba(43,38,68,.92);color:#fff}
+html[data-theme="light"]:root:root:root .dse-info-btn{background:rgba(253,248,255,.94);color:#201B39;border-color:#6C38DE}
+/* ---- one-box summary rows (12 sections) ---- */
+html:root:root:root #dbr .row,html:root:root:root #rb .row,html:root:root:root #rb .stat,
+html:root:root:root #comm .row,html:root:root:root #comm .kpi,html:root:root:root #comm .item,
+html:root:root:root #report .rp-stat,html:root:root:root #fdr .rp-stat,
+html:root:root:root #emi .ag-row,html:root:root:root #dps .ag-row,
+html:root:root:root #age .ag-grid>div,html:root:root:root #age .ag-row,
+html:root:root:root .cust-counts>div,html:root:root:root #abAdm .ab-step,
+html:root:root:root .fb-usr{
+ border:0!important;border-bottom:1px solid rgba(147,197,253,.22)!important;
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;border-radius:0!important;cursor:default!important;
+ padding:9px 2px!important;margin:0!important;contain:none!important}
+html[data-theme="light"]:root:root:root #dbr .row,html[data-theme="light"]:root:root:root #rb .row,
+html[data-theme="light"]:root:root:root #rb .stat,html[data-theme="light"]:root:root:root #comm .row,
+html[data-theme="light"]:root:root:root #comm .kpi,html[data-theme="light"]:root:root:root #comm .item,
+html[data-theme="light"]:root:root:root #report .rp-stat,html[data-theme="light"]:root:root:root #fdr .rp-stat,
+html[data-theme="light"]:root:root:root #emi .ag-row,html[data-theme="light"]:root:root:root #dps .ag-row,
+html[data-theme="light"]:root:root:root #age .ag-grid>div,html[data-theme="light"]:root:root:root #age .ag-row,
+html[data-theme="light"]:root:root:root .cust-counts>div,html[data-theme="light"]:root:root:root #abAdm .ab-step,
+html[data-theme="light"]:root:root:root .fb-usr{border-bottom-color:rgba(32,27,57,.16)!important}
+/* selected state must not turn a summary row into a neon box */
+html:root:root:root #dbr .row.dse-row-on,html:root:root:root #rb .row.dse-row-on,
+html:root:root:root #rb .stat.dse-row-on,html:root:root:root #comm .row.dse-row-on,
+html:root:root:root #comm .kpi.dse-row-on,html:root:root:root #comm .item.dse-row-on,
+html:root:root:root #report .rp-stat.dse-row-on,html:root:root:root #fdr .rp-stat.dse-row-on,
+html:root:root:root #emi .ag-row.dse-row-on,html:root:root:root #dps .ag-row.dse-row-on,
+html:root:root:root #age .ag-row.dse-row-on,html:root:root:root #abAdm .ab-step.dse-row-on,
+html:root:root:root .fb-usr.dse-row-on{
+ border:0!important;border-bottom:1px solid rgba(147,197,253,.22)!important;
+ background:transparent!important;background-image:none!important;box-shadow:none!important;
+ color:inherit!important;font-weight:inherit!important}
+html:root:root:root #dbr .row::after,html:root:root:root #rb .row::after,html:root:root:root #rb .stat::after,
+html:root:root:root #comm .row::after,html:root:root:root #comm .kpi::after,html:root:root:root #comm .item::after,
+html:root:root:root #report .rp-stat::after,html:root:root:root #fdr .rp-stat::after,
+html:root:root:root #emi .ag-row::after,html:root:root:root #dps .ag-row::after,
+html:root:root:root #age .ag-grid>div::after,html:root:root:root #age .ag-row::after,
+html:root:root:root .cust-counts>div::after,html:root:root:root #abAdm .ab-step::after,
+html:root:root:root .fb-usr::after{content:none!important;display:none!important}
+html:root:root:root #dbr .row .dse-row-tick,html:root:root:root #dbr .row .dse-row-bar,
+html:root:root:root #rb .dse-row-tick,html:root:root:root #rb .dse-row-bar,
+html:root:root:root #comm .row .dse-row-tick,html:root:root:root #comm .row .dse-row-bar,
+html:root:root:root #comm .kpi .dse-row-tick,html:root:root:root #comm .kpi .dse-row-bar,
+html:root:root:root #comm .item .dse-row-tick,html:root:root:root #comm .item .dse-row-bar,
+html:root:root:root #report .rp-stat .dse-row-tick,html:root:root:root #report .rp-stat .dse-row-bar,
+html:root:root:root #fdr .rp-stat .dse-row-tick,html:root:root:root #fdr .rp-stat .dse-row-bar,
+html:root:root:root #emi .ag-row .dse-row-tick,html:root:root:root #emi .ag-row .dse-row-bar,
+html:root:root:root #dps .ag-row .dse-row-tick,html:root:root:root #dps .ag-row .dse-row-bar,
+html:root:root:root #age .ag-row .dse-row-tick,html:root:root:root #age .ag-row .dse-row-bar,
+html:root:root:root #abAdm .ab-step .dse-row-tick,html:root:root:root #abAdm .ab-step .dse-row-bar,
+html:root:root:root .fb-usr .dse-row-tick,html:root:root:root .fb-usr .dse-row-bar{display:none!important}
+/* stat tiles become plain label/value rows inside the one box */
+html:root:root:root #report .rp-stats,html:root:root:root #fdr .rp-stats,
+html:root:root:root #comm .kpis,html:root:root:root #age .ag-grid,
+html:root:root:root #abAdm .ab-steps{
+ display:block!important;margin:0!important}
+html:root:root:root #report .rp-stat,html:root:root:root #fdr .rp-stat,
+html:root:root:root #comm .kpi{
+ display:flex!important;align-items:center;justify-content:space-between;gap:12px;text-align:left!important}
+html:root:root:root #age .ag-grid>div,html:root:root:root .cust-counts>div{
+ display:flex!important;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;text-align:right!important}
+html:root:root:root .cust-counts{display:block!important;margin:0 0 8px!important}
+html:root:root:root #abAdm .ab-step{display:flex!important;align-items:center;gap:10px;text-align:left!important}
+html:root:root:root #abAdm .ab-step b{display:inline!important}
+html:root:root:root #abAdm .ab-step span{display:inline!important}
+html:root:root:root #age .ag-grid>div b,html:root:root:root .cust-counts>div b{display:inline!important}
+html:root:root:root #rb .stat{text-align:center!important}
+/* ---- slab popup (bottom sheet) ---- */
+html:root:root:root .dse-slab-pop{position:fixed;inset:0;z-index:400;display:none;align-items:flex-end;justify-content:center;background:rgba(5,3,18,.72);box-sizing:border-box}
+html:root:root:root .dse-slab-pop.on{display:flex}
+html:root:root:root .dse-slab-card{box-sizing:border-box;width:100%;max-width:min(560px,100vw);max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px 14px;border:1.5px solid rgba(232,121,249,.55);border-bottom:0;background:rgba(36,30,69,.98);color:#E6DEFF}
+html:root:root:root .dse-slab-card h3{margin:0 0 10px;font-size:16px}
+html:root:root:root .dse-slab-card h4{margin:14px 0 7px;font-size:12.5px;color:#C9C4DA}
+html:root:root:root .dse-info-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.14);min-width:0}
+html:root:root:root .dse-info-row span{min-width:0;overflow-wrap:break-word}
+html:root:root:root .dse-info-row b{flex:none;text-align:right}
+html:root:root:root .dse-info-note{font-size:11.5px;color:#B7A8E8;margin-top:10px;line-height:1.5}
+html:root:root:root .dse-slab-close{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:11px;border-radius:12px;text-align:center;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#6C38DE,#AF0093);color:#fff}
+html[data-theme="light"]:root:root:root .dse-slab-card{background:rgba(253,248,255,.98);color:#201B39;border-color:#CBC3D7}
+html[data-theme="light"]:root:root:root .dse-slab-card h4{color:#5D5570}
+html[data-theme="light"]:root:root:root .dse-info-row{border-bottom-color:rgba(32,27,57,.14)}
+html[data-theme="light"]:root:root:root .dse-info-note{color:#5D5570}
+</style>
+<script id="dseBuild29Js">
+(function(){
+  function row(a,b){return '<div class="dse-info-row"><span>'+a+'</span><b>'+b+'</b></div>';}
+  var pop=document.createElement('div');
+  pop.className='dse-slab-pop'; pop.id='dseSlabPop'; pop.setAttribute('aria-hidden','true');
+  pop.innerHTML='<div class="dse-slab-card" role="dialog" aria-modal="true"><div class="dse-slab-body"></div><button type="button" class="dse-slab-close">বন্ধ করুন</button></div>';
+  document.body.appendChild(pop);
+  var body=pop.querySelector('.dse-slab-body');
+  function isOpen(){return pop.classList.contains('on');}
+  function close(fromPop){
+    if(!isOpen())return;
+    pop.classList.remove('on'); pop.setAttribute('aria-hidden','true');
+    if(!fromPop){
+      var st=null; try{st=history.state&&history.state.app;}catch(e){}
+      if(st==='popup:slab'){try{history.back();}catch(e){}}
+    }
+  }
+  function open(title,inner){
+    body.innerHTML='<h3>'+title+'</h3>'+inner;
+    pop.classList.add('on'); pop.setAttribute('aria-hidden','false');
+    if(window.DSE_HIST_PUSH)window.DSE_HIST_PUSH('popup:slab');
+  }
+  pop.querySelector('.dse-slab-close').addEventListener('click',function(){close(false);});
+  pop.addEventListener('click',function(e){if(e.target===pop)close(false);});
+  window.addEventListener('popstate',function(){close(true);});
+  window.DSE_SLAB_CLOSE=close;
+  function make(pageId,wrapSel,title,popTitle,inner){
+    var page=document.getElementById(pageId); if(!page)return;
+    var wrap=page.querySelector(wrapSel); if(!wrap)return;
+    if(page.querySelector('.dse-info-btn'))return;
+    var head=document.createElement('div'); head.className='dse-info-head';
+    head.innerHTML='<b>'+title+'</b><button type="button" class="dse-info-btn" aria-label="Slab information">i</button>';
+    wrap.insertBefore(head,wrap.firstChild);
+    head.querySelector('.dse-info-btn').addEventListener('click',function(){open(popTitle,inner);});
+  }
+  var dbr=
+    '<h4>Card DBR Slabs — Monthly Salary / Allowed DBR</h4>'+
+    row('25,000–39,999','40%')+row('40,000–49,999','45%')+row('50,000–69,999','55%')+
+    row('70,000–99,999','60%')+row('1,00,000+','65%')+
+    '<h4>Loan DBR Slabs — Monthly Salary / Allowed DBR</h4>'+
+    row('30,000–49,999','30%')+row('50,000–99,999','35%')+row('1,00,000–2,49,999','50%')+
+    row('2,50,000+','55%')+
+    '<div class="dse-info-note">Existing / Proposed Card EMI: limit-এর 3% · Property Owner হলে Card DBR-এ +5%</div>';
+  var comm=
+    '<h4>Card Points</h4>'+
+    row('Gold','3 points')+row('Titanium','4 points')+row('World','5 points')+row('Supplementary','1 point')+
+    '<h4>RATE SLABS — Total points</h4>'+
+    row('46+','450 BDT')+row('41 – 45','400 BDT')+row('36 – 40','350 BDT')+row('31 – 35','300 BDT')+
+    row('26 – 30','250 BDT')+row('21 – 25','200 BDT')+row('18 – 20','150 BDT')+
+    '<div class="dse-info-note">Below 18 points there is no commission. · VAT 10% কেটে Final Payable</div>';
+  make('dbr','.wrap','DBR Calculator','DBR Slabs',dbr);
+  make('comm','.cwrap','Commission Calculator','Commission Slab',comm);
+})();
+</script>
+<style id="dseBuild31">
+/* build 31 (Mahamud 2026-12-28, approved sample): DBR Card|Loan tabs
+   and bottom 5 tabs in the Calculate-button design. Selected tab
+   declarations copied from the app Calculate button (.btn.p):
+   linear-gradient(135deg,#6C38DE,#AF0093), white bold text, same
+   inset highlight + magenta glow shadow. All tabs same size in each
+   set; selection changes only colours, never size/layout. Bottom
+   ring-only design replaced. */
+html:root:root:root:root:root:root:root #dbr .mode{gap:8px!important;background:transparent!important;border:0!important;padding:0!important}
+html:root:root:root:root:root:root:root #dbr .mode button{
+ flex:1 1 0!important;min-width:0!important;height:48px!important;
+ padding:0 10px!important;border-radius:999px!important;
+ font-size:15px!important;font-weight:700!important;line-height:1!important;
+ border:1px solid rgba(147,197,253,.3)!important;
+ background:rgba(43,38,68,.6)!important;background-image:none!important;
+ color:#CBC3D7!important;box-shadow:none!important;transition:none!important;
+ position:relative!important;overflow:hidden!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root #dseBnav button{
+ flex:1 1 0!important;min-width:0!important;height:54px!important;min-height:54px!important;
+ padding:2px 1px!important;border-radius:16px!important;
+ font-size:10px!important;font-weight:700!important;line-height:1.15!important;
+ border:1px solid rgba(147,197,253,.3)!important;
+ background:rgba(43,38,68,.6)!important;background-image:none!important;
+ color:#CBC3D7!important;box-shadow:none!important;transition:none!important;
+ position:relative!important;overflow:hidden!important;white-space:nowrap!important;
+ text-overflow:ellipsis!important}
+html:root:root:root:root:root:root:root #dseBnav button .i{
+ display:block!important;font-size:16px!important;line-height:1.15!important;
+ color:inherit!important;background:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;
+ margin:0!important;position:static!important}
+/* selected = Calculate button, both skins */
+html:root:root:root:root:root:root:root #dbr .mode button[aria-pressed="true"],
+html:root:root:root:root:root:root:root #dseBnav button.on{
+ background:linear-gradient(135deg,#6C38DE,#AF0093)!important;
+ color:#ffffff!important;border-color:transparent!important;
+ box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(0,0,40,.35),0 0 14px rgba(255,79,216,.45),0 0 26px rgba(255,79,216,.45)!important}
+html:root:root:root:root:root:root:root #dseBnav button.on .i{color:#ffffff!important}
+/* old ring / ray overlays gone from tabs */
+html:root:root:root:root:root:root:root #dseBnav button.on::before,
+html:root:root:root:root:root:root:root #dseBnav button.on::after,
+html:root:root:root:root:root:root:root #dseBnav button.on .i::before,
+html:root:root:root:root:root:root:root #dseBnav button.on .i::after,
+html:root:root:root:root:root:root:root #dbr .mode button[aria-pressed="true"]::before,
+html:root:root:root:root:root:root:root #dbr .mode button[aria-pressed="true"]::after{
+ content:none!important;display:none!important;animation:none!important}
+html:root:root:root:root:root:root:root #dseBnav .dse-ring-svg,
+html:root:root:root:root:root:root:root #dbr .mode .dse-ray-svg,
+html:root:root:root:root:root:root:root #dbr .mode .dse-row-tick,
+html:root:root:root:root:root:root:root #dbr .mode .dse-row-bar{display:none!important}
+/* white skin: unselected light glass + dark text, selected stays gradient */
+html[data-theme="light"]:root:root:root:root:root:root:root #dbr .mode button,
+html[data-theme="light"]:root:root:root:root:root:root:root #dseBnav button{
+ background:rgba(243,239,250,.94)!important;background-image:none!important;
+ color:#4A4460!important;border-color:#B9AED2!important;box-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root:root #dbr .mode button[aria-pressed="true"],
+html[data-theme="light"]:root:root:root:root:root:root:root #dseBnav button.on{
+ background:linear-gradient(135deg,#6C38DE,#AF0093)!important;
+ color:#ffffff!important;border-color:transparent!important;
+ box-shadow:inset 2px 2px 3px rgba(255,255,255,.55),inset -3px -3px 6px rgba(0,0,40,.35),0 0 14px rgba(255,79,216,.45),0 0 26px rgba(255,79,216,.45)!important}
+html[data-theme="light"]:root:root:root:root:root:root:root #dseBnav button.on .i{color:#ffffff!important}
+</style>
+<style id="dseBuild32">
+/* build 32 (Mahamud 2026-12-28 screenshot): search/input double-box fix.
+   Later theme blocks styled EVERY input with bg+border, so wrapper
+   inputs (.search, DBR .inp) showed a smaller inner rectangle.
+   Now: wrapper = the one box, inner input transparent borderless
+   filling it; standalone inputs = one full-width box. Focus ring
+   on the wrapper/standalone box only, never an inner box. */
+html:root:root:root:root:root:root:root:root .search,html:root:root:root:root:root:root:root:root .inp,html:root:root:root:root:root:root:root:root #dbr .inp{
+ display:flex!important;align-items:center!important;width:100%!important;
+ box-sizing:border-box!important;min-height:48px!important;
+ padding:0 10px!important;gap:8px!important;border-radius:16px!important;
+ border:1px solid rgba(147,197,253,.4)!important;
+ background-color:rgba(20,15,44,.85)!important;background-image:none!important;
+ box-shadow:none!important}
+html:root:root:root:root:root:root:root:root .search input,html:root:root:root:root:root:root:root:root .inp input,html:root:root:root:root:root:root:root:root #dbr .inp input,
+html:root:root:root:root:root:root:root:root #comm .step input{
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ align-self:stretch!important;height:auto!important;min-height:0!important;
+ border:0!important;border-radius:0!important;outline:none!important;
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;box-shadow:none!important;
+ padding:10px 2px!important;margin:0!important;color:#ffffff!important}
+html:root:root:root:root:root:root:root:root #comm .step input{flex:0 0 42px!important;width:42px!important;text-align:center!important;padding:6px 0!important}
+html:root:root:root:root:root:root:root:root .search input:focus,html:root:root:root:root:root:root:root:root .inp input:focus,html:root:root:root:root:root:root:root:root #dbr .inp input:focus,
+html:root:root:root:root:root:root:root:root #comm .step input:focus{
+ border:0!important;outline:none!important;background:transparent!important;
+ background-color:transparent!important;box-shadow:none!important}
+html:root:root:root:root:root:root:root:root .search:focus-within,html:root:root:root:root:root:root:root:root .inp:focus-within,html:root:root:root:root:root:root:root:root #dbr .inp:focus-within{
+ border-color:#9E79FF!important;box-shadow:0 0 0 2px rgba(158,121,255,.35)!important}
+html:root:root:root:root:root:root:root:root .search .clear{flex:none!important;padding:5px 10px!important;
+ border-radius:999px!important;border:1px solid rgba(147,197,253,.45)!important;
+ background:rgba(43,38,68,.85)!important;color:#E6DEFF!important;
+ font-size:12px!important;white-space:nowrap!important}
+/* standalone inputs: one full-width box */
+html:root:root:root:root:root:root:root:root .tf,html:root:root:root:root:root:root:root:root .calc input,html:root:root:root:root:root:root:root:root .ds-i,html:root:root:root:root:root:root:root:root .cust-in,html:root:root:root:root:root:root:root:root .cust-note,
+html:root:root:root:root:root:root:root:root #rpCatSearch,html:root:root:root:root:root:root:root:root .ag-card input[type=date],html:root:root:root:root:root:root:root:root #age input[type=date],
+html:root:root:root:root:root:root:root:root select.tf,html:root:root:root:root:root:root:root:root textarea.tf,html:root:root:root:root:root:root:root:root .cust-fu-box input,html:root:root:root:root:root:root:root:root .cust-fu-box select{
+ width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ min-height:44px!important;padding:10px 12px!important;border-radius:14px!important;
+ border:1px solid rgba(147,197,253,.4)!important;
+ background-color:rgba(20,15,44,.85)!important;background-image:none!important;
+ color:#ffffff!important;box-shadow:none!important;outline:none!important}
+html:root:root:root:root:root:root:root:root .tn .tf,html:root:root:root:root:root:root:root:root .tn select{flex:1 1 0!important;width:auto!important;min-width:0!important}
+html:root:root:root:root:root:root:root:root .doc-edit-in{flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ box-sizing:border-box!important;min-height:40px!important;padding:8px 10px!important;
+ border-radius:12px!important;border:1px solid rgba(147,197,253,.4)!important;
+ background-color:rgba(20,15,44,.85)!important;color:#ffffff!important;
+ box-shadow:none!important;outline:none!important}
+html:root:root:root:root:root:root:root:root .tf:focus,html:root:root:root:root:root:root:root:root .calc input:focus,html:root:root:root:root:root:root:root:root .ds-i:focus,html:root:root:root:root:root:root:root:root .cust-in:focus,
+html:root:root:root:root:root:root:root:root #rpCatSearch:focus,html:root:root:root:root:root:root:root:root select.tf:focus,html:root:root:root:root:root:root:root:root textarea.tf:focus{
+ border-color:#9E79FF!important;box-shadow:0 0 0 2px rgba(158,121,255,.35)!important;
+ outline:none!important}
+html:root:root:root:root:root:root:root:root input[type=checkbox],html:root:root:root:root:root:root:root:root input[type=radio],html:root:root:root:root:root:root:root:root input[type=file]{
+ width:auto!important;min-height:0!important;padding:0!important}
+html:root:root:root:root:root:root:root:root input::placeholder,html:root:root:root:root:root:root:root:root textarea::placeholder{color:#948EA1!important}
+/* white skin */
+html[data-theme="light"]:root:root:root:root:root:root:root:root .search,html[data-theme="light"]:root:root:root:root:root:root:root:root .inp,html[data-theme="light"]:root:root:root:root:root:root:root:root #dbr .inp,
+html[data-theme="light"]:root:root:root:root:root:root:root:root .tf,html[data-theme="light"]:root:root:root:root:root:root:root:root .calc input,html[data-theme="light"]:root:root:root:root:root:root:root:root .ds-i,html[data-theme="light"]:root:root:root:root:root:root:root:root .cust-in,html[data-theme="light"]:root:root:root:root:root:root:root:root .cust-note,
+html[data-theme="light"]:root:root:root:root:root:root:root:root #rpCatSearch,html[data-theme="light"]:root:root:root:root:root:root:root:root .ag-card input[type=date],html[data-theme="light"]:root:root:root:root:root:root:root:root #age input[type=date],
+html[data-theme="light"]:root:root:root:root:root:root:root:root select.tf,html[data-theme="light"]:root:root:root:root:root:root:root:root textarea.tf,html[data-theme="light"]:root:root:root:root:root:root:root:root .doc-edit-in{
+ background-color:#F4F0FA!important;background-image:none!important;
+ border-color:#B9AED2!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root .search input,html[data-theme="light"]:root:root:root:root:root:root:root:root .inp input,html[data-theme="light"]:root:root:root:root:root:root:root:root #dbr .inp input,
+html[data-theme="light"]:root:root:root:root:root:root:root:root #comm .step input{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root .search input:focus,html[data-theme="light"]:root:root:root:root:root:root:root:root .inp input:focus,html[data-theme="light"]:root:root:root:root:root:root:root:root #dbr .inp input:focus{
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root .search .clear{background:rgba(255,255,255,.9)!important;
+ border-color:#B9AED2!important;color:#201B39!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root input::placeholder,html[data-theme="light"]:root:root:root:root:root:root:root:root textarea::placeholder{color:#7A7390!important}
+</style>
+<style id="dseBuild33">
+/* build 33 (Mahamud 2026-12-28 screenshot): Limit Finder search bar
+   leaked onto Home/every page. Root cause: build32 set
+   .search{display:flex!important} with huge specificity, overriding
+   the old .app-mode .search{display:none} page-scoping rule.
+   app-mode is on for every page except Limit Finder, so hide all
+   Limit-Finder-only bars whenever app-mode is on. Search stays
+   visible + working inside Limit Finder only. */
+html:root:root:root:root:root:root:root:root:root body.app-mode .search,
+html:root:root:root:root:root:root:root:root:root body.app-mode .head,
+html:root:root:root:root:root:root:root:root:root body.app-mode .hint,
+html:root:root:root:root:root:root:root:root:root body.app-mode .bar-row,
+html:root:root:root:root:root:root:root:root:root body.app-mode #out,
+html:root:root:root:root:root:root:root:root:root body.app-mode #limitCatsBtn,
+html:root:root:root:root:root:root:root:root:root body.app-mode main>footer{
+ display:none!important}
 </style>
 </body>
 </html>
