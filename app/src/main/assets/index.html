@@ -1396,7 +1396,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.16";
+  var CURRENT = "2.1.17";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1605,7 +1605,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.16</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.17</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -3613,7 +3613,7 @@ try {
       A = null;
       show();
     };
-    setInterval(function() { if (A) $("acNm").textContent = gr(A.name); }, 30000);
+    setInterval(function() { if (A) { var g=gr(A.name); if ($("acNm").textContent!==g) $("acNm").textContent=g; } }, 30000);
     document.addEventListener("visibilitychange", function() { if (A) $("acNm").textContent = gr(A.name); });
     var a0 = ld();
     if (a0 && a0.role && ison()) enter(a0);
@@ -6445,7 +6445,7 @@ function render(kind){
    ["🌐","Language","বাংলা / English","menu:lang"],
    [sndOn?"🔊":"🔇","সাউন্ড",sndOn?"ক্লিক সাউন্ড চালু":"ক্লিক সাউন্ড বন্ধ","menu:sound"],
    ["↗️","Share DSE Helper","অ্যাপ শেয়ার করুন","menu:share"],
-   ["⬆️","Check for update","v2.1.16","menu:chk"]];
+   ["⬆️","Check for update","v2.1.17","menu:chk"]];
   body.innerHTML="<h3>Menu</h3>"+rows(items);
  }
  body.querySelectorAll("[data-act]").forEach(function(b){
@@ -6896,10 +6896,10 @@ function checkUpdate(){
    function cmp(a,b){var pa=String(a).split("."),pb=String(b).split(".");
     for(var i=0;i<Math.max(pa.length,pb.length);i++){var na=parseInt(pa[i]||"0",10),nb=parseInt(pb[i]||"0",10);
      if(na!==nb)return na<nb?-1:1;}return 0;}
-   if(need&&cmp("2.1.16",need)<0){
+   if(need&&cmp("2.1.17",need)<0){
     toastPanel("Check for update","নতুন আপডেট আছে (v"+v+") — আপডেট স্ক্রিন খুলছে…");
     if(window.DSE_RECHECK)setTimeout(window.DSE_RECHECK,600);
-   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.16)।");
+   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.17)।");
   })
   .catch(function(){
    toastPanel("Check for update","আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন।");
@@ -9879,7 +9879,7 @@ function label(){var bn=true;try{bn=(localStorage.getItem("dse_lang")||"en")==="
  document.querySelectorAll("#dse40Slides .dot2").forEach(function(el,i){
  var t=bn?("অফার "+String(i+1).replace(/[0-9]/g,function(c){return BN[+c]})):("Offer "+(i+1));
  if(el.textContent!==t)el.textContent=t;});}
-label();setInterval(label,700);
+label();
 /* build48: document row tap selects only; only the Open button opens the file */
 new MutationObserver(label).observe(document.documentElement,{childList:true,subtree:true});
 })();
@@ -10281,7 +10281,7 @@ function augmentSlides(){
   },true);
  });
  /* keep share labels in current language */
- document.querySelectorAll(".dse47-share").forEach(function(b){b.textContent=lang()==="bn"?"শেয়ার":"Share"});
+ document.querySelectorAll(".dse47-share").forEach(function(b){var t=lang()==="bn"?"শেয়ার":"Share";if(b.textContent!==t)b.textContent=t;});
 }
 var deb=null;
 function schedule(){
@@ -10296,7 +10296,7 @@ function init(){
   muts.forEach(function(m){if(m.addedNodes&&m.addedNodes.length)need=true;});
   if(need)schedule();
  }).observe(document.body,{childList:true,subtree:true});
- setInterval(function(){augmentSlides();
+ (function(){augmentSlides();
   var bn=lang()==="bn",tabs={home:["Home","হোম"],tools:["Tools","টুলস"],cards:["Cards","কার্ড"],docs:["Docs","ডকস"],menu:["Menu","মেনু"]};
   document.querySelectorAll("#dseBnav button").forEach(function(b){var t=tabs[b.dataset.t];if(!t)return;
    var nodes=[].slice.call(b.childNodes).filter(function(n){return n.nodeType===3});
@@ -10304,7 +10304,7 @@ function init(){
    var sp=b.querySelector("span:last-child");if(sp&&/Home|Tools|Cards|Docs|Menu|হোম|টুলস|কার্ড|ডকস|মেনু/.test(sp.textContent))sp.textContent=bn?t[1]:t[0];});
   document.querySelectorAll("#dse40Slides .dot2").forEach(function(el,i){el.textContent=(bn?"অফার ":"Offer ")+digits(String(i+1),bn);});
   var hd=document.getElementById("homeDate");if(hd)hd.textContent=digits(trText(hd.textContent),bn);
- },700);
+ })();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 window.DSE47_SHARE_OFFER=shareOffer;
@@ -10458,7 +10458,7 @@ function shareIcon(){
  });
 }
 function run(){tick();shareIcon();}
-run();setInterval(run,1000);
+run();
 new MutationObserver(function(){shareIcon();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
@@ -10475,20 +10475,22 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:
 var BN="\u09e6\u09e7\u09e8\u09e9\u09ea\u09eb\u09ec\u09ed\u09ee\u09ef";
 function lang(){try{return localStorage.getItem("dse_lang")==="bn"?"bn":"en"}catch(e){return "en"}}
 function tick(){
- var c=document.getElementById("dse51Clock");if(!c)return;
+ var c=document.getElementById("dse51Clock");
+ if(!c){var home=document.getElementById("dse40Home");var dates=home&&home.querySelector(".dates");if(!dates)return;c=document.createElement("div");c.id="dse51Clock";home.insertBefore(c,dates);}
  var bn=lang()==="bn";
  try{
   var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit",second:"2-digit",hour12:true}).formatToParts(new Date());
   var o={};parts.forEach(function(x){o[x.type]=x.value});
   var t=o.hour+":"+o.minute+":"+o.second+" "+(bn?(o.dayPeriod==="AM"?"\u09aa\u09c2\u09b0\u09cd\u09ac\u09be\u09b9\u09cd\u09a3":"\u0985\u09aa\u09b0\u09be\u09b9\u09cd\u09a3"):o.dayPeriod);
   if(bn)t=t.replace(/[0-9]/g,function(d){return BN[+d]});
-  c.textContent=t;
+  if(!c.firstChild||c.firstChild.nodeType!==3)c.textContent=t;
+  else if(c.firstChild.nodeValue!==t)c.firstChild.nodeValue=t;
  }catch(e){}
 }
 function hideDots(){document.querySelectorAll("#dse40Slides .dots").forEach(function(el){el.style.display="none";el.setAttribute("aria-hidden","true");});}
 function bar(){var b=document.getElementById("dseBnav");if(!b)return;b.style.setProperty("left","14px","important");b.style.setProperty("right","14px","important");b.style.setProperty("bottom","14px","important");}
 function run(){tick();hideDots();bar();}
-run();setInterval(run,1000);
+run();setInterval(tick,1000);
 new MutationObserver(hideDots).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
@@ -10535,7 +10537,7 @@ function bar(){
  s.setProperty("height","50px","important");
  s.setProperty("margin","0","important");
 }
-bar();setInterval(bar,1000);
+bar();
 })();
 </script>
 
@@ -10562,7 +10564,7 @@ function tabs(){
  b.style.setProperty("flex-direction","row","important");
  b.style.setProperty("flex-wrap","nowrap","important");
 }
-tabs();setInterval(tabs,1000);
+tabs();
 })();
 </script>
 
@@ -10621,7 +10623,7 @@ function fix(){
  if(dim&&!dim.classList.contains("on"))dim.style.setProperty("pointer-events","none","important");
  if(sheet&&!sheet.classList.contains("on"))sheet.style.setProperty("pointer-events","none","important");
 }
-fix();setInterval(fix,1000);
+fix();
 window.DSE55_NAV=nav;
 })();
 </script>
@@ -10712,7 +10714,7 @@ function handle(ev){
 }
 document.addEventListener("touchend",handle,{capture:true,passive:false});
 document.addEventListener("click",handle,true);
-enforce();setInterval(enforce,250);
+enforce();
 window.DSE56_NAV=nav;
 })();
 </script>
@@ -10764,7 +10766,7 @@ function enforce(){
  var bar=document.getElementById("dseBnav");
  if(bar){setI(bar,"height","50px");setI(bar,"padding","4px");setI(bar,"align-items","center");}
 }
-enforce();setInterval(enforce,500);
+enforce();
 })();
 </script>
 
@@ -10784,5 +10786,137 @@ html:not([data-theme="light"]):root:root:root:root:root:root:root:root:root:root
 html:not([data-theme="light"]):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseSheet .r b span{color:rgba(255,255,255,.85)!important;opacity:1!important}
 html:not([data-theme="light"]):root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseSheet .grab{background:rgba(255,255,255,.55)!important}
 </style>
+
+<style id="dseBuild59">
+/* build59: inner boxes fit inside outer glass box, equal padding,
+   nothing shifted/cut at left or right. Whole-app audit: Admin,
+   Customer Details, Docs, sheets, popups. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root *,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root *::before,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root *::after{box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .gcard,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-pop,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-pop-wrap,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ntf-panel,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseSheet{max-width:100%!important;overflow-x:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-body{padding:14px!important;width:auto!important;max-width:100%!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-sec,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-sec{padding:14px!important;margin:0!important;width:auto!important;max-width:100%!important;overflow-x:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-sec h2,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-sec p,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .fb-hint{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr,.ab-card,.ab-step,.ab-stats,.fb-card,.doc-row,.doc-folder,.cust-row,.cust-doc-row,.cust-det,.cust-link,.cust-fu-box,.ntf-card,#dseSheet .r,#dseSheet .t,.dse-pop-row,.dse-slab-card,.gcard,.card,.sec{width:auto!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;transform:none!important;left:auto!important;right:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr{display:flex!important;align-items:center!important;gap:10px!important;padding:12px 14px!important;margin:0 0 10px!important;border-radius:18px!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr:last-child{margin-bottom:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i{flex:1 1 auto!important;min-width:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i span{display:block!important;max-width:100%!important;padding:0!important;margin:0!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-dot{flex:none!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-you{flex:none!important;margin:0!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-acts{flex:none!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding:0!important;max-width:40%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-acts .fb-btn{margin:0!important;max-width:100%!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-row,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-folder,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-row,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-doc-row,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseSheet .r,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseSheet .t,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-pop-row,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ntf-card{padding:12px 14px!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-acts,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-actions,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-btns,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-link-btns{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-nm,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-t,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-doc-meta,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ntf-meta{min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm input,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm textarea,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm select,
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-in,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-edit-in{width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:auto!important;max-width:100%!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .ab-card{padding:14px 12px!important;overflow:hidden!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-pop{padding:14px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-slab-card{padding:16px!important;margin:0 12px!important;width:auto!important}
+</style>
+
+<style id="dseBuild60">
+/* build60: Admin rows are ONE outer box. Root cause of build59 failure:
+   a generic glass rule puts a pill background/border/radius on the inner
+   text block .fb-usr-i and heading .fb-hint, while padding was 0, so the
+   rounded corner clipped the first letters. Remove the inner pill entirely;
+   dot, text, You and buttons all sit inside the single outer row box. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr{display:flex!important;align-items:center!important;gap:12px!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;min-width:0!important;padding:14px!important;margin:0 0 10px!important;background-color:rgba(255,255,255,.10)!important;background-image:none!important;border:1px solid rgba(255,255,255,.40)!important;border-radius:18px!important;box-shadow:none!important;overflow:hidden!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr:last-child{margin-bottom:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;padding:0 4px!important;margin:0!important;background:none!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;transform:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i span{display:block!important;max-width:100%!important;padding:0!important;margin:0!important;background:none!important;border:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #abAdm .fb-hint,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-hint{padding:0 2px!important;margin:0 0 10px!important;background:none!important;background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:100%!important;overflow:visible!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-dot{flex:none!important;margin:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-you{flex:none!important;margin:0!important;padding:0 2px!important;white-space:nowrap!important;background:none!important;border:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-acts{flex:none!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr{background-color:rgba(255,255,255,.55)!important;border-color:rgba(23,58,77,.25)!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-usr-i,html[data-theme="light"]:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-hint{background:none!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+</style>
+
+<style id="dseBuild61">
+/* build61: bottom menu bar must be completely stable (video: bar jumps/
+   ghosts every few seconds). Periodic JS enforcers that rewrote bar/sheet
+   inline styles every 250ms-1s are removed above; sheet state is now
+   applied on class change only (script below). Bar: no transition, no
+   animation, no transform, no backdrop-filter (blur repaint under the
+   slideshow caused ghosting), no will-change. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseBnav{transition:none!important;animation:none!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseBnav>button,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseBnav>button *{transition:none!important;animation:none!important;transform:none!important;will-change:auto!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse40Slides{contain:layout style!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse51Clock{contain:layout style!important}
+</style>
+<script id="dseBuild61Js">
+(function(){
+"use strict";
+function setI(el,prop,val){if(el&&el.style.getPropertyValue(prop)!==val)el.style.setProperty(prop,val,"important");}
+/* sheet/dim/bar state applied ONLY when sheet/dim class actually changes */
+function enforce(){
+ var sheet=document.getElementById("dseSheet"),dim=document.getElementById("dseSheetDim"),bar=document.getElementById("dseBnav");
+ if(sheet&&sheet.parentNode!==document.body)document.body.appendChild(sheet);
+ if(dim&&dim.parentNode!==document.body)document.body.appendChild(dim);
+ if(bar&&bar.parentNode!==document.body)document.body.appendChild(bar);
+ var on=!!(sheet&&sheet.classList.contains("on"));
+ if(sheet){
+  setI(sheet,"position","fixed");setI(sheet,"left","8px");setI(sheet,"right","8px");
+  setI(sheet,"bottom","calc(80px + env(safe-area-inset-bottom,0px))");setI(sheet,"top","auto");
+  setI(sheet,"width","auto");setI(sheet,"max-width","100vw");setI(sheet,"max-height","calc(100dvh - 96px)");
+  setI(sheet,"z-index","10000");setI(sheet,"display","block");setI(sheet,"overflow-y","auto");
+  setI(sheet,"box-sizing","border-box");setI(sheet,"padding","10px 15px 14px");
+  setI(sheet,"transform",on?"translateY(0)":"translateY(115%)");
+  setI(sheet,"visibility",on?"visible":"hidden");setI(sheet,"opacity",on?"1":"0");
+  setI(sheet,"pointer-events",on?"auto":"none");
+ }
+ if(dim){
+  var don=dim.classList.contains("on");
+  setI(dim,"position","fixed");setI(dim,"inset","0");setI(dim,"z-index","9999");setI(dim,"display","block");
+  setI(dim,"opacity",don?"1":"0");setI(dim,"visibility",don?"visible":"hidden");
+  setI(dim,"pointer-events",don?"auto":"none");
+ }
+ if(bar){
+  setI(bar,"position","fixed");setI(bar,"left","14px");setI(bar,"right","14px");
+  setI(bar,"bottom","calc(22px + env(safe-area-inset-bottom,0px))");setI(bar,"top","auto");
+  setI(bar,"height","50px");setI(bar,"padding","4px");setI(bar,"align-items","center");
+  setI(bar,"flex-direction","row");setI(bar,"flex-wrap","nowrap");
+  setI(bar,"z-index","10001");setI(bar,"display","flex");setI(bar,"visibility","visible");
+  setI(bar,"opacity","1");setI(bar,"transform","none");setI(bar,"pointer-events","auto");
+  setI(bar,"margin","0");setI(bar,"transition","none");setI(bar,"animation","none");
+  bar.querySelectorAll(":scope > button").forEach(function(b){
+   setI(b,"flex","1 1 0%");setI(b,"width","0");setI(b,"max-width","20%");setI(b,"min-width","0");
+   setI(b,"display","flex");setI(b,"visibility","visible");setI(b,"opacity","1");
+   setI(b,"position","relative");setI(b,"transform","none");setI(b,"margin","0");
+   setI(b,"box-sizing","border-box");setI(b,"overflow","hidden");
+   setI(b,"pointer-events","auto");setI(b,"touch-action","manipulation");
+   setI(b,"transition","none");setI(b,"animation","none");
+  });
+ }
+ var notice=document.querySelector("#dse40Home .notice");if(notice)notice.remove();
+}
+/* tab labels in current language, written only when changed */
+function tabLabels(){
+ var bn=false;try{bn=localStorage.getItem("dse_lang")==="bn"}catch(e){}
+ var tabs={home:["Home","হোম"],tools:["Tools","টুলস"],cards:["Cards","কার্ড"],docs:["Docs","ডকস"],menu:["Menu","মেনু"]};
+ document.querySelectorAll("#dseBnav > button").forEach(function(b){
+  var t=tabs[b.dataset.t];if(!t)return;var want=bn?t[1]:t[0];
+  var nodes=[].slice.call(b.childNodes).filter(function(n){return n.nodeType===3});
+  var lab=nodes[nodes.length-1];if(lab&&lab.nodeValue.trim()&&lab.nodeValue!==want)lab.nodeValue=want;
+  var sp=b.querySelector("span:last-child");
+  if(sp&&/^(Home|Tools|Cards|Docs|Menu|হোম|টুলস|কার্ড|ডকস|মেনু)$/.test(sp.textContent.trim())&&sp.textContent!==want)sp.textContent=want;
+ });
+}
+enforce();tabLabels();
+var sheet=document.getElementById("dseSheet"),dim=document.getElementById("dseSheetDim");
+var mo=new MutationObserver(function(){enforce();});
+if(sheet)mo.observe(sheet,{attributes:true,attributeFilter:["class"]});
+if(dim)mo.observe(dim,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(function(){tabLabels();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+document.addEventListener("click",function(ev){
+ var t=ev.target;if(t&&t.closest&&t.closest("[data-lang],[data-mp^='lang:']"))setTimeout(tabLabels,650);
+},true);
+window.DSE61_ENFORCE=enforce;
+})();
+</script>
 </body>
 </html>
