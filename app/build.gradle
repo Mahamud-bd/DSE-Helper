@@ -10,8 +10,8 @@ android {
         applicationId 'com.dse.helper'
         minSdk 24
         targetSdk 34
-        versionCode 259
-        versionName '2.1.17'
+        versionCode 260
+        versionName '2.1.18'
     }
 
     buildTypes {

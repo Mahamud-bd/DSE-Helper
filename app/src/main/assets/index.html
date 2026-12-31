@@ -1396,7 +1396,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
 <script>
 /* ===== DSE Helper — force update (v2.1.0) ===== */
 (function () {
-  var CURRENT = "2.1.17";
+  var CURRENT = "2.1.18";
   var URL1 = "https://drive.usercontent.google.com/download?id=1mc6avv9POGwIAI-8rg37IqXn7awGmKAC&export=download";
   var URL_GH = "https://raw.githubusercontent.com/Mahamud-bd/DSE-Helper/main/dse-version.json";
   var URL_JS = "https://cdn.jsdelivr.net/gh/Mahamud-bd/DSE-Helper@main/dse-version.json";
@@ -1605,7 +1605,7 @@ if (document.readyState === "loading") { document.addEventListener("DOMContentLo
   <div class="sbm-row" id="sbmLang" role="group" aria-label="Language"><span class="sbm-ib">🌐</span><span class="sbm-t" style="display:flex;gap:6px"><button type="button" data-lang="bn">বাংলা</button><button type="button" data-lang="en">English</button></span></div>
   <a class="sbm-row" id="sbmGh" href="https://github.com/Mahamud-bd/DSE-Helper/releases/latest/download/DSE-Helper.apk" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">GitHub থেকে ডাউনলোড</span></a>
   <a class="sbm-row" id="sbmDrv" href="https://drive.usercontent.google.com/download?id=15mCE23J9QzQlfs-fTQSgUraQ5Lofd8Tn&export=download&confirm=t" target="_blank" rel="noopener"><span class="sbm-ib"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span class="sbm-t">Drive থেকে ডাউনলোড</span></a>
-  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.17</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
+  <div class="sbm-ver"><span class="sbm-ver-t"><b id="sbmVerCur">v2.1.18</b><span id="sbmVerLat"></span></span><button type="button" id="sbmChk">Check for update</button></div>
   <div class="sbm-hr"></div>
   <button type="button" class="sbm-row sbm-me" id="sbmMe"><span class="sbm-ib"><span class="sbm-av" id="sbmAv">?</span></span><span class="sbm-t"><span id="sbmUn">Guest</span><span class="sbm-sub" id="sbmUr">Account</span></span><span class="sbm-n" style="background:none">⋯</span></button>
  </div>
@@ -6445,7 +6445,7 @@ function render(kind){
    ["🌐","Language","বাংলা / English","menu:lang"],
    [sndOn?"🔊":"🔇","সাউন্ড",sndOn?"ক্লিক সাউন্ড চালু":"ক্লিক সাউন্ড বন্ধ","menu:sound"],
    ["↗️","Share DSE Helper","অ্যাপ শেয়ার করুন","menu:share"],
-   ["⬆️","Check for update","v2.1.17","menu:chk"]];
+   ["⬆️","Check for update","v2.1.18","menu:chk"]];
   body.innerHTML="<h3>Menu</h3>"+rows(items);
  }
  body.querySelectorAll("[data-act]").forEach(function(b){
@@ -6896,10 +6896,10 @@ function checkUpdate(){
    function cmp(a,b){var pa=String(a).split("."),pb=String(b).split(".");
     for(var i=0;i<Math.max(pa.length,pb.length);i++){var na=parseInt(pa[i]||"0",10),nb=parseInt(pb[i]||"0",10);
      if(na!==nb)return na<nb?-1:1;}return 0;}
-   if(need&&cmp("2.1.17",need)<0){
+   if(need&&cmp("2.1.18",need)<0){
     toastPanel("Check for update","নতুন আপডেট আছে (v"+v+") — আপডেট স্ক্রিন খুলছে…");
     if(window.DSE_RECHECK)setTimeout(window.DSE_RECHECK,600);
-   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.17)।");
+   }else toastPanel("Check for update","আপনার কাছে সর্বশেষ ভার্সন আছে (v2.1.18)।");
   })
   .catch(function(){
    toastPanel("Check for update","আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন।");
@@ -10504,8 +10504,8 @@ new MutationObserver(hideDots).observe(document.documentElement,{childList:true,
 /* 1) bottom menu bar: fixed, visible, floating 14px margins, no transform */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseBnav,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body.dse-overlay-open #dseBnav{position:fixed!important;left:14px!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;top:auto!important;width:auto!important;max-width:none!important;height:50px!important;min-height:50px!important;max-height:50px!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto!important;z-index:10000!important;box-sizing:border-box!important;margin:0!important}
 /* 2) greeting fits left of Live/bell, no overlap */
-html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse40Home .greet{max-width:calc(100% - 158px)!important;font-size:19px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:break-word!important;box-sizing:border-box!important}
-#dse40Home .today{max-width:calc(100% - 158px)!important;box-sizing:border-box!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse40Home .greet{max-width:none!important;font-size:17px!important;line-height:1.3!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;box-sizing:border-box!important}
+#dse40Home .today{max-width:none!important;box-sizing:border-box!important}
 /* 3) offer image: no white side bars, container matches dark glass card */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse40Slides .slide{background:rgba(10,38,56,.96)!important;background-image:linear-gradient(160deg,rgba(24,64,88,.97),rgba(8,32,48,.98))!important;border-radius:20px!important}
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dse40Slides .slide img{background:transparent!important;object-fit:contain!important}
@@ -10916,6 +10916,210 @@ document.addEventListener("click",function(ev){
  var t=ev.target;if(t&&t.closest&&t.closest("[data-lang],[data-mp^='lang:']"))setTimeout(tabLabels,650);
 },true);
 window.DSE61_ENFORCE=enforce;
+})();
+</script>
+
+<style id="dseBuild62">
+/* build62 whole-app containment: everything inside its box.
+   Root cause (same as build60): generic glass pill rule gives inner
+   note/summary/history boxes background+border+20px radius but no
+   padding, so first letters clip at the rounded left edge.
+   Fix: real inside padding on every text-bearing inner box app-wide,
+   rows padded both sides, nothing hangs outside. */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ag-big,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rp-note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .lv-note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dse-info-note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .side-note,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bc-hist,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .empty,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-empty,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ntf-empty,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-det,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-link,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-sample,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-old,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-card,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fb-sec,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ab-card,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ab-sec,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .upd-card,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .meter,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .doc-crumb,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cust-up,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .of-o,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .dh,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .vat,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .fin,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ab-hint,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .cd-hint{padding:12px 14px!important;box-sizing:border-box!important;max-width:100%!important;overflow-wrap:break-word!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ag-row,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rp-stat,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .kpi,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bc-hist>div,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .tiers li{padding-left:14px!important;padding-right:14px!important;box-sizing:border-box!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rp-stats,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ag-grid>div{box-sizing:border-box!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ag-grid>div{padding:10px 12px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .bc-hist .help,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .empty .help{padding:0!important;margin:0!important}
+/* summary one-box rows: text inside, hairlines only */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .rp-stat b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .ag-row b,html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .kpi b{overflow-wrap:break-word!important}
+/* Live/bell only on home header: fixed icons must never cover inputs
+   (FDR Start Date) or text on other pages */
+body:not(.home-mode) #dseTopIcons{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root #dseTopIcons{z-index:91!important}
+/* home profile avatar beside greeting */
+#dse62Av{width:44px;height:44px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;background-color:rgba(18,52,72,.85);background-size:cover!important;background-position:center!important;color:#fff;border:2px solid rgba(255,255,255,.75);box-sizing:border-box;overflow:hidden;vertical-align:middle;margin-right:10px}
+html[data-theme="light"] #dse62Av{background-color:#0e4a66;color:#fff;border-color:rgba(11,42,61,.45)}
+#dse40Home .greet{display:flex!important;align-items:center!important}
+</style>
+<script id="dseBuild62Js">
+(function(){
+"use strict";
+function acct(){try{return JSON.parse(localStorage.getItem("acct")||"{}")||{}}catch(e){return{}}}
+function initials(n){return n?n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase():"?"}
+function paint(el,a){
+ if(!el)return;
+ if(a&&a.photo){
+  el.style.setProperty("background-image","url("+a.photo+")","important");
+  el.style.setProperty("background-size","cover","important");
+  el.style.setProperty("background-position","center","important");
+  if(el.textContent)el.textContent="";
+ }else{
+  el.style.removeProperty("background-image");
+  var t=initials(a&&a.name);
+  if(el.textContent!==t)el.textContent=t;
+ }
+}
+function run(){
+ var a=acct();
+ /* glass layer background-image !important was covering the real photo
+    on every avatar (blank white circle); repaint with !important */
+ document.querySelectorAll(".av,.ds-av,.sbm-av").forEach(function(el){paint(el,a)});
+ var home=document.getElementById("dse40Home");
+ if(home){
+  var greet=home.querySelector(".greet");
+  if(greet){
+   /* build64: avatar NEVER inside .greet (RR accumulation) */
+  }
+ }
+}
+run();
+new MutationObserver(function(){run();}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("click",function(){setTimeout(run,350);},true);
+window.DSE62_RUN=run;
+})();
+</script>
+
+<style id="dseBuild63">
+/* build63: nature glass background app-wide, no cosmic grid room */
+html:root:root:root:root:root:root:root:root:root:root .dse-room{display:none!important}
+html:root:root:root:root:root:root:root:root:root:root body{
+ background:
+  radial-gradient(120% 55% at 50% -10%,rgba(190,225,245,.55),transparent 60%),
+  radial-gradient(90% 45% at 85% 30%,rgba(120,190,220,.35),transparent 65%),
+  linear-gradient(180deg,#4a7fa5 0%,#2c5878 34%,#1a3d59 62%,#102a40 100%)!important;
+ background-attachment:fixed!important}
+html[data-theme="light"]:root:root:root:root:root:root:root:root:root:root body{
+ background:
+  radial-gradient(120% 55% at 50% -10%,rgba(255,255,255,.9),transparent 60%),
+  radial-gradient(90% 45% at 85% 30%,rgba(170,215,240,.55),transparent 65%),
+  linear-gradient(180deg,#cfe6f4 0%,#a9cadd 40%,#c4dcea 72%,#e6f1f7 100%)!important;
+ background-attachment:fixed!important}
+/* home header: avatar + greeting left, Live/bell space reserved right */
+#dse63Head{display:flex!important;align-items:center!important;gap:10px!important;padding-right:150px!important;box-sizing:border-box!important;width:100%!important}
+#dse63Head .greet{max-width:100%!important;flex:1 1 auto!important;min-width:0!important;font-size:19px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:break-word!important;display:block!important}
+#dse63Av{width:46px;height:46px;border-radius:50%;flex:none;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background-color:rgba(18,52,72,.9);color:#fff;border:2px solid rgba(255,255,255,.8);box-sizing:border-box}
+html[data-theme="light"] #dse63Av{background-color:#0e4a66;border-color:rgba(11,42,61,.45)}
+#dse63Av img{width:100%;height:100%;object-fit:cover;display:block}
+#dse62Av{display:none!important}
+</style>
+<script id="dseBuild63Js">
+(function(){
+"use strict";
+var sig="";
+function acct(){try{return JSON.parse(localStorage.getItem("acct")||"{}")||{}}catch(e){return{}}}
+function lang(){try{return localStorage.getItem("dse_lang")||"en"}catch(e){return "en"}}
+function initials(n){return n?n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase():"?"}
+function run(){
+ var home=document.getElementById("dse40Home");if(!home)return;
+ var greet=home.querySelector(".greet");if(!greet)return;
+ var a=acct(),bn=lang()==="bn";
+ var want=(bn?"আসসালামু আলাইকুম":"Assalamu Alaikum")+(a.name?", "+a.name:"");
+ var key=want+"|"+(a.photo?"photo":"init")+"|"+(a.name||"");
+ var head=document.getElementById("dse63Head");
+ if(head&&greet.parentElement===head&&key===sig&&greet.textContent===want)return;
+ sig=key;
+ if(!head){
+  head=document.createElement("div");head.id="dse63Head";
+  greet.parentElement.insertBefore(head,greet);
+ }
+ var av=document.getElementById("dse63Av");
+ if(!av){av=document.createElement("span");av.id="dse63Av";av.setAttribute("aria-hidden","true");}
+ if(av.parentElement!==head)head.appendChild(av);
+ if(greet.parentElement!==head)head.appendChild(greet);
+ var old=document.getElementById("dse62Av");if(old)old.remove();
+ /* exact greeting repair: avatar is OUTSIDE .greet now, so the
+    language fixer can no longer prepend initials into the text */
+ if(greet.textContent!==want)greet.textContent=want;
+ if(a.photo){
+  var img=av.querySelector("img");
+  if(!img){av.textContent="";img=document.createElement("img");img.alt="";av.appendChild(img);}
+  if(img.getAttribute("src")!==a.photo)img.setAttribute("src",a.photo);
+ }else{
+  var t=initials(a.name);
+  if(av.textContent!==t)av.textContent=t;
+ }
+ /* other avatars: quoted url so data-URL photo really paints */
+ document.querySelectorAll(".av,.ds-av,.sbm-av").forEach(function(el){
+  if(a.photo){
+   el.style.setProperty("background-image",'url("'+a.photo.replace(/"/g,"%22")+'")',"important");
+   el.style.setProperty("background-size","cover","important");
+   el.style.setProperty("background-position","center","important");
+   if(el.textContent)el.textContent="";
+  }
+ });
+}
+run();
+setInterval(run,800);
+document.addEventListener("click",function(){setTimeout(run,350);},true);
+window.DSE63_RUN=run;
+})();
+</script>
+
+<style id="dseBuild64">
+/* build64 home header: avatar + greeting + Live/bell in ONE flex row.
+   build63 padding-right:150px + old greet max-width:calc(100%-158px)
+   squeezed greeting into a narrow vertical column. Both removed. */
+html:root:root:root:root:root:root:root:root:root:root:root:root #dse63Head{display:flex!important;align-items:center!important;gap:9px!important;padding:0!important;margin:0!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root #dse63Head .greet{flex:1 1 0%!important;min-width:0!important;width:auto!important;max-width:none!important;font-size:17px!important;line-height:1.3!important;font-weight:800!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;display:block!important;margin:0!important;padding:0!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root #dse63Av{width:44px!important;height:44px!important;flex:0 0 44px!important}
+html:root:root:root:root:root:root:root:root:root:root:root:root #dse62Av{display:none!important}
+body.home-mode #dse63Head #dseTopIcons{position:static!important;display:flex!important;flex:none!important;gap:6px!important;align-items:center!important;margin:0!important;top:auto!important;right:auto!important;max-width:none!important}
+body.dse-overlay-open #dse63Head #dseTopIcons{display:none!important}
+#dse63Head #dseTopIcons .lv-pill{flex:none!important;white-space:nowrap!important}
+#dse63Head #dseTopIcons .ntf-bell{flex:none!important}
+</style>
+<script id="dseBuild64Js">
+(function(){
+"use strict";
+var sig="";
+function acct(){try{return JSON.parse(localStorage.getItem("acct")||"{}")||{}}catch(e){return{}}}
+function lang(){try{return localStorage.getItem("dse_lang")||"en"}catch(e){return "en"}}
+function initials(n){return n?n.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0)}).join("").toUpperCase():"?"}
+function photoOf(a){
+ /* acct.photo is the field signup/account-photo save (pick()->A.photo->sv()).
+    Also accept alternate keys / standalone keys, and persist back to
+    acct.photo so every avatar paints from one source. */
+ var ph=a.photo||a.pic||a.image||a.avatar||"";
+ if(!ph){try{ph=localStorage.getItem("dse_photo")||localStorage.getItem("profile_photo")||""}catch(e){}}
+ if(ph&&typeof ph==="string"&&ph.length>20){
+  if(a.photo!==ph){a.photo=ph;try{localStorage.setItem("acct",JSON.stringify(a))}catch(e){}}
+  return ph;
+ }
+ return "";
+}
+function run(){
+ var home=document.getElementById("dse40Home");if(!home)return;
+ var greet=home.querySelector(".greet");if(!greet)return;
+ var stray=document.getElementById("dse62Av");if(stray)stray.remove();
+ var a=acct(),bn=lang()==="bn",ph=photoOf(a);
+ var want=(bn?"আসসালামু আলাইকুম":"Assalamu Alaikum")+(a.name?", "+a.name:"");
+ var icons=document.getElementById("dseTopIcons");
+ var head=document.getElementById("dse63Head");
+ var key=want+"|"+(ph?ph.length:"init")+"|"+(icons&&icons.parentElement===head?"icons":"noicons");
+ if(head&&greet.parentElement===head&&key===sig&&greet.textContent===want&&!greet.querySelector("*"))return;
+ sig=key;
+ if(!head){head=document.createElement("div");head.id="dse63Head";greet.parentElement.insertBefore(head,greet);}
+ var av=document.getElementById("dse63Av");
+ if(!av){av=document.createElement("span");av.id="dse63Av";av.setAttribute("aria-hidden","true");}
+ if(av.parentElement!==head||head.firstChild!==av)head.insertBefore(av,head.firstChild);
+ if(greet.parentElement!==head)head.appendChild(greet);
+ if(icons&&icons.parentElement!==head)head.appendChild(icons);
+ /* greeting is a pure text node: no child elements, exact text */
+ if(greet.querySelector("*")||greet.textContent!==want)greet.textContent=want;
+ if(ph){
+  var img=av.querySelector("img");
+  if(!img){av.textContent="";img=document.createElement("img");img.alt="";av.appendChild(img);}
+  if(img.getAttribute("src")!==ph)img.setAttribute("src",ph);
+ }else{
+  var t=initials(a.name);
+  if(av.querySelector("img")||av.textContent!==t)av.textContent=t;
+ }
+}
+run();
+setInterval(run,900);
+document.addEventListener("click",function(){setTimeout(run,350);},true);
+window.DSE64_RUN=run;
 })();
 </script>
 </body>
